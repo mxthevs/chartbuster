@@ -35,7 +35,7 @@ export default [
       globals: {
         ...globals.browser,
         ...readonly(['Strum', 'SETLIST', 'Sound', 'Look', 'Calibrator']),
-        ...readonly(['__t', '__ready', '__ear', '__loud', '__render', '__toks']),
+        ...readonly(['__t', '__ear', '__loud', '__render', '__toks']),
       },
     },
   },
