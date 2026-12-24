@@ -34,7 +34,7 @@ const Sound = (() => {
 
   class Band {
     constructor(song) {
-      this.song = song; this.next = 0; this.chain = {}; this.ducked = null; this.done = false;
+      this.song = song; this.next = 0; this.chain = Object.create(null); this.ducked = null; this.done = false;
       const m = this.master = ctx.createGain(), comp = ctx.createDynamicsCompressor(); m.gain.value = .6;
       comp.threshold.value = -14; comp.ratio.value = 5; comp.attack.value = .004; comp.release.value = .16;
       m.connect(comp); comp.connect(ctx.destination); this.comp = comp;

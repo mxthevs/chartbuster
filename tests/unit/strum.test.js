@@ -127,6 +127,20 @@ test('min and max take any number of values', () => {
   assert.equal(up(`max(${'2,'.repeat(200000)}7)`), 12);
 });
 
+test('names from JavaScript are not drums or instruments', () => {
+  fails(`${HEAD}riff a on k { constructor }\nsection "s" { play a }`, 3, /can't read the note/);
+  fails('inst g = toString\nriff a on g { 1 }\nsection "s" { play a }', 1, /Unknown instrument/);
+});
+
+test('any name works for an instrument, a riff or a definition', () => {
+  for (const name of ['constructor', '__proto__', 'hasOwnProperty']) {
+    const s = Strum.compile(`inst ${name} = guitar\ninst b = bass\nriff ${name} on ${name} { 1 }\nriff low on b { 1 1 1 1 }
+      def ${name}() { section "s" { play ${name} play low } }\n${name}()`);
+    assert.equal(s.events.length, 5, name);
+    assert.equal(s.sections[0].lead, name);
+  }
+});
+
 const nested = n => `${HEAD}riff a on g { ${'['.repeat(n)}1${']'.repeat(n)} }\nsection "s" { play a }`;
 
 test('very deep brackets give a StrumError, not a crash', () => {

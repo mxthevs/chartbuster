@@ -116,7 +116,7 @@ const Strum = (() => {
       if ((m = /^([#b]?)([1-9])([',]*)$/.exec(s))) return { deg:+m[2], acc:m[1] === '#' ? 1 : m[1] ? -1 : 0,
         oct:[...m[3]].reduce((o, c) => o + (c === "'" ? 1 : -1), 0) };
       if ((m = /^([A-G])([#b]?)([0-8])$/.exec(s))) return { midi:PC[m[1]] + (m[2] === '#' ? 1 : m[2] ? -1 : 0) + 12 * (+m[3] + 1) };
-      if (DRUMS[s]) return { drum:s };
+      if (Object.hasOwn(DRUMS, s)) return { drum:s };
       fail(`I can't read the note “${tok}”`, p);
     }
     const opts = allowed => { const o = {}; for (;;) { const w = peek(); if (!allowed.includes(w)) return o; const p = i; i += w.length; o[w] = value(w, p); } };
@@ -135,7 +135,7 @@ const Strum = (() => {
           if (!Object.hasOwn(SCALES, mode)) fail(`Unknown scale “${mode}”. Try ${Object.keys(SCALES).join(', ')}`);
           return N({ pc:(PC[t[0]] + (t[1] === '#' ? 1 : t[1] ? 11 : 0)) % 12, mode, label:t + ' ' + mode }); }
         case 'inst': { const name = ident('a name'); need('=', 'after the instrument name'); const kind = ident('an instrument');
-          if (!(kind in KINDS)) fail(`Unknown instrument “${kind}”. Try ${Object.keys(KINDS).join(', ')}`);
+          if (!Object.hasOwn(KINDS, kind)) fail(`Unknown instrument “${kind}”. Try ${Object.keys(KINDS).join(', ')}`);
           return N({ name, kind, o:opts(INST_OPTS) }); }
         case 'riff': { const name = ident('a name'); if (!word('on')) fail('Expected “on” and an instrument name'); return N({ name, on:ident('an instrument name'), bars:notation() }); }
         case 'gen': { const name = ident('a name'); if (!word('on')) fail('Expected “on” and an instrument name'); return N({ name, on:ident('an instrument name'), o:opts(GEN_OPTS) }); }
@@ -169,8 +169,8 @@ const Strum = (() => {
   // ---------- interpreter ----------
   function compile(src, { rate = 1 } = {}) {
     const ast = parse(src);
-    const song = { title:'Untitled', artist:'You', color:'#a3122f', key:'E minor', bpm:120, events:[], sections:[], beats:[], insts:{}, hand:[], stars:[], length:0 };
-    const S = { bpm:120, pc:4, mode:'minor', beats:4, swing:0, t:0, sec:null }, pats = {}, defs = {};
+    const song = { title:'Untitled', artist:'You', color:'#a3122f', key:'E minor', bpm:120, events:[], sections:[], beats:[], insts:Object.create(null), hand:[], stars:[], length:0 };
+    const S = { bpm:120, pc:4, mode:'minor', beats:4, swing:0, t:0, sec:null }, pats = Object.create(null), defs = Object.create(null); // no prototype: any name is free to use
     let rand = rng(1), budget = LIMITS.steps, cells = LIMITS.cells, math = LIMITS.math, line = 1, exprDepth = 0, runDepth = 0, bpmSet = false, autoStar = true;
     const bad = (m, l) => { throw new StrumError(m, l); };
 
@@ -284,7 +284,7 @@ const Strum = (() => {
       const t0 = S.t, idx = song.sections.length;
       const warp = b => { const w = Math.floor(b), f = b - w, h = .5 + S.swing / 3; return w + (f < .5 ? f * 2 * h : h + (f - .5) * 2 * (1 - h)); };
       const T = b => t0 + glide(warp(b));
-      const counts = {};
+      const counts = Object.create(null);
       for (const layer of sec.layers) for (let pos = 0; pos < total - 1e-6;) for (const g of layer) {
         const len = g.P.bars.length * bpb, inst = song.insts[g.P.on], base = baseOf(inst.kind);
         for (let k = 0; k < g.x; k++, pos += len / g.speed) {
