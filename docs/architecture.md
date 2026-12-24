@@ -153,7 +153,7 @@ Each folder has a file with the screen's name, which is the only one that `main.
 | `results/` | None |
 | `editor/` | `highlight.js` colours the code, `song-map.js` draws the strip with the whole chart, `listen.js` plays from a place in the song, `guide.js` fills the guide, `song-menu.js` is the Song dialog |
 | `settings/` | `pages/` has a file for each kind of page: `options.js` (playing and timing), `keyboard.js`, `ready-made.js`, `look-fields.js` (the five pages made from `config/fields.js`), `config-file.js` and `file-format.js`. `preview.js` is the moving example, `color-picker.js` the colour picker |
-| `calibrator/` | `measure.js` works out the delay from the taps, `pictures.js` draws the amplifier and the lane |
+| `calibrator/` | `measure.js` works out the delay from the taps, `pictures.js` draws the amplifier and the lane, `views.js` has the HTML and the words |
 
 The fixed HTML of a screen is in `index.html`. The settings and the calibrator make their own.
 
@@ -180,7 +180,6 @@ Each of these still holds the work of several files. They are split one componen
 | File today | Holds |
 |---|---|
 | `songs/setlist.js` | `blank.js` and `random-song.js` too |
-| `screens/calibrator/calibrator.js` | The whole calibrator |
 | `screens/settings/settings.js` | All settings pages |
 | `main.js` | `storage/`, `ui/`, `songs/library.js`, `hud.js` and `pause.js` of the play screen, and the menu, results and editor |
 | `ui/base.css` | The styles of every screen |
