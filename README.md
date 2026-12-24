@@ -11,7 +11,15 @@ A free rhythm game for phones and computers. Its songs are written in Strum Lang
 
 ## Play
 
-Download this repository and open `index.html` in a browser. There is nothing to install or build, and it works offline.
+You need [Node](https://nodejs.org) 26.15.0 or newer within version 26, and [pnpm](https://pnpm.io). Download this repository, and in its folder run:
+
+```bash
+pnpm start
+```
+
+Then open http://localhost:7625 in a browser. The first start also downloads the tools for working on the code. To play without them, run `node scripts/serve.js` instead, which needs no pnpm and no network.
+
+Opening `index.html` with a double click does not work, because browsers do not load JavaScript modules from disk.
 
 | | Keys |
 |---|---|
@@ -51,8 +59,6 @@ section "Lift" x2  { play main up 2  play root up 2  play beat  star 1..2 }
 **Listen** plays it, and **Play it** starts the game. **Guide** explains the whole language. Songs start with their language version, and [the rules for versions](docs/strum-versions.md) say what will never change.
 
 ## Test
-
-You need [Node](https://nodejs.org) 26.15.0 or newer within version 26, and [pnpm](https://pnpm.io).
 
 ```bash
 pnpm install

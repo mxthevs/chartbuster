@@ -13,6 +13,7 @@ The first open source version. The game itself already existed, so this lists wh
 
 ### Changed
 
+- The game is started with `pnpm start`, and no longer by opening `index.html`. Songs and scores saved the old way do not appear at the new address.
 - The fonts come with the game, so it works offline and asks nothing of other websites.
 
 ### Fixed
