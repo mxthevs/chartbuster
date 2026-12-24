@@ -69,6 +69,10 @@ pnpm test:browser
 - **Built-in songs:** CC BY 4.0. See the [credits](SONGS.md).
 - **Fonts:** SIL Open Font License 1.1, made by others. See [fonts](fonts/README.md).
 
+## Use of AI
+
+The code, documents and built-in songs were written by AI, directed and reviewed by a person. [AI-DECLARATION.md](AI-DECLARATION.md) has the details.
+
 ## Not affiliated
 
 Chartbuster is an independent project. Guitar Hero, Rock Band, Clone Hero and YARG are other people's projects, and their names belong to their owners. Chartbuster is not affiliated with, endorsed by or sponsored by any of them. They are mentioned only to describe the kind of game this is.
