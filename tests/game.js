@@ -7,4 +7,6 @@ export * from '../src/config/ready-made.js';
 export * from '../src/config/spec.js';
 export * from '../src/config/write-config.js';
 export * from '../src/config/keys.js';
+export { Run } from '../src/game/run.js';
+export { fullScore, multiplier, summarize } from '../src/game/scoring.js';
 export { SETLIST, rollSong, BLANK } from '../src/songs/setlist.js';
