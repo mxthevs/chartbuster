@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const root = path.join(__dirname, '..', '..');
-const MARK = '  // keep the place across';
+const END = /}\s*$/; // of the block that all of app.js is in
 
 let browser;
 async function open({ saved, savedAs = 'chartbuster', ...context } = {}) {
@@ -12,10 +12,10 @@ async function open({ saved, savedAs = 'chartbuster', ...context } = {}) {
   const ctx = await browser.newContext({ viewport: { width: 1180, height: 820 }, ...context });
   await ctx.route('**/app.js', (route) => {
     const source = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
-    if (!source.includes(MARK)) throw new Error('tests/browser/open.js can no longer find its place in app.js');
+    if (!END.test(source)) throw new Error('tests/browser/open.js can no longer find its place in app.js');
     return route.fulfill({
       contentType: 'text/javascript',
-      body: source.replace(MARK, `  window.__t = { stage, DB, settings, calib, results };\n${MARK}`),
+      body: source.replace(END, '  window.__t = { stage, DB, settings, calib, results };\n}'),
     });
   });
   const outside = []; // the game must work without a network: anything it asks for is refused, and listed here

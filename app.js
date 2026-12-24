@@ -756,26 +756,7 @@
   };
   $('recal').onclick = () => calibrate('result');
 
-  // keep the place across a republish
-  window.claude?.hot?.snapshot(() => ({
-    edit: screen === 'edit' ? { id: cur.id, src: T.value } : null,
-    set: screen === 'settings' ? { page: settings.page, draft: settings.draft } : null,
-  }));
-  const boot = (d) => {
-    levels();
-    hint();
-    if (d?.edit) {
-      let s = all().find((x) => x.id === d.edit.id);
-      if (!s) DB.songs.push((s = { id: d.edit.id, src: d.edit.src }));
-      s.src = d.edit.src;
-      openEdit(s);
-    } else {
-      deck();
-      if (d?.set) {
-        settings.draft = d.set.draft;
-        openSettings(d.set.page);
-      }
-    }
-  };
-  window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);
+  levels();
+  hint();
+  deck();
 }
