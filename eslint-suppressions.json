@@ -10,11 +10,6 @@
       "count": 2
     }
   },
-  "src/config/keys.js": {
-    "@stylistic/max-len": {
-      "count": 1
-    }
-  },
   "src/config/look.js": {
     "@stylistic/max-len": {
       "count": 3

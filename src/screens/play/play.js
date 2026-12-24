@@ -1,6 +1,6 @@
 // Stage: draws the highway and runs the rules of play. No menus in here.
 import { Sound } from '../../audio/band.js';
-import { Keys } from '../../config/keys.js';
+import { defaultKeys, keyLabel, keyName } from '../../config/keys.js';
 import { Look } from '../../config/look.js';
 import { Strum } from '../../strum/strum.js';
 
@@ -59,7 +59,7 @@ export class Stage {
     this.keys = new Map();
     this.n = 3;
     this.press = Array(5).fill(0);
-    this.keyset = Keys.fresh();
+    this.keyset = defaultKeys();
     this.skin(Look.fresh());
     new ResizeObserver(() => this.size()).observe(canvas);
     canvas.addEventListener('pointerdown', (e) => {
@@ -91,7 +91,7 @@ export class Stage {
     this.skin(this.look); // show key names rather than tap hints
     addEventListener('keydown', (e) => {
       if (!this.live || this.pausing || this.over || (e.ctrlKey && !/^Control/.test(e.code)) || e.metaKey) return;
-      const k = Keys.name(e),
+      const k = keyName(e),
         star = k === this.opt.keys.star,
         a = this.opt.keys[this.n].indexOf(k);
       if (a < 0 && !star) return;
@@ -203,7 +203,7 @@ export class Stage {
         g.fill();
       } else if (mark === 'shape') this.symbol(g, this.n === 5 ? l : l * 2);
       else {
-        const s = mark === 'key' && this.kb ? Keys.label((this.opt?.keys || this.keyset)[this.n][l]) : String(l + 1);
+        const s = mark === 'key' && this.kb ? keyLabel((this.opt?.keys || this.keyset)[this.n][l]) : String(l + 1);
         g.font = `700 ${s.length === 1 ? 70 : Math.min(54, 200 / s.length)}px Barlow,sans-serif`;
         g.textAlign = 'center';
         g.textBaseline = 'middle';
@@ -828,7 +828,7 @@ export class Stage {
       g.textAlign = 'center';
       g.textBaseline = 'middle';
       for (let l = 0; l < N; l++) {
-        const s = Keys.label(this.opt.keys[N][l]),
+        const s = keyLabel(this.opt.keys[N][l]),
           on = this.held(l) || this.press[l] > 0.5;
         g.font = `700 ${Math.round(R * (s.length === 1 ? 0.42 : Math.min(0.36, 1.3 / s.length)))}px Barlow,sans-serif`;
         g.fillStyle = on ? '#1a1216' : '#fff';

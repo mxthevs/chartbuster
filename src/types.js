@@ -145,7 +145,7 @@
 
 /**
  * The key for each lane, with three lanes and with five, and for star power.
- * See Keys.name() for how a key is written.
+ * See keyName() for how a key is written.
  *
  * @typedef {{ 3: string[]; 5: string[]; star: string }} KeyBindings
  */

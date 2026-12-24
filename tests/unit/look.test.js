@@ -1,7 +1,7 @@
-// The config file format, version 1, and the key bindings it can carry.
+// The config file format, version 1.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Look, Keys } from '../game.js';
+import { Look, defaultKeys } from '../game.js';
 
 const fails = (source, line, pattern) =>
   assert.throws(
@@ -15,7 +15,7 @@ const fails = (source, line, pattern) =>
 
 test('every ready-made look survives being written and read back', () => {
   for (const preset of Look.PRESETS) {
-    const set = { speed: 1.2, fail: true, buzz: false, keys: Keys.fresh() };
+    const set = { speed: 1.2, fail: true, buzz: false, keys: defaultKeys() };
     const back = Look.parse(Look.write(preset.look, { name: preset.name, by: 'Someone', set }));
     assert.deepEqual(back.look, Look.clean(preset.look), preset.name);
     assert.deepEqual(back.keys, set.keys);
@@ -49,21 +49,6 @@ test('mistakes name the line', () => {
     3,
     /two lanes/,
   );
-});
-
-test('a key that is already in use swaps places', () => {
-  const keys = Keys.fresh();
-  Keys.set(keys, 3, 0, 's');
-  assert.deepEqual(keys[3], ['s', 'a', 'j']);
-  assert.match(Keys.set(keys, 3, 0, 'Space'), /star power/);
-});
-
-test('keys saved by the first version still load', () => {
-  assert.deepEqual(Keys.clean(['q', 'w', 'e', 'Space']), {
-    3: ['q', 'w', 'e'],
-    5: ['a', 's', 'd', 'j', 'k'],
-    star: 'Space',
-  });
 });
 
 test("configs made under the game's earlier names still open", () => {

@@ -1,6 +1,6 @@
 // The settings page: a list of pages on the left, the chosen page beside it, and a live preview of the stage.
 // `app` gives it DB (what is saved), save(), calibrate() and leave().
-import { Keys } from '../../config/keys.js';
+import { bindKey, defaultKeys, isBindable, keyLabel, keyName, LANE_NAMES } from '../../config/keys.js';
 import { Look } from '../../config/look.js';
 import { Picker } from './color-picker.js';
 import { Stage } from '../play/play.js';
@@ -402,7 +402,7 @@ export class Settings {
     if (b.classList.contains('ink')) return this.ink(b);
     if (b.id === 'cal') return this.app.calibrate();
     if (b.id === 'kreset') {
-      db.set.keys = Keys.fresh();
+      db.set.keys = defaultKeys();
       this.app.save();
       return this.setGrab(null, 'Keys are back to the defaults.');
     }
@@ -498,7 +498,7 @@ export class Settings {
     const K = this.db.set.keys,
       row = (g, i, name) => {
         const id = `k-${g}-${i}`;
-        return `<div class="set"><span id="n${id}">${name}</span><button id="${id}" aria-describedby="n${id}">${this.grab === id ? 'Press a key' : this.esc(Keys.label(g === 'star' ? K.star : K[g][i]))}</button></div>`;
+        return `<div class="set"><span id="n${id}">${name}</span><button id="${id}" aria-describedby="n${id}">${this.grab === id ? 'Press a key' : this.esc(keyLabel(g === 'star' ? K.star : K[g][i]))}</button></div>`;
       };
     return (
       row('star', 0, 'Star power') +
@@ -506,7 +506,7 @@ export class Settings {
         [3, 'Easy and Medium'],
         [5, 'Hard and Expert'],
       ]
-        .map(([g, t]) => `<h3>${t}</h3>` + Keys.names[g].map((n, i) => row(g, i, n)).join(''))
+        .map(([g, t]) => `<h3>${t}</h3>` + LANE_NAMES[g].map((n, i) => row(g, i, n)).join(''))
         .join('') +
       '<button class="reset" id="kreset">Reset all keys</button>'
     );
@@ -533,15 +533,15 @@ export class Settings {
         e.stopPropagation();
         swallow = true;
         if (e.repeat) return;
-        const k = Keys.name(e),
+        const k = keyName(e),
           [, g, i] = id.split('-');
         if (e.code === 'Escape') {
           this.setGrab(null);
           this.$('#' + id).focus();
           return;
         }
-        if (!Keys.allowed(k)) return this.tell('That key is reserved. Try another.');
-        const msg = Keys.set(this.db.set.keys, g, +i, k);
+        if (!isBindable(k)) return this.tell('That key is reserved. Try another.');
+        const msg = bindKey(this.db.set.keys, g, +i, k);
         this.app.save();
         this.setGrab(null, msg);
         this.$('#' + id).focus();

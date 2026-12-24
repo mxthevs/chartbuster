@@ -1,6 +1,6 @@
 // Config files: how the game looks, plus keys and play options. FIELDS is the whole spec:
 // the settings page, the checker, the written spec and the JSON Schema are all made from it.
-import { Keys } from './keys.js';
+import { isBindable } from './keys.js';
 
 export const Look = (() => {
   const VERSION = 1,
@@ -495,7 +495,7 @@ export const Look = (() => {
       known(v.keys, 'keys.', ['three', 'five', 'star']);
       out.keys = {};
       const ok = (k) =>
-        typeof k === 'string' && (/^[a-z0-9]$/.test(k) || /^[A-Z][A-Za-z]+\d?$/.test(k)) && Keys.allowed(k);
+        typeof k === 'string' && (/^[a-z0-9]$/.test(k) || /^[A-Z][A-Za-z]+\d?$/.test(k)) && isBindable(k);
       for (const [g, n] of KEYS) {
         const a = v.keys[g];
         if (!Array.isArray(a) || a.length !== n)

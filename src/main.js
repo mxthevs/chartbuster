@@ -1,7 +1,7 @@
 // Screens: setlist, stage, results, editor, settings.
 import { Sound } from './audio/band.js';
 import { Calibrator } from './screens/calibrator/calibrator.js';
-import { Keys } from './config/keys.js';
+import { keyLabel, repairKeys } from './config/keys.js';
 import { Look } from './config/look.js';
 import { Settings } from './screens/settings/settings.js';
 import { BLANK, SETLIST, rollSong } from './songs/setlist.js';
@@ -29,7 +29,7 @@ try {
   );
   Object.assign(DB, s, { set: { ...DB.set, ...s.set } });
 } catch {}
-DB.set.keys = Keys.clean(DB.set.keys);
+DB.set.keys = repairKeys(DB.set.keys);
 DB.look = Look.clean(DB.look);
 DB.looks = (Array.isArray(DB.looks) ? DB.looks : [])
   .filter((l) => typeof l?.name === 'string')
@@ -275,7 +275,7 @@ const stage = new Stage($('stage'), {
       ? 'Star power on'
       : s.star >= 0.5
         ? s.kb
-          ? `Press ${Keys.label(s.opt.keys.star)} for star power`
+          ? `Press ${keyLabel(s.opt.keys.star)} for star power`
           : 'Tap up here for star power'
         : s.streak >= 5
           ? s.streak + ' in a row'
@@ -377,9 +377,9 @@ addEventListener('keydown', (e) => {
 });
 function hint() {
   const b = DB.set.keys,
-    n = b[Strum.LEVELS[DB.level].lanes].map(Keys.label);
+    n = b[Strum.LEVELS[DB.level].lanes].map(keyLabel);
   $('hint').textContent =
-    `Play with ${n.slice(0, -1).join(', ')} and ${n.at(-1)}. ${Keys.label(b.star)} for star power, Esc to pause.`;
+    `Play with ${n.slice(0, -1).join(', ')} and ${n.at(-1)}. ${keyLabel(b.star)} for star power, Esc to pause.`;
 }
 
 function results(r) {
