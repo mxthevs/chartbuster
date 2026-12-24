@@ -15,6 +15,8 @@ export default [
     languageOptions: { sourceType: 'module' },
     rules: {
       complexity: ['error', 10],
+      // braces around a body on a line of its own, and around both halves of an if when one has them
+      curly: ['error', 'multi-line', 'consistent'],
       'max-lines-per-function': ['error', { max: 60, skipBlankLines: true, skipComments: true }],
       '@stylistic/max-len': ['error', { code: 120 }],
       'no-empty': ['error', { allowEmptyCatch: true }],

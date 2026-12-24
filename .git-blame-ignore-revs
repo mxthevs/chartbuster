@@ -3,3 +3,6 @@
 
 # Format everything with Prettier
 678678fae687c3f31ca589b050f60686af71898d
+
+# Add braces around a body on a line of its own
+f1d838b83945380d6f6145ef5d4cf2fafc004ebe
