@@ -135,6 +135,13 @@
       </div>
     </dialog>
 
+    <script>
+      // modules do not load from disk, and without this the page would just stay empty
+      if (location.protocol === 'file:') {
+        document.body.innerHTML =
+          '<p class="col" style="margin-top: 20vh">Chartbuster needs its own small server. In its folder, run <b>pnpm start</b> and open the address it shows. README.md has the details.</p>';
+      }
+    </script>
     <script type="module" src="app.js"></script>
   </body>
 </html>
