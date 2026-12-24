@@ -4,426 +4,12 @@
 import { StrumError } from './error.js';
 import { GUIDE, guideText } from './guide.js';
 import { LEVELS } from './levels.js';
-import { LIMITS, VERSION } from './limits.js';
-import { DRUMS, KINDS, PITCH_CLASSES, SCALES } from './music.js';
+import { LIMITS } from './limits.js';
+import { DRUMS, KINDS, SCALES } from './music.js';
+import { parse } from './parser.js';
 import { rng } from './random.js';
-import { EXAMPLES, INSTRUMENT_OPTIONS, MELODY_OPTIONS, PLAY_OPTIONS, RESERVED } from './words.js';
 
 export const Strum = (() => {
-  // ---------- parser ----------
-  function parse(src) {
-    let i = 0,
-      nest = 0;
-    const breaks = [];
-    for (let k = src.indexOf('\n'); k >= 0; k = src.indexOf('\n', k + 1)) breaks.push(k);
-    const lineAt = (p) => {
-      let lo = 0,
-        hi = breaks.length;
-      while (lo < hi) {
-        const mid = (lo + hi) >> 1;
-        if (breaks[mid] < p) lo = mid + 1;
-        else hi = mid;
-      }
-      return lo + 1;
-    }; // line breaks before p, plus one
-    const fail = (msg, p = i) => {
-      throw new StrumError(msg, lineAt(p));
-    };
-    const inside = (read) => {
-      if (++nest > LIMITS.nest) fail('Too many things are nested inside each other here');
-      const r = read();
-      nest--;
-      return r;
-    };
-    const ws = () => {
-      for (;;) {
-        while (i < src.length && /\s/.test(src[i])) i++;
-        if (src[i] === '/' && src[i + 1] === '/') {
-          while (i < src.length && src[i] !== '\n') i++;
-        } else return;
-      }
-    };
-    const at = (re) => {
-      ws();
-      re.lastIndex = i;
-      const m = re.exec(src);
-      return m && m.index === i ? m[0] : null;
-    };
-    const ID = /[A-Za-z_]\w*/y;
-    const peek = () => at(ID);
-    const is = (s) => {
-      ws();
-      return src.startsWith(s, i);
-    };
-    const eat = (s) => {
-      if (is(s)) {
-        i += s.length;
-        return true;
-      }
-      return false;
-    };
-    const need = (s, why) => {
-      if (!eat(s)) fail(`Expected “${s}” ${why}`);
-    };
-    const word = (w) => {
-      if (peek() === w) {
-        i += w.length;
-        return true;
-      }
-      return false;
-    };
-    const ident = (what) => {
-      const w = peek();
-      if (!w) fail(`Expected ${what}`);
-      i += w.length;
-      return w;
-    };
-    const str = (what) => {
-      const s = at(/"[^"\n]*"/y);
-      if (!s) fail(`Expected ${what} in double quotes`);
-      i += s.length;
-      return s.slice(1, -1);
-    };
-
-    const LEVELS = [['||'], ['&&'], ['==', '!=', '<=', '>=', '<', '>'], ['+', '-'], ['*', '/', '%']];
-    function expr(l = 0) {
-      if (l === LEVELS.length) return inside(unary);
-      let a = expr(l + 1);
-      for (;;) {
-        ws();
-        const op = LEVELS[l].find((o) => src.startsWith(o, i));
-        if (!op) return a;
-        i += op.length;
-        a = { op, a, b: expr(l + 1) };
-      }
-    }
-    function unary() {
-      if (eat('-')) return { op: '-', a: { n: 0 }, b: inside(unary) };
-      if (is('!') && !is('!=')) {
-        eat('!');
-        return { op: '!', a: inside(unary) };
-      }
-      if (eat('(')) {
-        const e = expr();
-        need(')', 'to close the bracket');
-        return e;
-      }
-      const num = at(/\d+(\.\d+)?|\.\d+/y);
-      if (num) {
-        i += num.length;
-        return { n: +num };
-      }
-      const p = i,
-        w = peek();
-      if (!w) fail('Expected a number or a variable');
-      i += w.length;
-      if (eat('(')) return { fn: w, args: args(expr), line: lineAt(p) };
-      return { v: w, line: lineAt(p) };
-    }
-    function args(item) {
-      const out = [];
-      if (eat(')')) return out;
-      do out.push(item());
-      while (eat(','));
-      need(')', 'after the arguments');
-      return out;
-    }
-
-    // a value that must follow a word: "slow" then a new command means the number was forgotten
-    const names = new Set();
-    function value(word, p) {
-      const w = peek(),
-        start = at(/[\w.(!-]/y);
-      if (!start || at(/\.\./y) || (w && RESERVED.has(w) && !names.has(w)))
-        fail(`“${word}” needs a number, like “${word} ${EXAMPLES[word] ?? 2}”`, p);
-      return expr();
-    }
-    function notation() {
-      // raw text up to }, then steps
-      need('{', 'to start the notes');
-      const start = i;
-      let text = '';
-      while (i < src.length && src[i] !== '}') {
-        if (src[i] === '/' && src[i + 1] === '/')
-          while (i < src.length && src[i] !== '\n') {
-            text += ' ';
-            i++;
-          }
-        else text += src[i++];
-      }
-      if (src[i] !== '}') fail('These notes are never closed with “}”', start - 1);
-      i++;
-      const bars = [[]],
-        stack = [bars[0]];
-      for (const m of text.matchAll(/\n|\||\[|\]|[^\s[\]|]+/g)) {
-        const tok = m[0],
-          p = start + m.index,
-          cur = stack[stack.length - 1];
-        if (tok.length > LIMITS.token) fail('This note is too long', p);
-        if (tok === '\n') {
-          if (stack.length === 1 && cur.length) {
-            bars.push([]);
-            stack[0] = bars[bars.length - 1];
-          }
-        } else if (tok === '|') {
-          if (stack.length > 1) fail('Close “]” before the bar line', p);
-          bars.push([]);
-          stack[0] = bars[bars.length - 1];
-        } else if (tok === '[') {
-          if (stack.length > LIMITS.nest) fail('Too many “[” are nested inside each other here', p);
-          const g = { group: [] };
-          cur.push(g);
-          stack.push(g.group);
-        } else if (tok === ']') {
-          if (stack.length < 2) fail('This “]” has no matching “[”', p);
-          if (!cur.length) fail('Empty “[ ]”', p);
-          stack.pop();
-        } else if (/^\??(\*\d+)?$/.test(tok) && cur.length && cur[cur.length - 1].group) {
-          const g = cur[cur.length - 1];
-          if (tok[0] === '?') g.maybe = true;
-          const n = Math.min(64, +(tok.split('*')[1] || 1));
-          for (let k = 1; k < n; k++) cur.push(g);
-        } else {
-          const [, body, rep] = /^(.*?)(?:\*(\d+))?$/.exec(tok),
-            s = step(body, p);
-          for (let k = Math.min(64, +(rep || 1)); k > 0; k--) cur.push(s);
-        }
-      }
-      if (stack.length > 1) fail('A “[” is never closed', start);
-      const full = bars.filter((b) => b.length);
-      if (!full.length) fail('There are no notes here', start);
-      return full;
-    }
-    function step(tok, p) {
-      if (tok === '.') return { rest: true };
-      if (tok === '~') return { tie: true };
-      const m = /^(.+?)([pcm]*)(!?)(\??)$/.exec(tok),
-        line = lineAt(p);
-      const alts = (m ? m[1] : tok).split('/').map((a) => a.split('+').map((s) => atom(s, tok, p)));
-      return {
-        alts,
-        line,
-        power: m[2].includes('p'),
-        chord: m[2].includes('c'),
-        palm: m[2].includes('m'),
-        accent: !!m[3],
-        maybe: !!m[4],
-      };
-    }
-    function atom(s, tok, p) {
-      let m;
-      if ((m = /^([#b]?)([1-9])([',]*)$/.exec(s)))
-        return {
-          deg: +m[2],
-          acc: m[1] === '#' ? 1 : m[1] ? -1 : 0,
-          oct: [...m[3]].reduce((o, c) => o + (c === "'" ? 1 : -1), 0),
-        };
-      if ((m = /^([A-G])([#b]?)([0-8])$/.exec(s)))
-        return { midi: PITCH_CLASSES[m[1]] + (m[2] === '#' ? 1 : m[2] ? -1 : 0) + 12 * (+m[3] + 1) };
-      if (Object.hasOwn(DRUMS, s)) return { drum: s };
-      fail(`I can't read the note “${tok}”`, p);
-    }
-    const opts = (allowed) => {
-      const o = {};
-      for (;;) {
-        const w = peek();
-        if (!allowed.includes(w)) return o;
-        const p = i;
-        i += w.length;
-        o[w] = value(w, p);
-      }
-    };
-    const block = (why) => {
-      need('{', why);
-      const out = [];
-      while (!eat('}')) {
-        ws();
-        if (i >= src.length) fail('A “{” is never closed');
-        out.push(inside(stmt));
-      }
-      return out;
-    };
-
-    function version() {
-      // the first command, if it is there. Checked before the rest is read, which may be written in ways this version does not know
-      ws();
-      const p = i;
-      if (peek() !== 'strum') return;
-      i += 5;
-      if (is('(')) {
-        i = p;
-        return;
-      } // a definition may have this name
-      const n = at(/[\w.]+/y);
-      if (!/^0*[1-9]\d*$/.test(n || '')) fail('The language version is a whole number, like “strum 1”', p);
-      i += n.length;
-      if (+n > VERSION)
-        throw Object.assign(new StrumError(`This song needs a newer version of the game (Strum ${n})`, lineAt(p)), {
-          newer: true,
-        });
-    }
-    function stmt() {
-      ws();
-      const p = i,
-        w = peek(),
-        line = lineAt(p);
-      if (!w) fail(`I didn't expect “${src[i]}” here`);
-      i += w.length;
-      const N = (o) => ({ k: w, line, ...o });
-      switch (w) {
-        case 'title':
-        case 'artist':
-        case 'color':
-          return N({ s: str(`the ${w}`) });
-        case 'bpm':
-        case 'seed':
-        case 'beats':
-        case 'swing':
-          return N({ e: value(w, p) });
-        case 'key': {
-          const t = at(/[A-G][#b]?/y);
-          if (!t) fail('Expected a key such as E or F#');
-          i += t.length;
-          let mode = ident('a scale such as minor');
-          const two = mode + ' ' + peek();
-          if (Object.hasOwn(SCALES, two)) {
-            word(peek());
-            mode = two;
-          } // such as: melodic minor
-          if (!Object.hasOwn(SCALES, mode)) fail(`Unknown scale “${mode}”. Try ${Object.keys(SCALES).join(', ')}`);
-          return N({
-            pc: (PITCH_CLASSES[t[0]] + (t[1] === '#' ? 1 : t[1] ? 11 : 0)) % 12,
-            mode,
-            label: t + ' ' + mode,
-          });
-        }
-        case 'inst': {
-          const name = ident('a name');
-          need('=', 'after the instrument name');
-          const kind = ident('an instrument');
-          if (!Object.hasOwn(KINDS, kind)) fail(`Unknown instrument “${kind}”. Try ${Object.keys(KINDS).join(', ')}`);
-          return N({ name, kind, o: opts(INSTRUMENT_OPTIONS) });
-        }
-        case 'riff': {
-          const name = ident('a name');
-          if (!word('on')) fail('Expected “on” and an instrument name');
-          return N({ name, on: ident('an instrument name'), bars: notation() });
-        }
-        case 'gen': {
-          const name = ident('a name');
-          if (!word('on')) fail('Expected “on” and an instrument name');
-          return N({ name, on: ident('an instrument name'), o: opts(MELODY_OPTIONS) });
-        }
-        case 'section': {
-          const name = str('the section name');
-          let x, bars, to;
-          for (;;) {
-            const q = at(/x\d+\b/y);
-            if (q) {
-              i += q.length;
-              x = { n: +q.slice(1) };
-            } else {
-              const p = i;
-              if (word('x')) x = value('x', p);
-              else if (word('bars')) bars = value('bars', p);
-              else if (word('to')) to = value('to', p);
-              else break;
-            }
-          }
-          return N({ name, x, bars, to, body: block('to start the section') });
-        }
-        case 'play': {
-          const segs = [];
-          do {
-            const ln = (ws(), lineAt(i)),
-              name = ident('a riff name'),
-              seg = { name, line: ln, mods: [] };
-            for (;;) {
-              const q = at(/x\d+\b/y),
-                m = peek();
-              if (q) {
-                i += q.length;
-                seg.x = { n: +q.slice(1) };
-              } else if (word('x')) seg.x = value('x', i - 1);
-              else if (word('rev')) seg.rev = true;
-              else if (PLAY_OPTIONS.includes(m)) {
-                const p = i;
-                i += m.length;
-                seg.mods.push([m, value(m, p)]);
-              } else break;
-            }
-            segs.push(seg);
-          } while (eat(','));
-          return N({ segs });
-        }
-        case 'chart':
-          if (is('{')) return N({ bars: notation() });
-          return N({
-            from: ident('an instrument name, “none”, or “{”'),
-            density: word('density') ? value('density', i - 1) : null,
-          });
-        case 'ease': {
-          const dir = word('in') ? 'in' : word('out') ? 'out' : fail('Expected “in” or “out”, as in: ease in 2');
-          return N({ dir, e: value('ease ' + dir, p) });
-        }
-        case 'star': {
-          ws();
-          if (at(/[\d(]/y)) {
-            const a = expr();
-            return N({ a, b: eat('..') ? expr() : a });
-          }
-          return N({});
-        }
-        case 'let': {
-          const name = ident('a variable name');
-          need('=', 'after the variable name');
-          names.add(name);
-          return N({ name, e: expr() });
-        }
-        case 'repeat':
-          return N({ e: value(w, p), body: block('after repeat') });
-        case 'for': {
-          const name = ident('a variable name');
-          names.add(name);
-          if (!word('in')) fail('Expected “in”, as in: for i in 1..4');
-          const a = expr();
-          need('..', 'between the two ends');
-          return N({ name, a, b: expr(), body: block('after for') });
-        }
-        case 'if': {
-          const e = expr(),
-            body = block('after if');
-          let other = null;
-          if (word('else')) other = peek() === 'if' ? [inside(stmt)] : block('after else');
-          return N({ e, body, other });
-        }
-        case 'def': {
-          const name = ident('a name');
-          need('(', 'after the name');
-          return N({
-            name,
-            params: args(() => {
-              const n = ident('a parameter name');
-              names.add(n);
-              return n;
-            }),
-            body: block('to start the definition'),
-          });
-        }
-      }
-      if (w === 'strum' && !is('(')) fail('The language version goes at the very top of the song', p);
-      if (eat('(')) return { k: 'call', name: w, args: args(expr), line };
-      fail(`Unknown command “${w}”`, p);
-    }
-    version();
-    const out = [];
-    for (;;) {
-      ws();
-      if (i >= src.length) return out;
-      out.push(stmt());
-    }
-  }
-
   // ---------- interpreter ----------
   function compile(src, { rate = 1 } = {}) {
     const ast = parse(src);
@@ -466,12 +52,12 @@ export const Strum = (() => {
     const work = (e, env) => {
       if (--math < 0) bad('This song has too much to work out. Is a loop too long?', line);
       if (!e) return undefined;
-      if ('n' in e) return e.n;
-      if (e.v) {
-        for (let s = env; s; s = s.up) if (e.v in s.vars) return s.vars[e.v];
-        bad(`Unknown variable “${e.v}”`, e.line);
+      if (e.type === 'number') return e.value;
+      if (e.type === 'variable') {
+        for (let s = env; s; s = s.up) if (e.name in s.vars) return s.vars[e.name];
+        bad(`Unknown variable “${e.name}”`, e.line);
       }
-      if (e.fn) {
+      if (e.type === 'function') {
         const a = e.args.map((x) => ev(x, env));
         const F = {
           rand: () => {
@@ -485,15 +71,15 @@ export const Strum = (() => {
           abs: () => Math.abs(a[0]),
           floor: () => Math.floor(a[0]),
         };
-        if (!Object.hasOwn(F, e.fn)) bad(`Unknown function “${e.fn}”. Try ${Object.keys(F).join(', ')}`, e.line);
-        return F[e.fn]();
+        if (!Object.hasOwn(F, e.name)) bad(`Unknown function “${e.name}”. Try ${Object.keys(F).join(', ')}`, e.line);
+        return F[e.name]();
       }
-      const a = ev(e.a, env);
-      if (e.op === '!') return +!a;
-      if (e.op === '&&') return a ? ev(e.b, env) : a;
-      if (e.op === '||') return a || ev(e.b, env);
-      const b = ev(e.b, env);
-      switch (e.op) {
+      if (e.type === 'not') return +!ev(e.operand, env);
+      const a = ev(e.left, env);
+      if (e.operator === '&&') return a ? ev(e.right, env) : a;
+      if (e.operator === '||') return a || ev(e.right, env);
+      const b = ev(e.right, env);
+      switch (e.operator) {
         case '+':
           return a + b;
         case '-':
@@ -559,7 +145,7 @@ export const Strum = (() => {
             return;
           }
           if (s.group) return walk(s.group, at, w);
-          last = { b: at, d: w, s, atoms: s.alts[Math.floor(rand() * s.alts.length)] };
+          last = { b: at, d: w, s, atoms: s.choices[Math.floor(rand() * s.choices.length)] };
           out.push(last);
           cells -= last.atoms.length;
         });
@@ -578,8 +164,8 @@ export const Strum = (() => {
       const leap = Math.max(1, Math.floor(o.leap ?? 2)),
         hold = o.hold ?? 0.4,
         r = o.seed != null ? rng(o.seed) : rand;
-      const note = (deg, x = {}) => ({ alts: [[{ deg, acc: 0, oct: 0 }]], line, ...x });
-      const drum = (s) => ({ alts: [s.split('+').map((d) => ({ drum: d }))], line });
+      const note = (deg, x = {}) => ({ choices: [[{ degree: deg, accidental: 0, octaves: 0 }]], line, ...x });
+      const drum = (s) => ({ choices: [s.split('+').map((d) => ({ drum: d }))], line });
       const strong = (k) =>
         k === 0 ? 1 : (k * 2) % n === 0 ? 0.8 : (k * 4) % n === 0 ? 0.55 : (k * 8) % n === 0 ? 0.2 : 0;
       let deg = Math.min(hi, Math.max(lo, 1));
@@ -645,55 +231,56 @@ export const Strum = (() => {
             'riff',
             'gen',
             'def',
-          ].includes(s.k)
+          ].includes(s.type)
         )
-          bad(`“${s.k}” belongs outside a section`, s.line);
-        if (!S.sec && ['play', 'chart', 'star', 'ease'].includes(s.k)) bad(`“${s.k}” belongs inside a section`, s.line);
-        switch (s.k) {
+          bad(`“${s.type}” belongs outside a section`, s.line);
+        if (!S.sec && ['play', 'chart', 'star', 'ease'].includes(s.type))
+          bad(`“${s.type}” belongs inside a section`, s.line);
+        switch (s.type) {
           case 'title':
           case 'artist':
-            song[s.k] = s.s;
+            song[s.type] = s.text;
             break;
           case 'color':
-            if (!/^#[0-9a-f]{6}$/i.test(s.s)) bad('A color looks like "#a3122f"', s.line);
-            song.color = s.s;
+            if (!/^#[0-9a-f]{6}$/i.test(s.text)) bad('A color looks like "#a3122f"', s.line);
+            song.color = s.text;
             break;
           case 'bpm':
-            S.bpm = range(ev(s.e, env), 40, 300, 'bpm', s.line);
+            S.bpm = range(ev(s.value, env), 40, 300, 'bpm', s.line);
             if (!bpmSet) {
               song.bpm = S.bpm;
               bpmSet = true;
             }
             break;
           case 'seed':
-            rand = rng(ev(s.e, env));
+            rand = rng(ev(s.value, env));
             break;
           case 'beats':
-            S.beats = Math.floor(range(ev(s.e, env), 2, 12, 'beats', s.line));
+            S.beats = Math.floor(range(ev(s.value, env), 2, 12, 'beats', s.line));
             break;
           case 'swing':
-            S.swing = range(ev(s.e, env), 0, 0.5, 'swing', s.line);
+            S.swing = range(ev(s.value, env), 0, 0.5, 'swing', s.line);
             break;
           case 'key':
-            S.pc = s.pc;
-            S.mode = s.mode;
+            S.pc = s.pitchClass;
+            S.mode = s.scale;
             if (!song.sections.length) song.key = s.label;
             break;
           case 'inst': {
-            const o = evalOpts(s.o, env);
+            const o = evalOpts(s.options, env);
             for (const k in o) usable(o[k], k, s.line);
             song.insts[s.name] = { kind: s.kind, ...o };
             break;
           }
           case 'riff':
           case 'gen': {
-            const I = Object.hasOwn(song.insts, s.on) && song.insts[s.on];
-            if (!I) bad(`There is no instrument called “${s.on}”`, s.line);
-            pats[s.name] = { on: s.on, bars: s.bars || generate(evalOpts(s.o, env), I.kind, s.line) };
+            const I = Object.hasOwn(song.insts, s.instrument) && song.insts[s.instrument];
+            if (!I) bad(`There is no instrument called “${s.instrument}”`, s.line);
+            pats[s.name] = { on: s.instrument, bars: s.bars || generate(evalOpts(s.options, env), I.kind, s.line) };
             break;
           }
           case 'let': {
-            const v = ev(s.e, env);
+            const v = ev(s.value, env);
             let t = env;
             for (let q = env; q; q = q.up)
               if (s.name in q.vars) {
@@ -704,13 +291,13 @@ export const Strum = (() => {
             break;
           }
           case 'repeat': {
-            const n = range(ev(s.e, env), 0, 500, 'repeat', s.line);
+            const n = range(ev(s.value, env), 0, 500, 'repeat', s.line);
             for (let k = 0; k < n; k++) run(s.body, { vars: Object.create(null), up: env });
             break;
           }
           case 'for': {
-            const a = ev(s.a, env),
-              b = ev(s.b, env),
+            const a = ev(s.from, env),
+              b = ev(s.to, env),
               d = a <= b ? 1 : -1;
             if (Math.abs(b - a) > 500) bad('This loop is too long', s.line);
             for (let v = a; d > 0 ? v <= b : v >= b; v += d) {
@@ -722,8 +309,8 @@ export const Strum = (() => {
             break;
           }
           case 'if':
-            if (ev(s.e, env)) run(s.body, env);
-            else if (s.other) run(s.other, env);
+            if (ev(s.condition, env)) run(s.body, env);
+            else if (s.otherwise) run(s.otherwise, env);
             break;
           case 'def':
             defs[s.name] = s;
@@ -731,10 +318,10 @@ export const Strum = (() => {
           case 'call': {
             const d = Object.hasOwn(defs, s.name) && defs[s.name];
             if (!d) bad(`Nothing called “${s.name}” is defined`, s.line);
-            if (d.params.length !== s.args.length)
-              bad(`“${s.name}” takes ${d.params.length} value(s), not ${s.args.length}`, s.line);
+            if (d.parameters.length !== s.args.length)
+              bad(`“${s.name}” takes ${d.parameters.length} value(s), not ${s.args.length}`, s.line);
             const vars = Object.create(null);
-            d.params.forEach((p, n) => (vars[p] = ev(s.args[n], env)));
+            d.parameters.forEach((p, n) => (vars[p] = ev(s.args[n], env)));
             if ((S.depth = (S.depth || 0) + 1) > 40) bad(`“${s.name}” keeps calling itself`, s.line);
             run(d.body, { vars, up: root });
             S.depth--;
@@ -745,7 +332,7 @@ export const Strum = (() => {
             break;
           case 'play':
             S.sec.layers.push(
-              s.segs.map((g) => {
+              s.parts.map((g) => {
                 const P = Object.hasOwn(pats, g.name) && pats[g.name];
                 if (!P) {
                   if (!Object.hasOwn(song.insts, g.name)) bad(`There is no riff called “${g.name}”`, g.line);
@@ -763,10 +350,10 @@ export const Strum = (() => {
                   oct: 0,
                   vol: 1,
                   speed: 1,
-                  rev: g.rev,
-                  x: Math.floor(range(g.x ? ev(g.x, env) : 1, 1, 64, 'x', g.line)),
+                  rev: g.reversed,
+                  x: Math.floor(range(g.times ? ev(g.times, env) : 1, 1, 64, 'x', g.line)),
                 };
-                for (const [m, e] of g.mods) {
+                for (const [m, e] of g.changes) {
                   const v = ev(e, env);
                   if (m === 'fast' || m === 'slow') {
                     range(v, 0.125, 8, m, g.line);
@@ -792,10 +379,10 @@ export const Strum = (() => {
             }
             break;
           case 'ease':
-            S.sec.ease[s.dir] = range(ev(s.e, env), 0, 64, 'ease', s.line) * S.beats;
+            S.sec.ease[s.side] = range(ev(s.value, env), 0, 64, 'ease', s.line) * S.beats;
             break;
           case 'star':
-            S.sec.stars.push(s.a ? [ev(s.a, env), ev(s.b, env)] : [1, Infinity]);
+            S.sec.stars.push(s.first ? [ev(s.first, env), ev(s.last, env)] : [1, Infinity]);
             break;
         }
       }
@@ -824,7 +411,7 @@ export const Strum = (() => {
       );
       const total =
         (s.bars ? range(ev(s.bars, env), 1, 256, 'bars', s.line) * bpb : natural) *
-        Math.floor(s.x ? range(ev(s.x, env), 1, 64, 'x', s.line) : 1);
+        Math.floor(s.times ? range(ev(s.times, env), 1, 64, 'x', s.line) : 1);
       if (!total) bad(`Section “${s.name}” has nothing to play`, s.line);
       const end = s.to ? range(ev(s.to, env), 40, 300, 'to', s.line) : S.bpm,
         r = end / S.bpm - 1; // tempo glides evenly from S.bpm to end
@@ -870,7 +457,7 @@ export const Strum = (() => {
                     (a) =>
                       a.drum ||
                       bad(
-                        `“${a.deg ?? 'That'}” is a note, but “${g.P.on}” is a drum kit. Use ${Object.keys(DRUMS).join(' ')}`,
+                        `“${a.degree ?? 'That'}” is a note, but “${g.P.on}” is a drum kit. Use ${Object.keys(DRUMS).join(' ')}`,
                         n.s.line,
                       ),
                   );
@@ -878,8 +465,9 @@ export const Strum = (() => {
                   const set = new Set();
                   for (const a of n.atoms) {
                     if (a.drum) bad(`“${a.drum}” is a drum hit, but “${g.P.on}” is a ${inst.kind}`, n.s.line);
-                    const sh = 12 * (g.oct + (a.oct || 0)),
-                      m = (d) => (a.midi != null ? a.midi + 12 * g.oct : degMidi(a.deg + g.up + d, base) + a.acc + sh);
+                    const sh = 12 * (g.oct + (a.octaves || 0)),
+                      m = (d) =>
+                        a.midi != null ? a.midi + 12 * g.oct : degMidi(a.degree + g.up + d, base) + a.accidental + sh;
                     set.add(m(0));
                     if (n.s.power) {
                       set.add(m(0) + 7);
@@ -909,7 +497,9 @@ export const Strum = (() => {
             const lanes = [
               ...new Set(
                 n.atoms.map((a) =>
-                  a.deg >= 1 && a.deg <= 5 && !a.acc ? a.deg - 1 : bad('A chart uses lanes 1 to 5', n.s.line),
+                  a.degree >= 1 && a.degree <= 5 && !a.accidental
+                    ? a.degree - 1
+                    : bad('A chart uses lanes 1 to 5', n.s.line),
                 ),
               ),
             ];

@@ -85,13 +85,13 @@
   },
   "src/strum/strum.js": {
     "@stylistic/max-len": {
-      "count": 5
+      "count": 4
     },
     "complexity": {
-      "count": 10
+      "count": 8
     },
     "max-lines-per-function": {
-      "count": 7
+      "count": 5
     }
   },
   "tests/browser/play.test.js": {
