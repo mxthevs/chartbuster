@@ -1,0 +1,149 @@
+{
+  "rolled": {
+    "1 to 50": {
+      "text": "a59714c82e78e969",
+      "play": "9f4b1064a1897873"
+    },
+    "51 to 100": {
+      "text": "37abee5475e1f746",
+      "play": "5da583db1b385626"
+    },
+    "101 to 150": {
+      "text": "ad33a4bb7e2d461b",
+      "play": "b6256809b4810e4e"
+    },
+    "151 to 200": {
+      "text": "983b3ca989003c3e",
+      "play": "9bb5a99fdded8f25"
+    },
+    "201 to 250": {
+      "text": "7739eeda9f9f6b96",
+      "play": "298a814913fae044"
+    },
+    "251 to 300": {
+      "text": "8911121cb0e6368a",
+      "play": "02bd62d47d5d2c8f"
+    },
+    "301 to 350": {
+      "text": "88980e90d97a7142",
+      "play": "9d03bdc370de6d6c"
+    },
+    "351 to 400": {
+      "text": "39ddeff350b94597",
+      "play": "19703b1e13ad58f3"
+    },
+    "401 to 450": {
+      "text": "96f55cfbb0fe9b33",
+      "play": "8df91c54cf17c407"
+    },
+    "451 to 500": {
+      "text": "99975635b1369bef",
+      "play": "b2d83ef0074afcc9"
+    },
+    "501 to 550": {
+      "text": "f587037e5b2242b4",
+      "play": "56a1d2d21c786515"
+    },
+    "551 to 600": {
+      "text": "f32785a0251551a3",
+      "play": "71752f1672b34cf3"
+    },
+    "601 to 650": {
+      "text": "5c9fdf2c4c8e070d",
+      "play": "a7cf0273f6b0059e"
+    },
+    "651 to 700": {
+      "text": "8d2e68482fd5ccaf",
+      "play": "ebcfac90e97f07de"
+    },
+    "701 to 750": {
+      "text": "85b85eff35c63cf9",
+      "play": "f86c80ce7c053ce6"
+    },
+    "751 to 800": {
+      "text": "be2af656a578a0d1",
+      "play": "c7205f928ae197ab"
+    },
+    "801 to 850": {
+      "text": "99ccdb7417b10c99",
+      "play": "37e5047293cda76b"
+    },
+    "851 to 900": {
+      "text": "d0a54410c0c89f7a",
+      "play": "5051d02a7fe53ac9"
+    },
+    "901 to 950": {
+      "text": "fac1967616c422a5",
+      "play": "d1a25fb4d99eaa75"
+    },
+    "951 to 1000": {
+      "text": "0773eab78ddb57cd",
+      "play": "52babf82ebb69436"
+    },
+    "1001 to 1050": {
+      "text": "db6430abd8fe7d03",
+      "play": "5244b16a9661bb5a"
+    },
+    "1051 to 1100": {
+      "text": "78a76a8e4ce3e06c",
+      "play": "738e16d417925409"
+    },
+    "1101 to 1150": {
+      "text": "b94ed754078e2b95",
+      "play": "bdf61bdcbe1d7d0b"
+    },
+    "1151 to 1200": {
+      "text": "e3147184e6709d67",
+      "play": "5343b23a9b0e7407"
+    },
+    "1201 to 1250": {
+      "text": "af9399f348d9c69e",
+      "play": "404661379adb0fd2"
+    },
+    "1251 to 1300": {
+      "text": "436437fd0fcd0515",
+      "play": "923eb59ae12909d6"
+    },
+    "1301 to 1350": {
+      "text": "d93f1d20fa3716d2",
+      "play": "e5759ecc8c5c47cc"
+    },
+    "1351 to 1400": {
+      "text": "051ae3fb3516cc03",
+      "play": "cf39157cd80b8124"
+    },
+    "1401 to 1450": {
+      "text": "dd837f9e1509e9ba",
+      "play": "4507573f58ff7733"
+    },
+    "1451 to 1500": {
+      "text": "0888a81a640b6fa5",
+      "play": "98c9b4689a7fcd59"
+    }
+  },
+  "language": {
+    "steps and marks": "ad4d965fad792949",
+    "steps that may be left out": "c6286fa16a9b6d51",
+    "every drum": "814ecf2d233df50c",
+    "riffs in turn": "dc35b928997076d9",
+    "fast and slow together": "0dc0bf806c4c0cd6",
+    "hand-written chart in three lanes": "3961b097a7a4a271",
+    "hand-written chart in five lanes": "e16bd5b98e4d1759",
+    "charts by density": "6f019854d5678848",
+    "one instrument in two layers": "3bb4edafa9d97d82",
+    "ease and star": "4c9dab9db1eab464",
+    "tempo that glides": "fff33c00e638ed4a",
+    "swing and beats": "c35b856ce5a1c934",
+    "keys that change": "a94940d1027b5d21",
+    "every instrument": "553f17cb19d02a2a",
+    "generated riffs": "151a28b5176c7c36",
+    "loops and choices": "5e1489d94e4e4af2",
+    "sums": "08ca365eb0826e14",
+    "random numbers": "52ed74680707f5af",
+    "definitions": "a790236c42456702",
+    "fast notes on few pitches": "85f0f1e69aed480a",
+    "no version, comments and odd names": "b339ff6a7846bd44",
+    "two drum layers": "fb719ecbcda9c55b",
+    "sections that meet": "e54a21136b949a81"
+  }
+}

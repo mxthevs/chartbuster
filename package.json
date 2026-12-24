@@ -12,7 +12,8 @@
     "test": "node --test \"tests/unit/*.test.js\"",
     "test:browser": "node --test \"tests/browser/*.test.js\"",
     "test:all": "node --test \"tests/**/*.test.js\"",
-    "snapshot": "node tests/update-snapshots.js"
+    "snapshot": "node tests/update-snapshots.js",
+    "snapshot:others": "node tests/update-snapshots.js others"
   },
   "devDependencies": {
     "playwright": "1.63.0"
