@@ -104,9 +104,9 @@ test('runaway programs are stopped with an error', () => {
 });
 
 test('a loop that cannot reach its end is an error, even with nothing in it', () => {
-  const end = '\nriff a on g {1}\nsection "s" { play a }',
-    big = '1' + '0'.repeat(17),
-    edge = 2 ** 53;
+  const end = '\nriff a on g {1}\nsection "s" { play a }';
+  const big = '1' + '0'.repeat(17);
+  const edge = 2 ** 53;
   for (const range of [
     'min()..min()',
     'max()..max()',
@@ -123,8 +123,8 @@ test('a loop that cannot reach its end is an error, even with nothing in it', ()
 });
 
 test('an instrument or a volume needs a number that sound can use', () => {
-  const huge = '9'.repeat(400),
-    end = '\nriff a on g {1}\nsection "s" {\nplay a\n}';
+  const huge = '9'.repeat(400);
+  const end = '\nriff a on g {1}\nsection "s" {\nplay a\n}';
   for (const option of ['vol', 'pan', 'drive', 'tone', 'verb']) {
     for (const value of ['abs()', huge, `0 - ${huge}`, '1' + '0'.repeat(35)]) {
       fails(`inst g = guitar ${option} ${value}${end}`, 1, new RegExp(`“${option}” is not a number the game can use`));
@@ -170,8 +170,8 @@ test('rests, holds, stacked notes and long sums count towards the limits', () =>
     fails(source, line, pattern);
     assert.ok(performance.now() - started < 1000, `took ${Math.round(performance.now() - started)} ms`);
   };
-  const play = 'section "s" { play a }',
-    often = (body) => `repeat 100 { repeat 100 { ${body} } }`;
+  const play = 'section "s" { play a }';
+  const often = (body) => `repeat 100 { repeat 100 { ${body} } }`;
   for (const cell of ['.', '~']) {
     quick(`${HEAD}riff a on g { 1 [[[[[${cell}]*64]*64]*64]*64]*64 }\n${play}`, 4, /too many notes and rests/);
   }
@@ -208,8 +208,8 @@ test('any name works for an instrument, a riff or a definition', () => {
 });
 
 test('a song may start with its language version, and means version 1 without it', () => {
-  const body = `${HEAD}riff a on g { 1 2? 3/5 4 }\nsection "s" x4 { play a }`,
-    plain = Strum.compile(body);
+  const body = `${HEAD}riff a on g { 1 2? 3/5 4 }\nsection "s" x4 { play a }`;
+  const plain = Strum.compile(body);
   const same = (src) => {
     const s = Strum.compile(src);
     assert.deepEqual([s.events, Strum.chart(s, 3)], [plain.events, Strum.chart(plain, 3)], src);
@@ -258,8 +258,8 @@ test('very deep brackets give a StrumError, not a crash', () => {
 });
 
 test('anything nested too deeply is a StrumError on the right line', () => {
-  const end = '\nriff a on g { 1 }\nsection "s" { play a }',
-    many = 20000;
+  const end = '\nriff a on g { 1 }\nsection "s" { play a }';
+  const many = 20000;
   const value = (open, close) => fails(`${HEAD}let z = ${open.repeat(many)}1${close.repeat(many)}${end}`, 3, /nested/);
   value('(', ')');
   value('!', '');

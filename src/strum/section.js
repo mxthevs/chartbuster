@@ -42,12 +42,12 @@ const TINY = 1e-6;
  * @param {SectionPlan} plan
  */
 export function addSection(run, statement, scope, plan) {
-  const { song, beatsPerBar } = run,
-    { name, line } = statement,
-    start = run.time,
-    startBpm = run.bpm,
-    timing = planTiming(run, statement, scope, plan),
-    { beats, endBpm, timeOf } = timing;
+  const { song, beatsPerBar } = run;
+  const { name, line } = statement;
+  const start = run.time;
+  const startBpm = run.bpm;
+  const timing = planTiming(run, statement, scope, plan);
+  const { beats, endBpm, timeOf } = timing;
   const counts = addLayers(run, plan, timing, line);
   addHandChart(run, plan, timing);
   const lead = findLead(run, plan, counts, statement);
@@ -80,8 +80,8 @@ export function addSection(run, statement, scope, plan) {
  * @returns {Timing}
  */
 function planTiming(run, { name, times, bars, to, line }, scope, plan) {
-  const start = run.time,
-    secondsPerBeat = 60 / run.bpm / run.rate;
+  const start = run.time;
+  const secondsPerBeat = 60 / run.bpm / run.rate;
   const oneTurn = bars
     ? inRange(evaluate(run, bars, scope), 1, 256, 'bars', line) * run.beatsPerBar
     : naturalLength(plan, run.beatsPerBar);
@@ -101,8 +101,8 @@ function planTiming(run, { name, times, bars, to, line }, scope, plan) {
   const middle = 0.5 + run.swing / 3; // where swing puts the second half of a beat
   /** @type {(beat: number) => number} */
   const swing = (beat) => {
-    const whole = Math.floor(beat),
-      part = beat - whole;
+    const whole = Math.floor(beat);
+    const part = beat - whole;
     return whole + (part < 0.5 ? part * 2 * middle : middle + (part - 0.5) * 2 * (1 - middle));
   };
   return {
@@ -147,11 +147,11 @@ function addLayers(run, { layers }, timing, line) {
   const counts = Object.create(null);
   /** @type {(part: Part, start: number) => void} */
   const addOnce = (part, start) => {
-    const { instrument, bars } = part.riff,
-      riffLength = bars.length * run.beatsPerBar;
+    const { instrument, bars } = part.riff;
+    const riffLength = bars.length * run.beatsPerBar;
     for (const note of flatten(run, bars, run.beatsPerBar, part.line)) {
-      const inRiff = part.reversed ? riffLength - note.beat - note.length : note.beat,
-        beat = start + inRiff / part.speed;
+      const inRiff = part.reversed ? riffLength - note.beat - note.length : note.beat;
+      const beat = start + inRiff / part.speed;
       if (beat >= beats - TINY) continue;
       run.song.events.push(makeEvent(run, part, note, beat, timing));
       counts[instrument] = (counts[instrument] || 0) + 1;
@@ -180,10 +180,10 @@ function addLayers(run, { layers }, timing, line) {
  * @returns {SongEvent}
  */
 function makeEvent(run, part, note, beat, { beats, noteTimeOf }) {
-  const { song, beatsPerBar } = run,
-    { instrument } = part.riff,
-    { step } = note,
-    length = Math.min(note.length / part.speed, beats - beat);
+  const { song, beatsPerBar } = run;
+  const { instrument } = part.riff;
+  const { step } = note;
+  const length = Math.min(note.length / part.speed, beats - beat);
   /** @type {SongEvent} */
   const event = {
     b: beat,
@@ -220,8 +220,8 @@ function drumsOf({ pitches, step }, instrument) {
  * @param {FlatNote} note
  */
 function midiNotesOf(run, part, { pitches, step }) {
-  const { instrument } = part.riff,
-    { kind } = run.song.insts[instrument];
+  const { instrument } = part.riff;
+  const { kind } = run.song.insts[instrument];
   /** @type {Set<number>} */
   const notes = new Set();
   for (const pitch of pitches) {
@@ -246,11 +246,11 @@ function midiNotesOf(run, part, { pitches, step }) {
  */
 function midiOf({ pitchClass, scale }, part, pitch, lowest, above) {
   if (pitch.midi != null) return pitch.midi + 12 * part.octaves;
-  const { degree = 1, accidental = 0, octaves = 0 } = pitch,
-    semitones = SCALES[scale],
-    size = semitones.length,
-    base = lowest + ((((pitchClass - lowest) % 12) + 12) % 12),
-    index = degree + part.up + above - 1;
+  const { degree = 1, accidental = 0, octaves = 0 } = pitch;
+  const semitones = SCALES[scale];
+  const size = semitones.length;
+  const base = lowest + ((((pitchClass - lowest) % 12) + 12) % 12);
+  const index = degree + part.up + above - 1;
   const inScale = base + semitones[((index % size) + size) % size] + 12 * Math.floor(index / size);
   return inScale + accidental + 12 * (part.octaves + octaves);
 }

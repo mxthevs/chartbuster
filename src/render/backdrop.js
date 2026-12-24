@@ -30,15 +30,15 @@ export function paintBackdrop(target, pixelRatio, view, background, songColor) {
   const canvas = document.createElement('canvas');
   canvas.width = target.width;
   canvas.height = target.height;
-  const g = /** @type {CanvasRenderingContext2D} */ (canvas.getContext('2d')),
-    { width, height } = view,
-    color = background.color === 'song' ? songColor : background.color;
+  const g = /** @type {CanvasRenderingContext2D} */ (canvas.getContext('2d'));
+  const { width, height } = view;
+  const color = background.color === 'song' ? songColor : background.color;
   g.scale(pixelRatio, pixelRatio);
   g.fillStyle = background.scene === 'plain' ? color : createHaze(g, height, color);
   g.fillRect(0, 0, width, height);
   if (background.scene === 'stage') {
-    const unit = Math.min(width, 620) / 390,
-      scene = { g, view, color, unit, floor: view.horizon + 16 * unit };
+    const unit = Math.min(width, 620) / 390;
+    const scene = { g, view, color, unit, floor: view.horizon + 16 * unit };
     paintSpotlights(scene);
     paintAmps(scene);
     paintDrummer(scene);
@@ -74,8 +74,8 @@ function paintSpotlights({ g, view: { width, height, center } }) {
     [0.2, 0.62, 0.1],
     [-0.1, 0.1, 0.09],
   ]) {
-    const top = center + from * width * 0.6,
-      bottom = center + to * width;
+    const top = center + from * width * 0.6;
+    const bottom = center + to * width;
     g.fillStyle = `rgba(255,240,215,${light})`;
     g.beginPath();
     g.moveTo(top - 7, -10);
@@ -179,8 +179,8 @@ function paintCrowd({ g, view: { width, height }, color, unit }) {
     const size = (9 + row * 2.4) * unit;
     g.fillStyle = shade(color, -0.62 - row * 0.05);
     for (let place = -10; place < width + 20; place += (24 + row * 5) * unit) {
-      const x = place + random() * 14,
-        y = height * (0.4 + row * 0.1) + random() * 16;
+      const x = place + random() * 14;
+      const y = height * (0.4 + row * 0.1) + random() * 16;
       fillCircle(g, x, y, size);
       g.beginPath();
       g.ellipse(x, y + size * 2.6, size * 1.9, size * 1.9, 0, 0, FULL_TURN);

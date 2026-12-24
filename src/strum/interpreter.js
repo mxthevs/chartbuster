@@ -89,9 +89,9 @@ import { addSection } from './section.js';
  * @returns {Song}
  */
 export function compile(source, { rate = 1 } = {}) {
-  const statements = parse(source),
-    run = newRun(rate),
-    { song } = run;
+  const statements = parse(source);
+  const run = newRun(rate);
+  const { song } = run;
   runBlock(run, statements, run.globals);
   if (!song.sections.length) fail('Add at least one section, so there is something to play', 1);
   song.length = run.time;
@@ -333,9 +333,9 @@ function expectInstrument(run, name, line) {
  * @param {Scope} scope
  */
 function runLoop(run, { name, from, to, body, line }, scope) {
-  const first = evaluate(run, from, scope),
-    last = evaluate(run, to, scope),
-    change = first <= last ? 1 : -1;
+  const first = evaluate(run, from, scope);
+  const last = evaluate(run, to, scope);
+  const change = first <= last ? 1 : -1;
   if (Math.abs(last - first) > LIMITS.loop) fail('This loop is too long', line);
   for (let value = first; change > 0 ? value <= last : value >= last; value += change) {
     if (value + change === value) fail('The numbers of this loop are too big to count with', line);

@@ -15,10 +15,10 @@ test('taps on a phone-sized screen hit every note', async () => {
   const result = await page.evaluate(
     () =>
       new Promise((done) => {
-        const s = __t.stage,
-          { notes } = s.run,
-          { height } = s.highway.view,
-          seen = new Set();
+        const s = __t.stage;
+        const { notes } = s.run;
+        const { height } = s.highway.view;
+        const seen = new Set();
         let id = 10;
         const frame = () => {
           const t = s.time();
@@ -53,13 +53,13 @@ test('taps on a phone-sized screen hit every note', async () => {
 test('the rules for early, late, stray and double taps', async () => {
   const page = await open();
   const r = await page.evaluate(() => {
-    const s = __t.stage,
-      out = {};
+    const s = __t.stage;
+    const out = {};
     document.getElementById('go').click();
     cancelAnimationFrame(s.frame);
     const { run, highway } = s;
-    let now = 0,
-      scratches = 0;
+    let now = 0;
+    let scratches = 0;
     s.time = () => now;
     s.band.clank = () => scratches++;
     const tap = (t, lane) => {
@@ -155,8 +155,8 @@ test('leaving from pause is silent at once', async () => {
 test('thunder: a crack for a finished star phrase, a long roll for star power', async () => {
   const page = await open();
   const r = await page.evaluate(() => {
-    const s = __t.stage,
-      heard = [];
+    const s = __t.stage;
+    const heard = [];
     document.getElementById('go').click();
     cancelAnimationFrame(s.frame);
     let now = 0;

@@ -63,9 +63,9 @@ export function createStudio(context) {
 
 /** @param {BaseAudioContext} context */
 function createNoise(context) {
-  const { sampleRate } = context,
-    buffer = context.createBuffer(1, sampleRate, sampleRate),
-    samples = buffer.getChannelData(0);
+  const { sampleRate } = context;
+  const buffer = context.createBuffer(1, sampleRate, sampleRate);
+  const samples = buffer.getChannelData(0);
   for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
   return buffer;
 }
@@ -76,8 +76,8 @@ function createNoise(context) {
  * @param {BaseAudioContext} context
  */
 function createHall(context) {
-  const { sampleRate } = context,
-    buffer = context.createBuffer(2, Math.floor(sampleRate * 1.6), sampleRate);
+  const { sampleRate } = context;
+  const buffer = context.createBuffer(2, Math.floor(sampleRate * 1.6), sampleRate);
   for (let channel = 0; channel < 2; channel++) {
     const samples = buffer.getChannelData(channel);
     let smooth = 0;

@@ -117,13 +117,13 @@ export const INSTRUMENT_KINDS = {
  *   go to input. Turning duck down mutes the instrument, and its reverb too.
  */
 export function createChannel({ context }, instrument, output, reverb) {
-  const kind = INSTRUMENT_KINDS[instrument.kind],
-    { tone = 0.55, vol = 1, pan = 0, verb = kind.reverb } = instrument,
-    drive = Math.max(0, Math.min(1, instrument.drive ?? kind.drive ?? 0)),
-    input = context.createGain(),
-    volume = context.createGain(),
-    duck = context.createGain(),
-    send = context.createGain();
+  const kind = INSTRUMENT_KINDS[instrument.kind];
+  const { tone = 0.55, vol = 1, pan = 0, verb = kind.reverb } = instrument;
+  const drive = Math.max(0, Math.min(1, instrument.drive ?? kind.drive ?? 0));
+  const input = context.createGain();
+  const volume = context.createGain();
+  const duck = context.createGain();
+  const send = context.createGain();
   volume.gain.value = kind.level * vol * (kind.evenOut?.(drive) ?? 1);
   send.gain.value = verb;
   link(input, ...kind.effects(context, tone, drive), volume, duck, panner(context, pan), output);
@@ -175,9 +175,9 @@ function filter(context, type, frequency, q = 0.7, gain = 0) {
  * @param {OverSampleType} [oversample] Less harsh, for more work.
  */
 function distortion(context, drive, oversample = 'none') {
-  const node = context.createWaveShaper(),
-    amount = 1 + drive * drive * 34,
-    curve = new Float32Array(1024);
+  const node = context.createWaveShaper();
+  const amount = 1 + drive * drive * 34;
+  const curve = new Float32Array(1024);
   for (let i = 0; i < curve.length; i++) {
     const x = i / 511.5 - 1;
     curve[i] = Math.tanh(x * amount + 0.08) - Math.tanh(0.08);
@@ -269,12 +269,12 @@ function strings({ bright, vibrato = false }) {
     play(studio, output, event, at) {
       const { notes = [], palm, dur } = event;
       notes.forEach((midi, index) => {
-        const string = pluckedString(studio, midi, bright),
-          start = at + (palm ? 0 : index * 0.004), // a strum: one string after the other
-          length = Math.min(LONGEST_STRING, palm ? Math.min(dur, 0.09) : dur * 0.97),
-          volume = noteVolume(event) * (palm ? 1.1 : 1),
-          gain = noteGain(studio.context, output),
-          source = playBuffer(studio.context, gain, string, start, start + length + 0.2);
+        const string = pluckedString(studio, midi, bright);
+        const start = at + (palm ? 0 : index * 0.004); // a strum: one string after the other
+        const length = Math.min(LONGEST_STRING, palm ? Math.min(dur, 0.09) : dur * 0.97);
+        const volume = noteVolume(event) * (palm ? 1.1 : 1);
+        const gain = noteGain(studio.context, output);
+        const source = playBuffer(studio.context, gain, string, start, start + length + 0.2);
         shapeNote(gain, { at: start, length, volume, attack: 0.001, release: palm ? 0.025 : 0.02 });
         if (vibrato && notes.length === 1 && dur > 0.45) {
           addVibrato(studio.context, source, string.rate, start, start + length + 0.2);
@@ -312,8 +312,8 @@ function playBuffer(context, output, { buffer, rate }, start, end) {
  * @param {number} end
  */
 function addVibrato(context, { playbackRate }, rate, start, end) {
-  const sway = context.createOscillator(),
-    depth = context.createGain();
+  const sway = context.createOscillator();
+  const depth = context.createGain();
   sway.frequency.value = 5.6;
   depth.gain.value = 0;
   depth.gain.setValueAtTime(0, start + 0.2);
@@ -372,8 +372,8 @@ function shapeNote({ gain }, { at, length, volume, attack, release }) {
  */
 function playPartials(context, output, partials, frequency, start, end) {
   partials.forEach(([wave, ratio, volume], index) => {
-    const tone = context.createOscillator(),
-      gain = context.createGain();
+    const tone = context.createOscillator();
+    const gain = context.createGain();
     tone.type = wave;
     tone.frequency.value = frequency * ratio;
     gain.gain.value = volume;

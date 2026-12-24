@@ -139,8 +139,8 @@ export function bindKey(keys, group, lane, key) {
     return '';
   }
   if (key === keys.star) return 'That key is star power. Change star power first.';
-  const lanes = keys[group],
-    other = lanes.indexOf(key);
+  const lanes = keys[group];
+  const other = lanes.indexOf(key);
   if (other >= 0) lanes[other] = lanes[lane];
   lanes[lane] = key;
   return other >= 0 && other !== lane ? `Swapped with ${LANE_NAMES[group][other].toLowerCase()}.` : '';

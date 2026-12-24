@@ -51,9 +51,9 @@ export function readConfig(source) {
   if (source.length > MAX_LENGTH) throw new ConfigError('This file is too long to be a config', 1);
   /** @type {File} */
   const file = { ...readJson(source), unknown: [] };
-  const mark = checkFormat(file),
-    name = readText(file, 'name'),
-    by = readText(file, 'by');
+  const mark = checkFormat(file);
+  const name = readText(file, 'name');
+  const by = readText(file, 'by');
   listUnknown(file, '', ['$schema', mark, 'name', 'by', 'look', 'play', 'keys']);
   return { name, by, look: readLook(file), play: readPlay(file), keys: readKeys(file), unknown: file.unknown };
 }
@@ -132,8 +132,8 @@ function listUnknown(file, path, known, group = file.value) {
  * @param {unknown} value
  */
 function checkValue(file, group, field, value) {
-  const problem = problemWith(field, value),
-    name = field.path.split('.').at(-1);
+  const problem = problemWith(field, value);
+  const name = field.path.split('.').at(-1);
   if (problem) failAt(file, `${group}.${field.path}`, `"${name}" ${problem}`);
 }
 
@@ -196,9 +196,9 @@ function readPlay(file) {
 function readKeys(file) {
   const given = findGroup(file, 'keys', ['three', 'five', 'star']);
   if (!given) return null;
-  const three = readLanes(file, given, 'three', 3),
-    five = readLanes(file, given, 'five', 5),
-    { star } = given;
+  const three = readLanes(file, given, 'three', 3);
+  const five = readLanes(file, given, 'five', 5);
+  const { star } = given;
   if (!isKey(star)) failAt(file, star === undefined ? 'keys' : 'keys.star', '"star" must be a key, such as "Space"');
   if (three.includes(star) || five.includes(star)) failAt(file, 'keys.star', `${quote(star)} is already a lane key`);
   return { 3: three, 5: five, star };
@@ -212,8 +212,8 @@ function readKeys(file) {
  * @returns {string[]}
  */
 function readLanes(file, given, name, count) {
-  const keys = given[name],
-    path = `keys.${name}`;
+  const keys = given[name];
+  const path = `keys.${name}`;
   if (!Array.isArray(keys) || keys.length !== count) {
     return failAt(file, keys === undefined ? 'keys' : path, `"${name}" must be a list of ${count} keys`);
   }

@@ -65,8 +65,8 @@ test('text in a song that works stays text on every screen', async () => {
 });
 
 test('text in a song with a mistake stays text, in the error and on the poster', async () => {
-  const head = `title "T${BAD}"\nartist "A${BAD}"\ninst g = guitar\n`,
-    end = '\nriff a on g { 1 }\nsection "s" { play a }';
+  const head = `title "T${BAD}"\nartist "A${BAD}"\ninst g = guitar\n`;
+  const end = '\nriff a on g { 1 }\nsection "s" { play a }';
   const mistakes = {
     note: `riff b on g { ${BAD} }`,
     drum: `inst k = drums\nriff b on k { ${BAD} }`,

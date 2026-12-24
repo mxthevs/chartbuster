@@ -81,8 +81,8 @@ export function parseNotation(reader) {
     },
   };
   for (const match of text.matchAll(TOKENS)) {
-    const [token] = match,
-      position = start + match.index;
+    const [token] = match;
+    const position = start + match.index;
     if (token.length > LIMITS.token) reader.fail('This note is too long', position);
     if (Object.hasOwn(marks, token)) marks[token](position);
     else addSteps(open[open.length - 1], token, reader, position);
@@ -135,8 +135,8 @@ function addSteps(steps, token, reader, position) {
     for (let count = 1; count < times; count++) steps.push(before);
     return;
   }
-  const [, text, repeats] = /** @type {RegExpExecArray} */ (/^(.*?)(?:\*(\d+))?$/.exec(token)),
-    step = parseStep(text, reader, position);
+  const [, text, repeats] = /** @type {RegExpExecArray} */ (/^(.*?)(?:\*(\d+))?$/.exec(token));
+  const step = parseStep(text, reader, position);
   for (let count = Math.min(MOST_REPEATS, Number(repeats || 1)); count > 0; count--) steps.push(step);
 }
 

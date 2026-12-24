@@ -8,8 +8,8 @@ import { fullScore, multiplier, Run, summarize } from '../game.js';
  * down what sound and effects are told.
  */
 function play(notes, options = {}) {
-  const told = [],
-    recorder = (names) => Object.fromEntries(names.map((name) => [name, (...args) => told.push([name, ...args])]));
+  const told = [];
+  const recorder = (names) => Object.fromEntries(names.map((name) => [name, (...args) => told.push([name, ...args])]));
   const section = (name, t) => ({ name, t, spb: 0.5, lead: 'guitar' });
   const run = new Run({
     song: { length: 60, beats: [], sections: [section('A', 0), section('B', 30)] },

@@ -1518,11 +1518,11 @@ section "The Fire Still Burns" {
 
 /** @param {number} seed */
 export function rollSong(seed) {
-  const r = Strum.rng(seed),
-    /** @type {<T>(a: T[]) => T} */
-    pick = (a) => a[Math.floor(r() * a.length)],
-    /** @type {(a: number, b: number) => number} */
-    n = (a, b) => a + Math.floor(r() * (b - a + 1));
+  const r = Strum.rng(seed);
+  /** @type {<T>(a: T[]) => T} */
+  const pick = (a) => a[Math.floor(r() * a.length)];
+  /** @type {(a: number, b: number) => number} */
+  const n = (a, b) => a + Math.floor(r() * (b - a + 1));
   const style = pick([
     {
       mode: ['minor', 'dorian'],
@@ -1561,8 +1561,8 @@ export function rollSong(seed) {
       lead: 'saw vol 0.5 verb 0.5',
     },
   ]);
-  const key = pick(['E', 'F', 'G', 'A', 'B', 'C', 'D']),
-    mode = pick(style.mode);
+  const key = pick(['E', 'F', 'G', 'A', 'B', 'C', 'D']);
+  const mode = pick(style.mode);
   const prog = pick(
     mode === 'major' || mode === 'mixolydian'
       ? [

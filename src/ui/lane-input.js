@@ -44,8 +44,8 @@ export class LaneInput {
     canvas.addEventListener('pointerdown', (event) => {
       event.preventDefault();
       if (event.pointerType === 'touch') this.handlers.device(false);
-      const { left, top } = canvas.getBoundingClientRect(),
-        lane = laneAt(event.clientX - left, event.clientY - top);
+      const { left, top } = canvas.getBoundingClientRect();
+      const lane = laneAt(event.clientX - left, event.clientY - top);
       try {
         canvas.setPointerCapture(event.pointerId);
       } catch {

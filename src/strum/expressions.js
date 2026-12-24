@@ -61,8 +61,8 @@ function parseOperand(reader) {
     reader.skip(digits);
     return { type: 'number', value: Number(digits) };
   }
-  const name = reader.expectWord('a number or a variable'),
-    line = reader.lineAt(reader.position - name.length);
+  const name = reader.expectWord('a number or a variable');
+  const line = reader.lineAt(reader.position - name.length);
   if (!reader.take('(')) return { type: 'variable', name, line };
   return { type: 'function', name, args: parseList(reader, () => parseExpression(reader)), line };
 }
@@ -93,8 +93,8 @@ export function parseList(reader, readItem) {
  * @param {number} position Where the word is.
  */
 export function parseValue(reader, word, position) {
-  const next = reader.peekWord(),
-    forgotten = next && RESERVED.has(next) && !reader.variables.has(next);
+  const next = reader.peekWord();
+  const forgotten = next && RESERVED.has(next) && !reader.variables.has(next);
   if (forgotten || !reader.peek(/[\w.(!-]/y) || reader.peek(/\.\./y)) {
     reader.fail(`“${word}” needs a number, like “${word} ${EXAMPLES[word] ?? 2}”`, position);
   }

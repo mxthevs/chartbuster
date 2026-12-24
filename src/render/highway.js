@@ -94,8 +94,8 @@ export class Highway {
   /** Fits the drawing to the canvas. Nothing happens while it is hidden. */
   resize() {
     if (!this.setup) return;
-    const { look, lanes, songColor } = this.setup,
-      { width, height } = this.canvas.getBoundingClientRect();
+    const { look, lanes, songColor } = this.setup;
+    const { width, height } = this.canvas.getBoundingClientRect();
     if (!width) return;
     this.pixelRatio = Math.min(2, devicePixelRatio || 1);
     this.canvas.width = width * this.pixelRatio;

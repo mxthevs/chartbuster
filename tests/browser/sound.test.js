@@ -9,15 +9,15 @@ async function studio() {
   const page = await open();
   await page.evaluate(() => {
     window.__render = async (id, name, seconds, only) => {
-      const RATE = 44100,
-        song = Strum.compile(SETLIST.find((s) => s.id === id).src),
-        start = song.sections.find((s) => s.name === name).t;
+      const RATE = 44100;
+      const song = Strum.compile(SETLIST.find((s) => s.id === id).src);
+      const start = song.sections.find((s) => s.name === name).t;
       const events = song.events
         .filter((e) => e.t >= start && e.t < start + seconds && (!only || e.inst === only))
         .map((e) => ({ ...e, t: e.t - start }));
-      const offline = new OfflineAudioContext(2, RATE * (seconds + 1), RATE),
-        insts = only ? { [only]: { ...song.insts[only], verb: 0 } } : song.insts,
-        band = new Band({ ...song, insts, events }, createStudio(offline));
+      const offline = new OfflineAudioContext(2, RATE * (seconds + 1), RATE);
+      const insts = only ? { [only]: { ...song.insts[only], verb: 0 } } : song.insts;
+      const band = new Band({ ...song, insts, events }, createStudio(offline));
       for (const e of events) band.play(e, e.t + 0.02);
       return { events, data: (await offline.startRendering()).getChannelData(0), RATE };
     };
@@ -31,18 +31,18 @@ test('long lead notes stay in tune from the first moment', async () => {
     const { events, data, RATE } = await __render('ember-and-crown', 'The Oath', 10, 'lead');
     const cents = (t, f) => {
       // pitch by autocorrelation around the expected note
-      const i = Math.floor(t * RATE),
-        W = 900;
-      let best = -1,
-        lag = 0;
+      const i = Math.floor(t * RATE);
+      const W = 900;
+      let best = -1;
+      let lag = 0;
       // stops short of twice the period, where any steady note also matches itself and would read as an octave down
       for (let L = Math.floor(RATE / f / 2.2); L < (RATE / f) * 1.8; L++) {
-        let ab = 0,
-          aa = 0,
-          bb = 0;
+        let ab = 0;
+        let aa = 0;
+        let bb = 0;
         for (let k = 0; k < W; k++) {
-          const u = data[i + k],
-            v = data[i + k + L];
+          const u = data[i + k];
+          const v = data[i + k + L];
           ab += u * v;
           aa += u * u;
           bb += v * v;
@@ -95,13 +95,13 @@ for (const [id, section] of [
 test('thunder is heard over the loudest music, without clipping', async () => {
   const page = await studio();
   const r = await page.evaluate(async () => {
-    const RATE = 44100,
-      song = Strum.compile(SETLIST.find((s) => s.id === 'mountain-king').src),
-      start = song.sections.find((s) => s.name === 'They Have You').t;
+    const RATE = 44100;
+    const song = Strum.compile(SETLIST.find((s) => s.id === 'mountain-king').src);
+    const start = song.sections.find((s) => s.name === 'They Have You').t;
     const events = song.events.filter((e) => e.t >= start && e.t < start + 3).map((e) => ({ ...e, t: e.t - start }));
     const render = async (music, big) => {
-      const offline = new OfflineAudioContext(2, RATE * 3, RATE),
-        band = new Band({ ...song, events: music ? events : [] }, createStudio(offline));
+      const offline = new OfflineAudioContext(2, RATE * 3, RATE);
+      const band = new Band({ ...song, events: music ? events : [] }, createStudio(offline));
       if (music) for (const e of events) band.play(e, e.t + 0.02);
       if (big !== undefined) band.thunder(big);
       const d = (await offline.startRendering()).getChannelData(0);
@@ -132,15 +132,15 @@ test('thunder is heard over the loudest music, without clipping', async () => {
 test('star power over a loud solo never clips', async () => {
   const page = await studio();
   const peaks = await page.evaluate(async () => {
-    const RATE = 44100,
-      song = Strum.compile(SETLIST.find((s) => s.id === 'iron-weather').src),
-      start = song.sections.find((s) => s.name === 'Solo').t,
-      events = song.events.filter((e) => e.t >= start && e.t < start + 1).map((e) => ({ ...e, t: e.t - start })),
-      peaks = [];
+    const RATE = 44100;
+    const song = Strum.compile(SETLIST.find((s) => s.id === 'iron-weather').src);
+    const start = song.sections.find((s) => s.name === 'Solo').t;
+    const events = song.events.filter((e) => e.t >= start && e.t < start + 1).map((e) => ({ ...e, t: e.t - start }));
+    const peaks = [];
     // thunder is a little different each time
     for (let i = 0; i < 12; i++) {
-      const offline = new OfflineAudioContext(2, RATE, RATE),
-        band = new Band({ ...song, events }, createStudio(offline));
+      const offline = new OfflineAudioContext(2, RATE, RATE);
+      const band = new Band({ ...song, events }, createStudio(offline));
       for (const e of events) band.play(e, e.t + 0.02);
       band.thunder(true);
       const sound = await offline.startRendering();

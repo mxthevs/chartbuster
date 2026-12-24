@@ -35,9 +35,9 @@ export function fullScore(notes) {
  * @param {number} end How far the play got, from 0 to 1.
  */
 export function summarize(run, end) {
-  const { song, notes, errors, failed } = run,
-    share = run.score / run.fullScore,
-    sorted = [...errors].sort((a, b) => a - b);
+  const { song, notes, errors, failed } = run;
+  const share = run.score / run.fullScore;
+  const sorted = [...errors].sort((a, b) => a - b);
   return {
     score: Math.round(run.score),
     hits: run.hits,

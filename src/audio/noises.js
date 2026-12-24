@@ -24,9 +24,9 @@ const SILENCE = 0.001;
  * }} options
  */
 export function hiss({ context, noise }, output, { at, length, volume, filter: type, frequency, q }) {
-  const source = context.createBufferSource(),
-    filter = context.createBiquadFilter(),
-    gain = context.createGain();
+  const source = context.createBufferSource();
+  const filter = context.createBiquadFilter();
+  const gain = context.createGain();
   source.buffer = noise;
   source.loop = true;
   filter.type = type;
@@ -57,8 +57,8 @@ export function hiss({ context, noise }, output, { at, length, volume, filter: t
  *   From and to are in Hz, and slide is how long it takes from one to the other.
  */
 export function thump({ context }, output, { at, length, volume, wave, from, to, slide }) {
-  const tone = context.createOscillator(),
-    gain = context.createGain();
+  const tone = context.createOscillator();
+  const gain = context.createGain();
   tone.type = wave;
   tone.frequency.setValueAtTime(from, at);
   tone.frequency.exponentialRampToValueAtTime(to, at + slide);

@@ -14,8 +14,8 @@ export function listenToKeys(input, bindings) {
   addEventListener('keydown', (event) => {
     const keys = bindings();
     if (!keys || (event.ctrlKey && !/^Control/.test(event.code)) || event.metaKey) return;
-    const name = keyName(event),
-      lane = keys.lanes.indexOf(name);
+    const name = keyName(event);
+    const lane = keys.lanes.indexOf(name);
     if (lane < 0 && name !== keys.star) return;
     event.preventDefault();
     if (event.repeat) return;

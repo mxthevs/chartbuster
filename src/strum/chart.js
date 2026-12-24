@@ -57,14 +57,14 @@ export function chart(song, level) {
   const memory = { previous: null };
   song.sections.forEach((section, index) => {
     if (section.lead === 'none' && !section.hand) return;
-    const candidates = section.hand ? handCandidates(song, index, level) : leadCandidates(song, index, level),
-      gap = shortestGap(section, level),
-      kept = thinOut(candidates, section, level, gap);
+    const candidates = section.hand ? handCandidates(song, index, level) : leadCandidates(song, index, level);
+    const gap = shortestGap(section, level);
+    const kept = thinOut(candidates, section, level, gap);
     makeRoom(gems, kept, gap);
     const ranks = rankPitches(kept, LEVELS[level].lanes);
     kept.forEach((candidate, order) => {
-      const lanes = lanesFor(candidate, ranks.get(candidate) ?? 0, order, level, memory),
-        len = holdLength(candidate, kept[order + 1]);
+      const lanes = lanesFor(candidate, ranks.get(candidate) ?? 0, order, level, memory);
+      const len = holdLength(candidate, kept[order + 1]);
       for (const lane of lanes) {
         gems.push({ t: candidate.t, b: candidate.b, lane, len, beats: len / section.spb, sec: index, star: -1 });
       }
@@ -87,8 +87,8 @@ export function chart(song, level) {
  * @returns {Candidate[]}
  */
 function handCandidates(song, section, level) {
-  const notes = song.hand.filter((note) => note.sec === section),
-    folds = LEVELS[level].lanes === 3 && notes.some(({ lanes }) => lanes.some((lane) => lane > 2));
+  const notes = song.hand.filter((note) => note.sec === section);
+  const folds = LEVELS[level].lanes === 3 && notes.some(({ lanes }) => lanes.some((lane) => lane > 2));
   /** @type {(note: HandNote) => number[]} */
   const fold = ({ lanes }) => [...new Set(lanes.map((lane) => [0, 0, 1, 2, 2][lane]))];
   return notes.map((note) => ({ ...note, lanes: folds ? fold(note) : note.lanes }));
@@ -103,8 +103,8 @@ function handCandidates(song, section, level) {
  * @returns {Candidate[]}
  */
 function leadCandidates(song, section, level) {
-  const { lead } = song.sections[section],
-    events = mergeLayers(song.events.filter((event) => event.sec === section && event.inst === lead));
+  const { lead } = song.sections[section];
+  const events = mergeLayers(song.events.filter((event) => event.sec === section && event.inst === lead));
   if (!events[0]?.drums) return events;
   // hats and rides only keep time, so they are left to Expert
   const played = level < 3 ? events.filter(({ drums = [] }) => drums.some((drum) => !'hor'.includes(drum))) : events;
@@ -120,8 +120,8 @@ function mergeLayers(events) {
   /** @type {Map<number, SongEvent>} */
   const byPlace = new Map();
   for (const event of events) {
-    const place = Math.round(event.b * 96),
-      first = byPlace.get(place);
+    const place = Math.round(event.b * 96);
+    const first = byPlace.get(place);
     if (!first) {
       byPlace.set(place, { ...event, notes: event.notes && [...event.notes], drums: event.drums && [...event.drums] });
       continue;
@@ -144,8 +144,8 @@ const THREE_DRUM_LANES = { k: 0, f: 0, s: 1, t: 1, h: 2, o: 2, r: 2, x: 2 };
  * @param {Level} level
  */
 function drumLanes(drums, level) {
-  const map = LEVELS[level].lanes === 5 ? FIVE_DRUM_LANES : THREE_DRUM_LANES,
-    lanes = [...new Set(drums.map((drum) => map[drum]))].sort();
+  const map = LEVELS[level].lanes === 5 ? FIVE_DRUM_LANES : THREE_DRUM_LANES;
+  const lanes = [...new Set(drums.map((drum) => map[drum]))].sort();
   return (lanes.length > 1 && level < 3 ? lanes.filter((lane) => lane !== 2) : lanes).slice(0, 2);
 }
 
@@ -250,16 +250,16 @@ function rankPitches(kept, laneCount) {
     if (!phrases.has(phrase)) phrases.set(phrase, []);
     phrases.get(phrase)?.push(candidate);
   }
-  const all = pitched.map(topNote),
-    middle = average(all),
-    lowest = Math.min(...all),
-    span = Math.max(...all) - lowest || 1;
+  const all = pitched.map(topNote);
+  const middle = average(all);
+  const lowest = Math.min(...all);
+  const span = Math.max(...all) - lowest || 1;
   /** @type {Map<Candidate, number>} */
   const lanes = new Map();
   for (const phrase of phrases.values()) {
-    const pitches = [...new Set(phrase.map(topNote))].sort((a, b) => a - b),
-      count = pitches.length,
-      mean = average(pitches);
+    const pitches = [...new Set(phrase.map(topNote))].sort((a, b) => a - b);
+    const count = pitches.length;
+    const mean = average(pitches);
     /** @type {(rank: number) => number} */
     const laneOf = (rank) => {
       if (count >= laneCount) return Math.floor((rank * laneCount) / count);
@@ -283,12 +283,12 @@ function rankPitches(kept, laneCount) {
  */
 function lanesFor(candidate, rank, order, level, memory) {
   if (candidate.lanes) return level === 0 ? candidate.lanes.slice(0, 1) : candidate.lanes;
-  const { t } = candidate,
-    { previous } = memory,
-    since = previous ? t - previous.t : 9,
-    pitch = topNote(candidate);
-  const lane = previous && since < FAST ? otherLane(rank, pitch, order, previous, LEVELS[level].lanes) : rank,
-    lanes = isChord(candidate, since, level) ? chordLanes(candidate, lane, level) : [lane];
+  const { t } = candidate;
+  const { previous } = memory;
+  const since = previous ? t - previous.t : 9;
+  const pitch = topNote(candidate);
+  const lane = previous && since < FAST ? otherLane(rank, pitch, order, previous, LEVELS[level].lanes) : rank;
+  const lanes = isChord(candidate, since, level) ? chordLanes(candidate, lane, level) : [lane];
   memory.previous = { t, lanes, back: previous && since < FAST ? previous.lanes[0] : null, pitch };
   return lanes;
 }
@@ -345,8 +345,8 @@ function chordLanes({ accent }, lane, level) {
       [1, 2],
     ][lane];
   }
-  const width = level === 3 && accent ? 2 : 1,
-    low = Math.min(lane, lanes - 1 - width);
+  const width = level === 3 && accent ? 2 : 1;
+  const low = Math.min(lane, lanes - 1 - width);
   return [low, low + width];
 }
 

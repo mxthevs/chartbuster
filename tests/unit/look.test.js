@@ -35,8 +35,8 @@ test('every ready-made look survives being written and read back', () => {
 });
 
 test('the spec and the schema mention every field', () => {
-  const spec = writeSpec(),
-    schema = JSON.parse(writeSchema());
+  const spec = writeSpec();
+  const schema = JSON.parse(writeSchema());
   for (const f of LOOK_FIELDS) {
     const [group, name] = f.path.split('.');
     assert.ok(spec.includes(`look.${f.path}`), `spec: ${f.path}`);

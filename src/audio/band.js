@@ -199,8 +199,8 @@ function createLimiter(context) {
  * @returns {AudioNode}
  */
 function createCeiling(context, output) {
-  const scale = context.createGain(),
-    ceiling = context.createWaveShaper();
+  const scale = context.createGain();
+  const ceiling = context.createWaveShaper();
   scale.gain.value = 1 / CEILING_RANGE; // the curve below covers -1 to 1 only
   ceiling.curve = Float32Array.from({ length: 16385 }, (_, i) => roundOff((i / 8192 - 1) * CEILING_RANGE));
   scale.connect(ceiling).connect(output);
@@ -209,8 +209,8 @@ function createCeiling(context, output) {
 
 /** @param {number} sample */
 function roundOff(sample) {
-  const room = LOUDEST - LOUD,
-    over = Math.abs(sample) - LOUD;
+  const room = LOUDEST - LOUD;
+  const over = Math.abs(sample) - LOUD;
   return over <= 0 ? sample : Math.sign(sample) * (LOUD + room * Math.tanh(over / room));
 }
 
@@ -219,8 +219,8 @@ function roundOff(sample) {
  * @param {AudioNode} output
  */
 function createReverb({ context, hall }, output) {
-  const reverb = context.createConvolver(),
-    volume = context.createGain();
+  const reverb = context.createConvolver();
+  const volume = context.createGain();
   reverb.buffer = hall;
   volume.gain.value = 0.9;
   reverb.connect(volume).connect(output);

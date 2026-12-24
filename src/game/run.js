@@ -262,9 +262,9 @@ export class Run {
    * @param {number} t
    */
   stray(lane, t) {
-    const near = this.nearestNote(lane, t),
-      late = near && near.t <= t ? 'late' : 'early',
-      kind = near ? late : 'none';
+    const near = this.nearestNote(lane, t);
+    const late = near && near.t <= t ? 'late' : 'early';
+    const kind = near ? late : 'none';
     this.strays[kind]++;
     this.streak = 0;
     this.crowd -= RULES.crowdStray;
@@ -291,8 +291,8 @@ export class Run {
 
   /** @param {number} t */
   enterSection(t) {
-    const { sections } = this.song,
-      before = this.section;
+    const { sections } = this.song;
+    const before = this.section;
     while (this.section + 1 < sections.length && t >= sections[this.section + 1].t - 0.05) this.section++;
     if (this.section !== before) this.sound.duck(null, false);
   }
@@ -331,8 +331,8 @@ export class Run {
   scoreHolds(t, spb) {
     this.holds.forEach((hold, lane) => {
       if (!hold) return;
-      const end = hold.note.t + hold.note.len,
-        to = Math.min(t, end);
+      const end = hold.note.t + hold.note.len;
+      const to = Math.min(t, end);
       if (!hold.dropped && to > hold.scoredTo) {
         this.score += ((to - hold.scoredTo) / spb) * RULES.holdPoints * this.multiplier;
       }

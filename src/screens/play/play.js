@@ -108,8 +108,8 @@ export class Stage {
    */
   start(song, level, settings, look) {
     this.stop();
-    const lanes = /** @type {3 | 5} */ (Strum.LEVELS[level].lanes),
-      band = new Band(song);
+    const lanes = /** @type {3 | 5} */ (Strum.LEVELS[level].lanes);
+    const band = new Band(song);
     this.settings = settings;
     this.band = band;
     this.input.clear();
@@ -151,8 +151,8 @@ export class Stage {
     this.highway.effects.light(lane);
     const { run, settings } = this;
     if (!run || !settings || !this.playing || settings.bot) return;
-    const now = performance.now(),
-      { hits } = run;
+    const now = performance.now();
+    const { hits } = run;
     run.tap(lane, this.time(timeStamp > 0 && Math.abs(now - timeStamp) < OLDEST_TAP ? timeStamp : now));
     if (settings.buzz && run.hits > hits) vibrate();
   }
@@ -197,9 +197,9 @@ export class Stage {
     this.frame = requestAnimationFrame(() => this.loop());
     const { run, settings } = this;
     if (!run || !settings || !this.live || this.paused) return;
-    const now = performance.now(),
-      dt = Math.min(LONGEST_STEP, (now - (this.lastFrame ?? now)) / 1000),
-      t = this.time(now);
+    const now = performance.now();
+    const dt = Math.min(LONGEST_STEP, (now - (this.lastFrame ?? now)) / 1000);
+    const t = this.time(now);
     this.lastFrame = now;
     this.step(run, t, dt);
     if (!this.live) return;
@@ -225,8 +225,8 @@ export class Stage {
    * @param {number} dt
    */
   step(run, t, dt) {
-    const { section, song } = run,
-      progress = Math.max(0, Math.min(1, t / song.length));
+    const { section, song } = run;
+    const progress = Math.max(0, Math.min(1, t / song.length));
     run.advance(t, dt);
     if (run.section !== section) this.hooks.section(song.sections[run.section].name);
     if (!this.isOver(run, t)) return this.hooks.hud(run, progress);

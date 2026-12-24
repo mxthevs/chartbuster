@@ -2,7 +2,8 @@
 import { chromium } from 'playwright';
 import { serve } from '../../scripts/serve.js';
 
-let browser, site;
+let browser;
+let site;
 async function open({ saved, savedAs = 'chartbuster', ...context } = {}) {
   browser ||= await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   site ||= await serve(0);

@@ -188,13 +188,13 @@ export class Calibrator {
       : audioTime(perf) - this.band.zero - outputDelay() - (this.phase === 'check' ? this.audio / 1000 : 0);
   }
   tap(stamp) {
-    const n = performance.now(),
-      t = this.now(stamp > 0 && Math.abs(n - stamp) < 250 ? stamp : n);
+    const n = performance.now();
+    const t = this.now(stamp > 0 && Math.abs(n - stamp) < 250 ? stamp : n);
     if (t < -0.25) return;
     this.flash = 1;
     if (this.phase === 'check') {
-      const k = Math.max(0, Math.round(t / this.BEAT)),
-        e = Math.round((t - k * this.BEAT) * 1000);
+      const k = Math.max(0, Math.round(t / this.BEAT));
+      const e = Math.round((t - k * this.BEAT) * 1000);
       this.recent = [...(this.recent || []), e].slice(-12);
       this.last = e;
       return this.showCheck();
@@ -208,9 +208,9 @@ export class Calibrator {
   }
   loop() {
     this.raf = requestAnimationFrame(() => this.loop());
-    const n = performance.now(),
-      t = this.now(n),
-      dt = Math.min(0.05, (n - this.prev) / 1000);
+    const n = performance.now();
+    const t = this.now(n);
+    const dt = Math.min(0.05, (n - this.prev) / 1000);
     this.prev = n;
     this.flash = Math.max(0, this.flash - dt * 6);
     const c = t < 0 ? String(Math.min(this.COUNT, Math.ceil(-t))) : '';
@@ -231,8 +231,8 @@ export class Calibrator {
     else this.neck(this.phase === 'check' ? t + this.video / 1000 : t);
   }
   finish() {
-    const r = Calibrator.measure([...this.taps.values()]),
-      sound = this.phase === 'sound';
+    const r = Calibrator.measure([...this.taps.values()]);
+    const sound = this.phase === 'sound';
     this.halt();
     this.data[sound ? 'sound' : 'picture'] = r;
     if (!r.ok) {
@@ -256,14 +256,14 @@ export class Calibrator {
   // median of the taps, after dropping stray ones; spread is the typical distance from it
   static measure(a) {
     const med = (v) => {
-      const s = [...v].sort((x, y) => x - y),
-        m = s.length >> 1;
+      const s = [...v].sort((x, y) => x - y);
+      const m = s.length >> 1;
       return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : 0;
     };
-    const m0 = med(a),
-      kept = a.filter((x) => Math.abs(x - m0) <= 100),
-      mid = med(kept),
-      spread = med(kept.map((x) => Math.abs(x - mid)));
+    const m0 = med(a);
+    const kept = a.filter((x) => Math.abs(x - m0) <= 100);
+    const mid = med(kept);
+    const spread = med(kept.map((x) => Math.abs(x - mid)));
     return {
       n: a.length,
       taps: a,
@@ -274,9 +274,9 @@ export class Calibrator {
   }
   result() {
     this.recent = [];
-    const d = this.data,
-      shaky = Math.max(d.sound.spread, d.picture.spread) > 22,
-      gap = this.audio - this.video;
+    const d = this.data;
+    const shaky = Math.max(d.sound.spread, d.picture.spread) > 22;
+    const gap = this.audio - this.video;
     const strip = (name, v, r) =>
       `<div class="cstrip"><span>${name}</span><b>${v} ms</b><div role="img" aria-label="${r.taps.length} taps, typically within ${r.spread} ms of each other">${r.taps.map((x) => `<i style="left:${Math.max(1, Math.min(99, 50 + (x - r.mid) / 2.4))}%"></i>`).join('')}</div></div>`;
     this.card(
@@ -319,8 +319,8 @@ export class Calibrator {
     this.showCheck();
   }
   showCheck() {
-    const e = this.last,
-      r = this.recent;
+    const e = this.last;
+    const r = this.recent;
     if (!r) return;
     this.$('calerr').textContent = !r.length
       ? 'Tap to see how close you are'
@@ -339,10 +339,10 @@ export class Calibrator {
 
   // ----- pictures -----
   fit() {
-    const r = this.cv.getBoundingClientRect(),
-      d = Math.min(2, devicePixelRatio || 1),
-      W = Math.round(r.width * d),
-      H = Math.round(r.height * d);
+    const r = this.cv.getBoundingClientRect();
+    const d = Math.min(2, devicePixelRatio || 1);
+    const W = Math.round(r.width * d);
+    const H = Math.round(r.height * d);
     if (this.cv.width !== W || this.cv.height !== H) {
       this.cv.width = W;
       this.cv.height = H;
@@ -364,12 +364,12 @@ export class Calibrator {
   }
   amp() {
     // moves only when you tap: a pulse on the beat would give the test away
-    const { w, h } = this.fit(),
-      g = this.g,
-      s = Math.min(w * 0.7, h * 0.86, 300),
-      x = w / 2 - s / 2,
-      y = h / 2 - s / 2,
-      f = this.flash;
+    const { w, h } = this.fit();
+    const g = this.g;
+    const s = Math.min(w * 0.7, h * 0.86, 300);
+    const x = w / 2 - s / 2;
+    const y = h / 2 - s / 2;
+    const f = this.flash;
     const box = (a, b, c, d, r) => {
       g.beginPath();
       g.roundRect ? g.roundRect(a, b, c, d, r) : g.rect(a, b, c, d);
@@ -395,9 +395,9 @@ export class Calibrator {
       g.lineTo(x + s * (0.2 + i * 0.12) + (i % 2 ? 4 : -4), y + 16 + s * 0.038);
       g.stroke();
     }
-    const cx = w / 2,
-      cy = y + s * 0.6,
-      R = s * 0.31;
+    const cx = w / 2;
+    const cy = y + s * 0.6;
+    const R = s * 0.31;
     for (const [k, c] of [
       [1, '#3a2b2c'],
       [0.93, '#120809'],
@@ -425,13 +425,13 @@ export class Calibrator {
   }
   neck(t) {
     // one lane, drawn with the stage's own perspective and note speed
-    const { w, h } = this.fit(),
-      g = this.g,
-      look = NOTE_TRAVEL / this.set.speed,
-      sy = h * 0.82,
-      hw = Math.min(w * 0.26, h * 0.24, 110),
-      cx = w / 2,
-      { at, far, near } = perspective(h * 0.04, sy, h, 2.4);
+    const { w, h } = this.fit();
+    const g = this.g;
+    const look = NOTE_TRAVEL / this.set.speed;
+    const sy = h * 0.82;
+    const hw = Math.min(w * 0.26, h * 0.24, 110);
+    const cx = w / 2;
+    const { at, far, near } = perspective(h * 0.04, sy, h, 2.4);
     const quad = (a, b, x0, x1) => fillBand(g, { center: cx, half: hw }, a, b, x0, x1);
     g.fillStyle = '#2b1a12';
     quad(far, near, -1, 1);
@@ -446,9 +446,9 @@ export class Calibrator {
     g.fillStyle = '#efe6d2';
     quad(far, near, -1.07, -1);
     quad(far, near, 1, 1.07);
-    const last = this.phase === 'picture' ? this.WARM + this.TAPS : 1e9,
-      k0 = Math.max(0, Math.ceil((t - 0.3) / this.BEAT)),
-      list = [];
+    const last = this.phase === 'picture' ? this.WARM + this.TAPS : 1e9;
+    const k0 = Math.max(0, Math.ceil((t - 0.3) / this.BEAT));
+    const list = [];
     for (let k = k0; k < last; k++) {
       const d = (k * this.BEAT - t) / look;
       if (d > 1) break;
@@ -460,14 +460,14 @@ export class Calibrator {
       g.fillRect(cx - hw * p.scale, p.y - 1.5 * p.scale, hw * 2 * p.scale, 3 * p.scale);
     }
     g.globalAlpha = 1;
-    const R = hw * 0.8,
-      on = this.flash > 0.4,
-      E = (y, k, c) => {
-        g.fillStyle = c;
-        g.beginPath();
-        g.ellipse(cx, y, R * k, R * k * 0.5, 0, 0, 7);
-        g.fill();
-      };
+    const R = hw * 0.8;
+    const on = this.flash > 0.4;
+    const E = (y, k, c) => {
+      g.fillStyle = c;
+      g.beginPath();
+      g.ellipse(cx, y, R * k, R * k * 0.5, 0, 0, 7);
+      g.fill();
+    };
     E(sy + 6, 1.1, '#0009');
     E(sy, 1.08, '#d6d6db');
     E(sy + 1, 0.96, '#141014');

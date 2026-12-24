@@ -18,8 +18,8 @@ let offset = null; // from the page's clock to audio time
  *   pressed.
  */
 export function audioTime(at = performance.now()) {
-  const context = audioContext(),
-    measured = context.currentTime - performance.now() / 1000;
+  const context = audioContext();
+  const measured = context.currentTime - performance.now() / 1000;
   if (offset == null || Math.abs(measured - offset) > JUMP || context.state !== 'running') offset = measured;
   else offset += (measured - offset) * 0.06;
   return at / 1000 + offset;

@@ -32,8 +32,8 @@ export const NOTE_TRAVEL = 2.1;
  * @param {number} depth How far the neck leans back.
  */
 export function perspective(horizon, pads, bottom, depth) {
-  const farScale = 1 / (1 + depth),
-    vanishing = (horizon - pads * farScale) / (1 - farScale);
+  const farScale = 1 / (1 + depth);
+  const vanishing = (horizon - pads * farScale) / (1 - farScale);
   /** @param {number} distance */
   const at = (distance) => {
     const scale = 1 / (1 + depth * distance);
@@ -50,9 +50,9 @@ export function perspective(horizon, pads, bottom, depth) {
  * @returns {View}
  */
 export function createView(width, height, lanes, depth) {
-  const half = lanes === 5 ? Math.min(width * 0.48, height * 0.36) : Math.min(width * 0.47, height * 0.31),
-    horizon = height * 0.25,
-    pads = height * 0.8;
+  const half = lanes === 5 ? Math.min(width * 0.48, height * 0.36) : Math.min(width * 0.47, height * 0.31);
+  const horizon = height * 0.25;
+  const pads = height * 0.8;
   return {
     width,
     height,

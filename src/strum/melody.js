@@ -35,11 +35,11 @@ const CHORD_DEGREES = [1, 3, 5, 8, 10, 12];
  * @param {() => number} random Used unless the options have a seed.
  */
 export function writeRiff(options, kind, line, random) {
-  const count = Math.floor(inRange(options.bars ?? 4, 1, 32, 'bars', line)),
-    style = readStyle(options, line, random),
-    writeBar = kind === 'drums' ? () => drumBar(style) : melodyWriter(style);
-  const motif = writeBar(false),
-    reply = writeBar(false);
+  const count = Math.floor(inRange(options.bars ?? 4, 1, 32, 'bars', line));
+  const style = readStyle(options, line, random);
+  const writeBar = kind === 'drums' ? () => drumBar(style) : melodyWriter(style);
+  const motif = writeBar(false);
+  const reply = writeBar(false);
   /** @type {Bar[]} */
   const bars = [];
   for (let index = 0; index < count; index++) {
@@ -57,10 +57,10 @@ export function writeRiff(options, kind, line, random) {
  * @returns {Style}
  */
 function readStyle(options, line, random) {
-  const steps = Math.floor(inRange(options.steps ?? 8, 1, 32, 'steps', line)),
-    density = inRange(options.density ?? 0.65, 0, 1, 'density', line),
-    low = Math.floor(inRange(options.low ?? 1, -14, 30, 'low', line)),
-    high = Math.max(low, Math.floor(inRange(options.high ?? 8, -14, 30, 'high', line)));
+  const steps = Math.floor(inRange(options.steps ?? 8, 1, 32, 'steps', line));
+  const density = inRange(options.density ?? 0.65, 0, 1, 'density', line);
+  const low = Math.floor(inRange(options.low ?? 1, -14, 30, 'low', line));
+  const high = Math.max(low, Math.floor(inRange(options.high ?? 8, -14, 30, 'high', line)));
   return {
     steps,
     density,
@@ -92,9 +92,9 @@ function strength(step, steps) {
  */
 function drumBar({ steps, density, line, random }) {
   return Array.from({ length: steps }, (_, step) => {
-    const quarter = Math.floor((step * 4) / steps),
-      onQuarter = (step * 4) % steps === 0,
-      hits = [];
+    const quarter = Math.floor((step * 4) / steps);
+    const onQuarter = (step * 4) % steps === 0;
+    const hits = [];
     if (onQuarter && quarter % 2) hits.push('s');
     else if (step === 0 || (onQuarter && random() < 0.5) || random() < density * 0.3) hits.push('k');
     if (random() < density + strength(step, steps) * 0.5) hits.push('h');

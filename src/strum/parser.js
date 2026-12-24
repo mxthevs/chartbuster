@@ -126,9 +126,9 @@ function checkVersion(reader) {
  */
 function parseStatement(reader) {
   reader.skipSpace();
-  const start = reader.position,
-    line = reader.lineAt(start),
-    word = reader.peekWord();
+  const start = reader.position;
+  const line = reader.lineAt(start);
+  const word = reader.peekWord();
   if (!word) return reader.fail(`I didn't expect “${reader.source[start]}” here`);
   reader.skip(word);
   if (Object.hasOwn(FIELDS, word)) {
@@ -252,8 +252,8 @@ const FIELDS = {
   },
 
   if(reader) {
-    const condition = parseExpression(reader),
-      body = parseBlock(reader, 'after if');
+    const condition = parseExpression(reader);
+    const body = parseBlock(reader, 'after if');
     if (!reader.takeWord('else')) return { condition, body, otherwise: null };
     const otherwise =
       reader.peekWord() === 'if' ? [reader.nested(() => parseStatement(reader))] : parseBlock(reader, 'after else');
@@ -304,9 +304,9 @@ function parseSection(reader) {
   /** @type {{ times?: Expression; bars?: Expression; to?: Expression }} */
   const size = {};
   for (;;) {
-    const times = parseTimes(reader),
-      bars = !times && parseOption(reader, 'bars'),
-      to = !times && !bars && parseOption(reader, 'to');
+    const times = parseTimes(reader);
+    const bars = !times && parseOption(reader, 'bars');
+    const to = !times && !bars && parseOption(reader, 'to');
     if (times) size.times = times;
     else if (bars) size.bars = bars;
     else if (to) size.to = to;
@@ -331,8 +331,8 @@ function parsePlayPart(reader) {
       part.reversed = true;
       continue;
     }
-    const option = reader.peekWord(),
-      value = option && PLAY_OPTIONS.includes(option) && parseOption(reader, option);
+    const option = reader.peekWord();
+    const value = option && PLAY_OPTIONS.includes(option) && parseOption(reader, option);
     if (!value) return part;
     part.changes.push([option, value]);
   }

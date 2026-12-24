@@ -126,16 +126,16 @@ export class Effects {
    * @param {number} dt
    */
   drawBursts({ g, view, look, colors, powerColor, run }, dt) {
-    const { shape } = look.notes,
-      radius = padRadius(view, shape);
+    const { shape } = look.notes;
+    const radius = padRadius(view, shape);
     run.holds.forEach((hold, lane) => {
       if (!hold || hold.dropped || !this.hasSparks || Math.random() >= 0.5) return;
       this.bursts.push({ lane, age: 0.1, ring: false, sparks: [createSpark(80, 130, () => 2.5)] });
     });
     this.bursts = this.bursts.filter((burst) => (burst.age += dt) < BURST);
     for (const { lane, age, ring, sparks } of this.bursts) {
-      const progress = age / BURST,
-        x = laneX(view, lane);
+      const progress = age / BURST;
+      const x = laneX(view, lane);
       g.globalAlpha = 1 - progress;
       if (ring) {
         const size = radius * (1 + progress * 0.7);
@@ -146,8 +146,8 @@ export class Effects {
       }
       g.fillStyle = progress < 0.35 ? '#fff' : powerColor || shade(colors[lane], 0.3);
       for (const { angle, speed, size } of sparks) {
-        const across = Math.cos(angle) * speed * age * 1.4,
-          down = Math.sin(angle) * speed * age * 1.8 + 260 * age * age; // they fall back
+        const across = Math.cos(angle) * speed * age * 1.4;
+        const down = Math.sin(angle) * speed * age * 1.8 + 260 * age * age; // they fall back
         g.beginPath();
         g.arc(x + across, view.pads - 6 + down, size * (1 - progress * 0.6), 0, FULL_TURN);
         g.fill();
@@ -164,10 +164,10 @@ export class Effects {
     const radius = padRadius(view, look.notes.shape);
     this.words = this.words.filter((word) => (word.age += dt) < word.life);
     for (const { text, lane, color, age, life } of this.words) {
-      const big = life > 1,
-        progress = age / life,
-        x = big ? view.center : laneX(view, lane),
-        y = big ? view.height * 0.56 - progress * 14 : view.pads - radius * 0.75 - progress * 16;
+      const big = life > 1;
+      const progress = age / life;
+      const x = big ? view.center : laneX(view, lane);
+      const y = big ? view.height * 0.56 - progress * 14 : view.pads - radius * 0.75 - progress * 16;
       g.globalAlpha = Math.min(1, (1 - progress) * 3);
       g.font = `${big ? '400 24px "Bowlby One"' : '700 17px Barlow'},sans-serif`;
       g.lineWidth = 5;

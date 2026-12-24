@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import { serve } from '../../scripts/serve.js';
 
-let server, url;
+let server;
+let url;
 before(async () => ({ server, url } = await serve(0)));
 after(() => server.close());
 

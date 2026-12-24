@@ -37,8 +37,8 @@ const SILENCE = { duck() {}, clank() {}, swell() {}, thunder() {}, stop() {} };
 function createNotes(lanes) {
   return PATTERNS[lanes].split(' ').flatMap((step, index) => {
     if (step === '.') return [];
-    const len = step.includes('h') ? BEAT * 1.6 : 0,
-      star = index > 11 && index < 20 ? 0 : -1;
+    const len = step.includes('h') ? BEAT * 1.6 : 0;
+    const star = index > 11 && index < 20 ? 0 : -1;
     return step
       .replace('h', '')
       .split('+')

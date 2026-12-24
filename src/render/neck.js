@@ -16,15 +16,15 @@ const PASSED = 0.4;
  * @param {Frame} frame
  */
 export function drawNeck(frame) {
-  const { g, view, look, powerColor } = frame,
-    { far, near, lanes } = view;
+  const { g, view, look, powerColor } = frame;
+  const { far, near, lanes } = view;
   drawBoard(frame);
   drawFrets(frame);
   g.globalAlpha = 1;
   for (let lane = 0; lane < lanes; lane++) {
-    const middle = laneMiddle(view, lane),
-      light = frame.effects.lights[lane],
-      string = 0.006 + ((lanes - 1 - lane) * 0.006) / (lanes - 1); // the low strings are thicker
+    const middle = laneMiddle(view, lane);
+    const light = frame.effects.lights[lane];
+    const string = 0.006 + ((lanes - 1 - lane) * 0.006) / (lanes - 1); // the low strings are thicker
     if (light > 0 && look.lanes.flash) {
       g.globalAlpha = look.lanes.flash * light;
       fillLane(frame, lane);
@@ -40,8 +40,8 @@ export function drawNeck(frame) {
 
 /** @param {Frame} frame */
 function drawBoard(frame) {
-  const { g, view, look, powerColor } = frame,
-    { far, near } = view;
+  const { g, view, look, powerColor } = frame;
+  const { far, near } = view;
   g.globalAlpha = look.neck.opacity;
   g.fillStyle = '#0009';
   fillBand(g, view, far, near, -1.1, 1.1);
@@ -60,21 +60,21 @@ function drawBoard(frame) {
  * @param {number} lane
  */
 function fillLane({ g, view, colors, powerColor }, lane) {
-  const middle = laneMiddle(view, lane),
-    half = 1 / view.lanes;
+  const middle = laneMiddle(view, lane);
+  const half = 1 / view.lanes;
   g.fillStyle = powerColor || colors[lane];
   fillBand(g, view, view.far, view.near, middle - half, middle + half);
 }
 
 /** @param {Frame} frame */
 function drawFrets({ g, view, look, run, time, travel }) {
-  const { beats } = run.song,
-    { center, half, height } = view;
+  const { beats } = run.song;
+  const { center, half, height } = view;
   for (let i = firstBeat(beats, time - PASSED); i < beats.length; i++) {
     const distance = (beats[i].t - time) / travel;
     if (distance > 1) return;
-    const { y, scale } = view.at(distance),
-      thickness = (beats[i].bar ? 4.5 : 2) * scale;
+    const { y, scale } = view.at(distance);
+    const thickness = (beats[i].bar ? 4.5 : 2) * scale;
     if (y > height + 4) continue;
     g.globalAlpha = Math.min(1, (1 - distance) * 5) * (beats[i].bar ? 1 : 0.55);
     g.fillStyle = look.neck.frets;
@@ -110,8 +110,8 @@ function drawInlays(g, { center, half, lanes, height, far }, { y, scale }) {
  * @param {number} t
  */
 function firstBeat(beats, t) {
-  let low = 0,
-    high = beats.length;
+  let low = 0;
+  let high = beats.length;
   while (low < high) {
     const middle = (low + high) >> 1;
     if (beats[middle].t < t) low = middle + 1;
@@ -122,9 +122,9 @@ function firstBeat(beats, t) {
 
 /** @param {Frame} frame */
 export function drawPads(frame) {
-  const { view, look, keyboard } = frame,
-    { pads: names } = look.labels,
-    radius = padRadius(view, look.notes.shape);
+  const { view, look, keyboard } = frame;
+  const { pads: names } = look.labels;
+  const radius = padRadius(view, look.notes.shape);
   for (let lane = 0; lane < view.lanes; lane++) drawPad(frame, lane, radius);
   if (names === 'always' || (names === 'auto' && keyboard)) drawKeyNames(frame, radius);
 }
@@ -135,10 +135,10 @@ export function drawPads(frame) {
  * @param {number} radius
  */
 function drawPad(frame, lane, radius) {
-  const { g, view, look, colors, powerColor } = frame,
-    x = laneX(view, lane),
-    down = isPadDown(frame, lane),
-    color = powerColor || colors[lane];
+  const { g, view, look, colors, powerColor } = frame;
+  const x = laneX(view, lane);
+  const down = isPadDown(frame, lane);
+  const color = powerColor || colors[lane];
   /** @type {(y: number, size: number, fill: string) => void} */
   const layer = (y, size, fill) => {
     g.fillStyle = fill;
@@ -175,9 +175,9 @@ function drawKeyNames(frame, radius) {
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   keys.forEach((key, lane) => {
-    const text = keyLabel(key),
-      down = isPadDown(frame, lane),
-      size = radius * (text.length === 1 ? 0.42 : Math.min(0.36, 1.3 / text.length));
+    const text = keyLabel(key);
+    const down = isPadDown(frame, lane);
+    const size = radius * (text.length === 1 ? 0.42 : Math.min(0.36, 1.3 / text.length));
     g.font = `700 ${Math.round(size)}px Barlow,sans-serif`;
     g.fillStyle = down ? '#1a1216' : '#fff';
     g.fillText(text, laneX(view, lane), view.pads + (down ? 2 : -7));

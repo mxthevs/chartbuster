@@ -42,18 +42,18 @@ export function drawTails(frame, notes) {
  * @param {Note} note
  */
 function drawTail({ g, view, look, colors, powerColor, run, time, travel }, note) {
-  const hold = run.holds[note.lane],
-    held = hold?.note === note,
-    dead = note.result === 'missed' || (held && hold.dropped),
-    from = Math.max(held ? 0 : -0.17, (note.t - time) / travel),
-    to = Math.min(1, (note.t + note.len - time) / travel);
+  const hold = run.holds[note.lane];
+  const held = hold?.note === note;
+  const dead = note.result === 'missed' || (held && hold.dropped);
+  const from = Math.max(held ? 0 : -0.17, (note.t - time) / travel);
+  const to = Math.min(1, (note.t + note.len - time) / travel);
   if (to <= from) return;
-  const width = held && !dead ? 0.225 + 0.06 * Math.sin(time * 50) : 0.18, // it trembles while it is held
-    half = (width / view.lanes) * look.notes.trail,
-    middle = laneMiddle(view, note.lane),
-    color = powerColor || colors[note.lane],
-    far = view.at(to),
-    near = view.at(from);
+  const width = held && !dead ? 0.225 + 0.06 * Math.sin(time * 50) : 0.18; // it trembles while it is held
+  const half = (width / view.lanes) * look.notes.trail;
+  const middle = laneMiddle(view, note.lane);
+  const color = powerColor || colors[note.lane];
+  const far = view.at(to);
+  const near = view.at(from);
   g.fillStyle = dead ? '#6b625c' : shade(color, -0.35);
   fillBand(g, view, far, near, middle - half, middle + half);
   g.fillStyle = coreColor(dead, held, color);
@@ -79,9 +79,9 @@ export function drawNotes(frame, notes) {
   // the near ones go on top
   for (const note of [...notes].reverse()) {
     if (note.result === 'hit') continue;
-    const distance = (note.t - time) / travel,
-      { y, scale } = view.at(distance),
-      width = view.lane * 0.93 * look.notes.size * scale;
+    const distance = (note.t - time) / travel;
+    const { y, scale } = view.at(distance);
+    const width = view.lane * 0.93 * look.notes.size * scale;
     if (y > view.height + 30) continue;
     g.globalAlpha = Math.min(1, (1 - distance) * 7) * (note.result === 'missed' ? 0.35 : 1);
     g.drawImage(

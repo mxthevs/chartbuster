@@ -28,8 +28,8 @@ const PLAIN_VALUE = /-?\d+(?:\.\d+)?(?![\w.])|true\b|false\b|null\b/y;
  *   name in them is just a name.
  */
 export function readJson(source) {
-  const reader = new JsonReader(source),
-    value = reader.readValue('', 0);
+  const reader = new JsonReader(source);
+  const value = reader.readValue('', 0);
   reader.skipSpace();
   if (!reader.atEnd()) reader.fail('There is something after the end of the file');
   return { value, lines: reader.lines };
@@ -135,9 +135,9 @@ class JsonReader {
     for (;;) {
       this.skipSpace();
       if (this.take('}')) return group;
-      const nameLine = this.line,
-        name = this.readName(),
-        inner = path ? `${path}.${name}` : name;
+      const nameLine = this.line;
+      const name = this.readName();
+      const inner = path ? `${path}.${name}` : name;
       this.skipSpace();
       if (!this.take(':')) this.fail(`Expected “:” after "${name}"`);
       if (name in group) this.fail(`"${name}" is here twice`, nameLine);

@@ -9,13 +9,13 @@ const player = (page, delay) =>
   page.evaluate(
     (delay) =>
       new Promise((done) => {
-        const c = __t.calib,
-          phase = c.phase;
+        const c = __t.calib;
+        const phase = c.phase;
         let k = 0;
         const tick = () => {
           if (c.phase !== phase || k >= 20) return done();
-          const t = c.now(),
-            due = k * 0.6 + delay / 1000 + Math.sin(k * 2.4) * 0.014;
+          const t = c.now();
+          const due = k * 0.6 + delay / 1000 + Math.sin(k * 2.4) * 0.014;
           if (t >= due) {
             k++;
             c.tap(performance.now() - (t - due) * 1000);

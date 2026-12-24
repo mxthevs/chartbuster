@@ -11,8 +11,8 @@ import path from 'node:path';
 import { scenes } from './scenes.js';
 
 const [ref = 'HEAD', only = ''] = process.argv.slice(2);
-const root = path.join(import.meta.dirname, '..'),
-  out = path.join(root, 'screenshots');
+const root = path.join(import.meta.dirname, '..');
+const out = path.join(root, 'screenshots');
 const ORIGIN = 'http://localhost';
 const SIZES = {
   phone: { viewport: { width: 390, height: 780 }, hasTouch: true, isMobile: true },
@@ -27,9 +27,9 @@ const PAGES = Math.max(1, Math.min(8, os.availableParallelism() >> 1)); // open 
  */
 function freeze() {
   const real = { raf: window.requestAnimationFrame.bind(window), timeout: window.setTimeout.bind(window) };
-  let now = 1000,
-    last = 0,
-    frames = new Map();
+  let now = 1000;
+  let last = 0;
+  let frames = new Map();
   const timers = new Map();
   const later =
     (every) =>
@@ -91,8 +91,8 @@ async function shoot(browser, folder, { name, saved, run }, size) {
   const context = await browser.newContext({ ...SIZES[size], reducedMotion: 'no-preference' });
   try {
     await context.route('**/*', (route) => {
-      const url = new URL(route.request().url()),
-        file = path.join(folder, url.pathname === '/' ? 'index.html' : decodeURIComponent(url.pathname));
+      const url = new URL(route.request().url());
+      const file = path.join(folder, url.pathname === '/' ? 'index.html' : decodeURIComponent(url.pathname));
       return url.origin === ORIGIN && fs.existsSync(file) ? route.fulfill({ path: file }) : route.abort();
     });
     await context.addInitScript(freeze);
@@ -101,9 +101,9 @@ async function shoot(browser, folder, { name, saved, run }, size) {
         localStorage.chartbuster ||= data;
       }, JSON.stringify(saved));
     }
-    const page = await context.newPage(),
-      errors = [],
-      shots = [];
+    const page = await context.newPage();
+    const errors = [];
+    const shots = [];
     page.setDefaultTimeout(10000);
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(ORIGIN);
@@ -189,17 +189,17 @@ async function main() {
     });
     fs.rmSync(out, { recursive: true, force: true });
     browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
-    const canvas = await browser.newPage(),
-      changed = [],
-      broken = [];
+    const canvas = await browser.newPage();
+    const changed = [];
+    const broken = [];
     const jobs = Object.keys(SIZES)
       .flatMap((size) => scenes.map((scene) => ({ scene, size })))
       .filter((job) => job.scene.name.includes(only));
     let count = 0;
 
     const compare = async ({ scene, size }) => {
-      const before = await shoot(browser, old, scene, size),
-        after = await shoot(browser, root, scene, size);
+      const before = await shoot(browser, old, scene, size);
+      const after = await shoot(browser, root, scene, size);
       for (const [i, [name, was]] of before.entries()) {
         const is = after[i][1];
         count++;

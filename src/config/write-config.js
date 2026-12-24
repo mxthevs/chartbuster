@@ -33,7 +33,7 @@ export function writeConfig(look, { name = '', by = '', set } = {}) {
 export function toJson(value, indent = '') {
   if (Array.isArray(value)) return `[${value.map((item) => JSON.stringify(item)).join(', ')}]`;
   if (!value || typeof value !== 'object') return JSON.stringify(value);
-  const inner = indent + '  ',
-    lines = Object.entries(value).map(([name, item]) => `${inner}${JSON.stringify(name)}: ${toJson(item, inner)}`);
+  const inner = indent + '  ';
+  const lines = Object.entries(value).map(([name, item]) => `${inner}${JSON.stringify(name)}: ${toJson(item, inner)}`);
   return `{\n${lines.join(',\n')}\n${indent}}`;
 }

@@ -30,9 +30,9 @@ import { drawSymbol, outline, starOutline } from './shapes.js';
  * >} NoteSprites
  */
 
-const WIDTH = 240,
-  HEIGHT = 150,
-  CENTER = 120;
+const WIDTH = 240;
+const HEIGHT = 150;
+const CENTER = 120;
 /** The height of the cap, which is the button in the middle. */
 const CAP_Y = 58;
 
@@ -44,8 +44,8 @@ export const laneColors = (look, lanes = 5) => (lanes === 5 ? look.lanes.five : 
  * @returns {NoteSprites}
  */
 export function paintNotes(style) {
-  const { look, lanes } = style,
-    colors = laneColors(look, lanes);
+  const { look, lanes } = style;
+  const colors = laneColors(look, lanes);
   return {
     plain: colors.map((color, lane) => paintNote(style, color, lane, false)),
     star: colors.map((color, lane) => paintNote(style, color, lane, true)),
@@ -64,11 +64,11 @@ function paintNote(style, color, lane, star) {
   const canvas = document.createElement('canvas');
   canvas.width = WIDTH;
   canvas.height = HEIGHT;
-  const g = /** @type {CanvasRenderingContext2D} */ (canvas.getContext('2d')),
-    { notes, power, labels } = style.look,
-    starShaped = star && power.notes === 'star',
-    starOnCap = star && !starShaped,
-    marked = labels.notes !== 'none' || starOnCap;
+  const g = /** @type {CanvasRenderingContext2D} */ (canvas.getContext('2d'));
+  const { notes, power, labels } = style.look;
+  const starShaped = star && power.notes === 'star';
+  const starOnCap = star && !starShaped;
+  const marked = labels.notes !== 'none' || starOnCap;
   paintBody(g, notes.shape, starShaped, color, starOnCap ? '#ffffff' : notes.rim);
   paintCap(g, starShaped ? 'disc' : notes.shape, marked, notes.cap);
   if (notes.shape === 'disc' && !starShaped) paintGleam(g);
@@ -121,10 +121,10 @@ function paintBody(g, shape, starShaped, color, rim) {
  * @param {string} color
  */
 function paintCap(g, shape, wide, color) {
-  const round = shape === 'diamond' ? 'disc' : shape,
-    rx = wide ? 78 : 46,
-    ry = wide ? 40 : 22,
-    light = g.createLinearGradient(0, CAP_Y - ry, 0, CAP_Y + ry);
+  const round = shape === 'diamond' ? 'disc' : shape;
+  const rx = wide ? 78 : 46;
+  const ry = wide ? 40 : 22;
+  const light = g.createLinearGradient(0, CAP_Y - ry, 0, CAP_Y + ry);
   light.addColorStop(0, color);
   light.addColorStop(1, shade(color, -0.18));
   g.fillStyle = '#1a1a1e';

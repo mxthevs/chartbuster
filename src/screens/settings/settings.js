@@ -156,17 +156,17 @@ export class Settings {
 
   // ----- pages -----
   render() {
-    const p = this.page,
-      own = {
-        play: () => this.rows(this.SETS),
-        timing: () =>
-          `<button class="main" id="cal">Calibrate the timing</button><p class="under">Two short tap tests, about 40 seconds. Do it once for each device or pair of headphones.</p><h3>Adjust by hand</h3>` +
-          this.rows(this.TIMES),
-        keys: () => this.keysPage(),
-        ready: () => this.readyPage(),
-        file: () => this.filePage(),
-        spec: () => this.specPage(),
-      }[p];
+    const p = this.page;
+    const own = {
+      play: () => this.rows(this.SETS),
+      timing: () =>
+        `<button class="main" id="cal">Calibrate the timing</button><p class="under">Two short tap tests, about 40 seconds. Do it once for each device or pair of headphones.</p><h3>Adjust by hand</h3>` +
+        this.rows(this.TIMES),
+      keys: () => this.keysPage(),
+      ready: () => this.readyPage(),
+      file: () => this.filePage(),
+      spec: () => this.specPage(),
+    }[p];
     this.$('#ptitle').textContent = this.PAGES[p][1];
     this.$('#pbody').innerHTML = own
       ? own()
@@ -201,12 +201,12 @@ export class Settings {
     return f.min === 0.6 && f.max === 4 ? v.toFixed(1) : Math.round(v * 100) + '%';
   }
   field(f) {
-    const { path, label } = f,
-      v = getValue(this.db.look, path),
-      id = 'f-' + path.replace('.', '-'),
-      why = `<small>${this.esc(f.why)}</small>`,
-      color = (c, x, name) =>
-        `<button class="ink" id="${id}${x}" data-f="${path}" data-x="${x}" data-name="${name}" aria-label="${name}, ${c}" aria-expanded="false"><i style="background:${c}"></i><code>${c}</code></button>`;
+    const { path, label } = f;
+    const v = getValue(this.db.look, path);
+    const id = 'f-' + path.replace('.', '-');
+    const why = `<small>${this.esc(f.why)}</small>`;
+    const color = (c, x, name) =>
+      `<button class="ink" id="${id}${x}" data-f="${path}" data-x="${x}" data-name="${name}" aria-label="${name}, ${c}" aria-expanded="false"><i style="background:${c}"></i><code>${c}</code></button>`;
     if (f.type === 'number') {
       return `<label class="set" for="${id}"><span>${label}</span><output>${this.num(f, v)}</output><input type="range" id="${id}" data-f="${path}" min="${f.min}" max="${f.max}" step="${f.step}" value="${v}">${why}</label>`;
     }
@@ -231,8 +231,8 @@ export class Settings {
   }
   readyPage() {
     const card = (l, own, i) => {
-      const L = l.look,
-        r = { disc: '50%', bar: '3px', diamond: '50% 4px' }[L.notes.shape];
+      const L = l.look;
+      const r = { disc: '50%', bar: '3px', diamond: '50% 4px' }[L.notes.shape];
       return `<div class="look"><button data-do="use" data-own="${own}" data-i="${i}" aria-pressed="${this.same(L, this.db.look)}"><span class="chip" style="background:${L.neck.color};border-color:${L.neck.edge}">${L.lanes.five.map((c) => `<i style="background:${c};border-radius:${r}"></i>`).join('')}</span><span><b>${this.esc(l.name)}</b>${l.why ? `<small>${this.esc(l.why)}</small>` : ''}</span></button>${own ? `<button class="bin" data-do="bin" data-i="${i}" aria-label="Delete ${this.esc(l.name)}">Delete</button>` : ''}</div>`;
     };
     return (
@@ -264,8 +264,8 @@ export class Settings {
   }
   check(quiet) {
     // reads what is in the box; applies it when it is right
-    const T = this.$('#ftext'),
-      M = this.$('#fmsg');
+    const T = this.$('#ftext');
+    const M = this.$('#fmsg');
     this.badLine = 0;
     let r;
     try {
@@ -278,10 +278,10 @@ export class Settings {
       M.innerHTML = `<button data-do="line">Line ${e.line}</button> ${this.esc(e.message)}. The game still uses the last version that worked.`;
       return;
     }
-    const got = [r.look && 'look', r.play && 'play options', r.keys && 'keys'].filter(Boolean),
-      skip = r.unknown.length
-        ? ` Skipped names this game does not know: ${r.unknown.slice(0, 6).join(', ').slice(0, 200)}.`
-        : '';
+    const got = [r.look && 'look', r.play && 'play options', r.keys && 'keys'].filter(Boolean);
+    const skip = r.unknown.length
+      ? ` Skipped names this game does not know: ${r.unknown.slice(0, 6).join(', ').slice(0, 200)}.`
+      : '';
     M.className = '';
     M.textContent =
       (quiet && this.draft == null
@@ -322,8 +322,8 @@ export class Settings {
 
   // ----- changes -----
   changed(e) {
-    const t = e.target,
-      db = this.db;
+    const t = e.target;
+    const db = this.db;
     if (t.id === 'ftext') return this.check();
     if (t.id === 'fopen') {
       if (t.files[0]) this.load(t.files[0]);
@@ -367,11 +367,11 @@ export class Settings {
     }
     this.inked = null;
     if (mine) return;
-    const f = LOOK_FIELDS.find((x) => x.path === b.dataset.f),
-      db = this.db,
-      i = b.dataset.x,
-      now = getValue(db.look, f.path),
-      host = document.createElement('div');
+    const f = LOOK_FIELDS.find((x) => x.path === b.dataset.f);
+    const db = this.db;
+    const i = b.dataset.x;
+    const now = getValue(db.look, f.path);
+    const host = document.createElement('div');
     this.inked = b;
     b.setAttribute('aria-expanded', true);
     (b.closest('.inks') || b).after(host);
@@ -410,8 +410,8 @@ export class Settings {
     });
   }
   async clicked(e) {
-    const b = e.target.closest('button'),
-      db = this.db;
+    const b = e.target.closest('button');
+    const db = this.db;
     if (!b || b.closest('.picker')) return;
     if (b.classList.contains('ink')) return this.ink(b);
     if (b.id === 'cal') return this.app.calibrate();
@@ -426,9 +426,9 @@ export class Settings {
     }
     if (b.closest('#saver')) {
       e.preventDefault();
-      const name = this.$('#lookname').value.trim() || `Look ${db.looks.length + 1}`,
-        i = db.looks.findIndex((l) => l.name === name),
-        l = { name, look: repairLook(db.look) };
+      const name = this.$('#lookname').value.trim() || `Look ${db.looks.length + 1}`;
+      const i = db.looks.findIndex((l) => l.name === name);
+      const l = { name, look: repairLook(db.look) };
       i < 0 ? db.looks.push(l) : (db.looks[i] = l);
       this.app.save();
       this.render();
@@ -441,22 +441,22 @@ export class Settings {
       this.render();
       return this.$('#' + b.id).focus();
     }
-    const was = this.snap(),
-      i = +b.dataset.i,
-      copy = async (text) => {
-        const old = b.textContent;
-        try {
-          await navigator.clipboard.writeText(text);
-          b.textContent = 'Copied';
-        } catch {
-          b.textContent = 'Copying is blocked here';
-        }
-        setTimeout(() => (b.textContent = old), 1400);
-      };
+    const was = this.snap();
+    const i = +b.dataset.i;
+    const copy = async (text) => {
+      const old = b.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        b.textContent = 'Copied';
+      } catch {
+        b.textContent = 'Copying is blocked here';
+      }
+      setTimeout(() => (b.textContent = old), 1400);
+    };
     switch (b.dataset.do) {
       case 'use': {
-        const own = b.dataset.own,
-          l = (own ? db.looks : READY_MADE)[i];
+        const own = b.dataset.own;
+        const l = (own ? db.looks : READY_MADE)[i];
         this.draft = null;
         db.look = repairLook(l.look);
         db.card = { name: l.name, by: '' };
@@ -489,10 +489,10 @@ export class Settings {
         this.render();
         return this.tell('Back to the default look.', was);
       case 'line': {
-        const T = this.$('#ftext'),
-          L = T.value.split('\n'),
-          n = Math.min(this.badLine, L.length),
-          a = L.slice(0, n - 1).reduce((s, x) => s + x.length + 1, 0);
+        const T = this.$('#ftext');
+        const L = T.value.split('\n');
+        const n = Math.min(this.badLine, L.length);
+        const a = L.slice(0, n - 1).reduce((s, x) => s + x.length + 1, 0);
         T.focus();
         T.setSelectionRange(a, a + L[n - 1].length);
         T.scrollTop = Math.max(0, n * 22 - 90);
@@ -509,11 +509,11 @@ export class Settings {
 
   // ----- keys: press a key's button, then the new key. A key already in use swaps places. -----
   keysPage() {
-    const K = this.db.set.keys,
-      row = (g, i, name) => {
-        const id = `k-${g}-${i}`;
-        return `<div class="set"><span id="n${id}">${name}</span><button id="${id}" aria-describedby="n${id}">${this.grab === id ? 'Press a key' : this.esc(keyLabel(g === 'star' ? K.star : K[g][i]))}</button></div>`;
-      };
+    const K = this.db.set.keys;
+    const row = (g, i, name) => {
+      const id = `k-${g}-${i}`;
+      return `<div class="set"><span id="n${id}">${name}</span><button id="${id}" aria-describedby="n${id}">${this.grab === id ? 'Press a key' : this.esc(keyLabel(g === 'star' ? K.star : K[g][i]))}</button></div>`;
+    };
     return (
       row('star', 0, 'Star power') +
       [
@@ -547,8 +547,8 @@ export class Settings {
         e.stopPropagation();
         swallow = true;
         if (e.repeat) return;
-        const k = keyName(e),
-          [, g, i] = id.split('-');
+        const k = keyName(e);
+        const [, g, i] = id.split('-');
         if (e.code === 'Escape') {
           this.setGrab(null);
           this.$('#' + id).focus();

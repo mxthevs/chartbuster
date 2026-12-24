@@ -9,14 +9,14 @@ export class Picker {
       <input type="range" class="hue" id="pk-hue" min="0" max="359" step="1" aria-label="Hue">
       <div class="hexrow"><i class="now"></i><label for="pk-hex">Hex</label><input type="text" id="pk-hex" class="hex" maxlength="24" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-describedby="pk-msg"><button class="back">Put back</button><button class="done">Done</button></div>
       <p class="pmsg" id="pk-msg" role="status"></p><div class="sws"><span>In this look</span>${o.swatches.map((c) => `<button data-c="${c}" style="background:${c}" aria-label="Use ${c}"></button>`).join('')}</div>`;
-    const sv = $('.sv'),
-      at = (e) => {
-        const r = sv.getBoundingClientRect(),
-          k = (x) => Math.max(0, Math.min(1, x));
-        this.s = k((e.clientX - r.left) / r.width);
-        this.v = 1 - k((e.clientY - r.top) / r.height);
-        this.emit();
-      };
+    const sv = $('.sv');
+    const at = (e) => {
+      const r = sv.getBoundingClientRect();
+      const k = (x) => Math.max(0, Math.min(1, x));
+      this.s = k((e.clientX - r.left) / r.width);
+      this.v = 1 - k((e.clientY - r.top) / r.height);
+      this.emit();
+    };
     sv.addEventListener('pointerdown', (e) => {
       if (e.button) return;
       e.preventDefault();
@@ -108,12 +108,12 @@ export class Picker {
   }
   read(c) {
     // greys keep the last hue, and black the last strength, so the handles do not jump
-    const n = parseInt(c.slice(1), 16),
-      r = (n >> 16) / 255,
-      g = ((n >> 8) & 255) / 255,
-      b = (n & 255) / 255,
-      v = Math.max(r, g, b),
-      d = v - Math.min(r, g, b);
+    const n = parseInt(c.slice(1), 16);
+    const r = (n >> 16) / 255;
+    const g = ((n >> 8) & 255) / 255;
+    const b = (n & 255) / 255;
+    const v = Math.max(r, g, b);
+    const d = v - Math.min(r, g, b);
     this.v = v;
     if (v) this.s = d / v;
     if (d) this.h = 60 * (v === r ? ((g - b) / d + 6) % 6 : v === g ? (b - r) / d + 2 : (r - g) / d + 4);
@@ -134,8 +134,8 @@ export class Picker {
     this.$('.pmsg').textContent = t;
   }
   paint(typing) {
-    const sv = this.$('.sv'),
-      i = sv.firstElementChild;
+    const sv = this.$('.sv');
+    const i = sv.firstElementChild;
     sv.style.setProperty('--hue', `hsl(${this.h} 100% 50%)`);
     i.style.left = this.s * 100 + '%';
     i.style.top = (1 - this.v) * 100 + '%';

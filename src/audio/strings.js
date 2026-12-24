@@ -26,14 +26,14 @@ export const frequencyOf = (midi) => 440 * 2 ** ((midi - 69) / 12);
  * @returns {PluckedString}
  */
 export function pluckedString({ context, strings }, midi, bright) {
-  const key = `${midi} ${bright}`,
-    known = strings.get(key);
+  const key = `${midi} ${bright}`;
+  const known = strings.get(key);
   if (known) return known;
-  const { sampleRate } = context,
-    frequency = frequencyOf(midi),
-    period = Math.max(2, Math.floor(sampleRate / frequency)),
-    buffer = context.createBuffer(1, Math.floor(sampleRate * SECONDS), sampleRate),
-    samples = buffer.getChannelData(0);
+  const { sampleRate } = context;
+  const frequency = frequencyOf(midi);
+  const period = Math.max(2, Math.floor(sampleRate / frequency));
+  const buffer = context.createBuffer(1, Math.floor(sampleRate * SECONDS), sampleRate);
+  const samples = buffer.getChannelData(0);
   samples.set(pluck(period, bright));
   ring(samples, period, 0.001 ** (1 / (frequency * (bright ? 5.5 : 3.5))));
   normalize(samples, period * 4);
@@ -50,8 +50,8 @@ export function pluckedString({ context, strings }, midi, bright) {
  */
 function pluck(period, bright) {
   const burst = new Float32Array(period);
-  let smooth = 0,
-    mean = 0;
+  let smooth = 0;
+  let mean = 0;
   for (let i = 0; i < period; i++) {
     smooth += (Math.random() * 2 - 1 - smooth) * (bright ? 0.75 : 0.3);
     burst[i] = smooth;

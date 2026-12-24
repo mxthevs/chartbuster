@@ -4,8 +4,8 @@ import { createHash } from 'node:crypto';
 import { Strum, rollSong } from './game.js';
 import LANGUAGE_SONGS from './language-songs.js';
 
-const ROLLED = 1500,
-  GROUP = 50;
+const ROLLED = 1500;
+const GROUP = 50;
 
 /**
  * Writes a value like JSON, rounded as in songs.js and with the names in an

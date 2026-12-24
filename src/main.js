@@ -12,8 +12,8 @@ import { paintNotes } from './render/note-sprites.js';
 import { Stage } from './screens/play/play.js';
 import { Strum } from './strum/strum.js';
 
-const $ = (id) => document.getElementById(id),
-  esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 // ----- saved in this browser -----
 const DB = {
@@ -68,11 +68,11 @@ const field = (s, k) =>
   { title: 'Untitled', artist: 'You', color: '#7a1f5c' }[k];
 const color = (s) => (/^#[0-9a-f]{6}$/i.test(field(s, 'color')) ? field(s, 'color') : '#7a1f5c');
 
-let screen = 'menu',
-  cur = null,
-  from = 'menu',
-  listen = null,
-  settings = null;
+let screen = 'menu';
+let cur = null;
+let from = 'menu';
+let listen = null;
+let settings = null;
 function show(id) {
   for (const s of ['menu', 'play', 'result', 'edit', 'calib', 'settings']) $(s).hidden = s !== id;
   screen = id;
@@ -104,23 +104,23 @@ const FLAMES = [
 function oud(c, id, fire) {
   // front view: pear body, three rosettes, fretless neck, bent-back pegbox
   const body =
-      'M133 168 C130 212 54 244 48 330 C44 396 94 438 150 438 C206 438 256 396 252 330 C246 244 170 212 167 168Z',
-    neck = 'M137 40H163L168 196Q150 222 132 196Z',
-    box = 'M134 44L136 24Q142 14 156 18L246 48Q254 53 249 60Q245 65 237 63L164 44Z',
-    ink = '#1a0d0f';
+    'M133 168 C130 212 54 244 48 330 C44 396 94 438 150 438 C206 438 256 396 252 330 C246 244 170 212 167 168Z';
+  const neck = 'M137 40H163L168 196Q150 222 132 196Z';
+  const box = 'M134 44L136 24Q142 14 156 18L246 48Q254 53 249 60Q245 65 237 63L164 44Z';
+  const ink = '#1a0d0f';
   const rose = (x, y, r, n) =>
     `<circle cx="${x}" cy="${y}" r="${r + 4}" fill="#f0d9a8" stroke="${ink}" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="${r}" fill="${ink}"/><g fill="none" stroke="#e2b873" stroke-width="${r > 20 ? 2 : 1.4}">${Array.from(
       { length: n },
       (_, i) => {
-        const a = (i * 2 * Math.PI) / n,
-          p = (k, q) => `${(x + Math.cos(a + q) * r * k).toFixed(1)} ${(y + Math.sin(a + q) * r * k).toFixed(1)}`;
+        const a = (i * 2 * Math.PI) / n;
+        const p = (k, q) => `${(x + Math.cos(a + q) * r * k).toFixed(1)} ${(y + Math.sin(a + q) * r * k).toFixed(1)}`;
         return `<path d="M${p(0.94, 0)}L${p(0.94, (2 * Math.PI * 3) / 8)}M${p(0.4, 0)}L${p(0.4, (2 * Math.PI) / n)}"/>`;
       },
     ).join('')}</g>`;
   const pegs = [0, 1, 2, 3, 4]
     .map((i) => {
-      const x = 168 + i * 17,
-        y = 25 + i * 5.6;
+      const x = 168 + i * 17;
+      const y = 25 + i * 5.6;
       return `<path d="M${x} ${y}l4.500-13M${x - 4} ${y + 20}l-4.500 13" stroke="${ink}" stroke-width="4"/><ellipse cx="${x + 5.5}" cy="${y - 17}" rx="4" ry="7" transform="rotate(18 ${x + 5.5} ${y - 17})" fill="#5a2e1a" stroke="${ink}" stroke-width="2"/><ellipse cx="${x - 9.5}" cy="${y + 37}" rx="4" ry="7" transform="rotate(18 ${x - 9.5} ${y + 37})" fill="#5a2e1a" stroke="${ink}" stroke-width="2"/>`;
     })
     .join('');
@@ -157,15 +157,15 @@ function oud(c, id, fire) {
       <path d="${strings}" stroke="#fff6e2" stroke-width="1.100" fill="none"/></g>`;
 }
 function poster(c, kind, id) {
-  const fire = kind === 4,
-    isOud = kind >= 3;
+  const fire = kind === 4;
+  const isOud = kind >= 3;
   if (isOud) kind = 2;
-  const b = BODIES[kind],
-    rays = Array.from({ length: 12 }, (_, i) => {
-      const a = (i * Math.PI) / 6,
-        p = (x) => `${200 + Math.cos(x) * 900} ${330 + Math.sin(x) * 900}`;
-      return `M200 330L${p(a)}L${p(a + Math.PI / 12)}Z`;
-    }).join('');
+  const b = BODIES[kind];
+  const rays = Array.from({ length: 12 }, (_, i) => {
+    const a = (i * Math.PI) / 6;
+    const p = (x) => `${200 + Math.cos(x) * 900} ${330 + Math.sin(x) * 900}`;
+    return `M200 330L${p(a)}L${p(a + Math.PI / 12)}Z`;
+  }).join('');
   const frets = Array.from(
     { length: 15 },
     (_, i) => `<path d="M134 ${206 - i * 21}h32" stroke="#d8cdb8" stroke-width="2"/>`,
@@ -193,9 +193,9 @@ function poster(c, kind, id) {
       <rect width="400" height="560" fill="url(#f${id})"/></svg>`;
 }
 const tempo = (m) => {
-  const b = m.sections.flatMap((s) => [Math.round(60 / s.spb0), Math.round(60 / s.spb1)]),
-    lo = Math.min(...b),
-    hi = Math.max(...b);
+  const b = m.sections.flatMap((s) => [Math.round(60 / s.spb0), Math.round(60 / s.spb1)]);
+  const lo = Math.min(...b);
+  const hi = Math.max(...b);
   return lo === hi ? lo : `${lo} to ${hi}`;
 };
 function deck(i = DB.at) {
@@ -225,15 +225,15 @@ function pickSong(i) {
   hint();
 }
 const slide = (d) => {
-  const D = $('deck'),
-    i = Math.max(0, Math.min(all().length - 1, DB.at + d));
+  const D = $('deck');
+  const i = Math.max(0, Math.min(all().length - 1, DB.at + d));
   D.scrollTo({ left: i * D.clientWidth, behavior: 'smooth' });
 };
 $('deck').addEventListener(
   'scroll',
   () => {
-    const D = $('deck'),
-      i = Math.round(D.scrollLeft / (D.clientWidth || 1));
+    const D = $('deck');
+    const i = Math.round(D.scrollLeft / (D.clientWidth || 1));
     if (screen === 'menu' && i !== DB.at && i < all().length) {
       pickSong(i);
       save();
@@ -352,12 +352,12 @@ addEventListener('blur', () => {
 addEventListener('keydown', (e) => {
   if (e.repeat && e.code === 'Enter') return e.preventDefault();
   if (e.repeat || document.querySelector('dialog[open]')) return;
-  const free = !document.activeElement?.closest('button') || !document.activeElement.offsetParent,
-    k = e.code,
-    go = (f) => {
-      e.preventDefault();
-      f();
-    };
+  const free = !document.activeElement?.closest('button') || !document.activeElement.offsetParent;
+  const k = e.code;
+  const go = (f) => {
+    e.preventDefault();
+    f();
+  };
   if (screen === 'play') {
     const p = !$('paused').hidden;
     if (k === 'Escape') go(() => (p ? $('resume').click() : pause()));
@@ -382,8 +382,8 @@ addEventListener('keydown', (e) => {
   }
 });
 function hint() {
-  const b = DB.set.keys,
-    n = b[Strum.LEVELS[DB.level].lanes].map(keyLabel);
+  const b = DB.set.keys;
+  const n = b[Strum.LEVELS[DB.level].lanes].map(keyLabel);
   $('hint').textContent =
     `Play with ${n.slice(0, -1).join(', ')} and ${n.at(-1)}. ${keyLabel(b.star)} for star power, Esc to pause.`;
 }
@@ -410,13 +410,13 @@ function results(r) {
   ]
     .map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`)
     .join('');
-  const x = r.extra,
-    xs = [
-      [x.early, 'too early'],
-      [x.late, 'too late'],
-      [x.none, 'with no note nearby'],
-    ].filter((a) => a[0]),
-    xn = x.early + x.late + x.none;
+  const x = r.extra;
+  const xs = [
+    [x.early, 'too early'],
+    [x.late, 'too late'],
+    [x.none, 'with no note nearby'],
+  ].filter((a) => a[0]);
+  const xn = x.early + x.late + x.none;
   $('rextra').textContent = r.bot
     ? ''
     : !xn
@@ -429,9 +429,9 @@ function results(r) {
       return `<div><span>${esc(s.name)}</span><i><b style="width:${p}%"></b></i><span>${p}%</span></div>`;
     })
     .join('');
-  const slow = DB.set.rate < 100,
-    m = Math.round(r.median),
-    old = DB.best[cur.id]?.[slot()]?.score || 0;
+  const slow = DB.set.rate < 100;
+  const m = Math.round(r.median);
+  const old = DB.best[cur.id]?.[slot()]?.score || 0;
   $('rtip').textContent = r.bot
     ? 'Autoplay was on, so this score is not saved.'
     : slow && !r.failed
@@ -451,12 +451,12 @@ $('again').onclick = () => perform(cur, from);
 $('back').onclick = leaveStage;
 
 // ----- editor -----
-const T = $('src'),
-  pre = $('code').querySelector('pre');
-let song = null,
-  timer,
-  gems = [],
-  errLine = 0;
+const T = $('src');
+const pre = $('code').querySelector('pre');
+let song = null;
+let timer;
+let gems = [];
+let errLine = 0;
 const KW =
   /^(strum|title|artist|color|bpm|beats|swing|key|seed|inst|riff|gen|on|section|bars|play|chart|star|let|for|in|repeat|if|else|def|up|oct|vol|fast|slow|rev|density|steps|low|high|leap|hold|pan|drive|tone|verb|none|from|ease|out|to)$/;
 function paint() {
@@ -564,10 +564,10 @@ $('keys').onclick = (e) => {
 
 // the whole song's chart in one strip; tap it to listen from there
 function map(t) {
-  const c = $('map'),
-    w = c.clientWidth,
-    h = c.clientHeight,
-    d = Math.min(2, devicePixelRatio || 1);
+  const c = $('map');
+  const w = c.clientWidth;
+  const h = c.clientHeight;
+  const d = Math.min(2, devicePixelRatio || 1);
   if (!w || !song) return;
   if (c.width !== Math.round(w * d)) {
     c.width = Math.round(w * d);
@@ -590,9 +590,9 @@ function map(t) {
     if (X(s.end) - X(s.t) > 34) g.fillText(s.name, X(s.t), 14);
     g.restore();
   });
-  const n5 = Strum.LEVELS[DB.level].lanes,
-    gap = 28 / n5,
-    ink = n5 === 5 ? DB.look.lanes.five : DB.look.lanes.three;
+  const n5 = Strum.LEVELS[DB.level].lanes;
+  const gap = 28 / n5;
+  const ink = n5 === 5 ? DB.look.lanes.five : DB.look.lanes.three;
   for (const n of gems) {
     g.fillStyle = ink[n.lane];
     g.fillRect(X(n.t), 24 + n.lane * gap, Math.max(1.6, X(n.len)), gap * 0.7);
@@ -632,8 +632,8 @@ $('listen').onclick = () => {
   if (listen) return hush();
   flush();
   if (!cur.song) return;
-  const ln = T.value.slice(0, T.selectionStart).split('\n').length,
-    s = song.sections.filter((x) => x.line <= ln).pop();
+  const ln = T.value.slice(0, T.selectionStart).split('\n').length;
+  const s = song.sections.filter((x) => x.line <= ln).pop();
   hear(s && T.selectionStart && T.selectionStart < T.value.length ? song.sections.find((x) => x.line === s.line).t : 0);
 };
 $('map').onclick = (e) => {
@@ -645,8 +645,8 @@ $('try').onclick = () => {
 };
 $('msg').onclick = () => {
   if (!errLine) return;
-  const L = T.value.split('\n'),
-    a = L.slice(0, errLine - 1).join('\n').length + (errLine > 1 ? 1 : 0);
+  const L = T.value.split('\n');
+  const a = L.slice(0, errLine - 1).join('\n').length + (errLine > 1 ? 1 : 0);
   T.focus();
   T.setSelectionRange(a, a + L[errLine - 1].length);
   T.scrollTop = Math.max(0, errLine * 24 - 120);
@@ -658,13 +658,13 @@ $('leave').onclick = () => {
 };
 $('toedit').onclick = () => openEdit(cur);
 const add = (src) => {
-    const s = { id: uid(), src };
-    DB.songs.push(s);
-    DB.at = all().length - 1;
-    save();
-    return s;
-  },
-  roll = () => add(rollSong(1 + Math.floor(Math.random() * 99999)));
+  const s = { id: uid(), src };
+  DB.songs.push(s);
+  DB.at = all().length - 1;
+  save();
+  return s;
+};
+const roll = () => add(rollSong(1 + Math.floor(Math.random() * 99999)));
 $('roll').onclick = () => {
   roll();
   deck(DB.at);

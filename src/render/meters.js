@@ -12,13 +12,13 @@ const MULTIPLIER_COLORS = ['#fff', '#fff', YELLOW, GREEN, '#ff7a70'];
 
 /** @param {Frame} frame */
 export function drawMeters(frame) {
-  const { g, view, run } = frame,
-    bottom = view.at(0.03),
-    top = view.at(0.62);
+  const { g, view, run } = frame;
+  const bottom = view.at(0.03);
+  const top = view.at(0.62);
   /** @type {(value: number, left: number, right: number) => void} */
   const fillTo = (value, left, right) => {
-    const scale = bottom.scale + (top.scale - bottom.scale) * value,
-      y = bottom.y + (top.y - bottom.y) * value;
+    const scale = bottom.scale + (top.scale - bottom.scale) * value;
+    const y = bottom.y + (top.y - bottom.y) * value;
     fillBand(g, view, { y, scale }, bottom, left, right);
   };
   g.fillStyle = '#0009';
@@ -53,10 +53,10 @@ function starColor({ run, look, effects, time }) {
  * @param {Frame} frame
  */
 export function drawMultiplier({ g, view, look, run, powerColor }) {
-  const { center, height, pads } = view,
-    text = run.multiplier + '×',
-    y = (pads + height) / 2 + padRadius(view, look.notes.shape) * 0.22,
-    lit = run.streak >= 30 ? 10 : run.streak % 10;
+  const { center, height, pads } = view;
+  const text = run.multiplier + '×';
+  const y = (pads + height) / 2 + padRadius(view, look.notes.shape) * 0.22;
+  const lit = run.streak >= 30 ? 10 : run.streak % 10;
   g.globalAlpha = 1;
   g.textAlign = 'center';
   g.font = `400 ${Math.round(Math.min(46, height * 0.055))}px "Bowlby One","Arial Black",sans-serif`;

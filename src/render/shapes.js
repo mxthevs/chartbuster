@@ -64,8 +64,8 @@ export function outline(g, shape, x, y, rx, ry) {
 export function starOutline(g, x, y, rx, ry) {
   g.beginPath();
   for (let point = 0; point < 10; point++) {
-    const angle = -Math.PI / 2 + (point * Math.PI) / 5,
-      reach = point % 2 ? 0.6 : 1.08;
+    const angle = -Math.PI / 2 + (point * Math.PI) / 5;
+    const reach = point % 2 ? 0.6 : 1.08;
     g.lineTo(x + Math.cos(angle) * rx * reach, y + Math.sin(angle) * ry * reach);
   }
   g.closePath();

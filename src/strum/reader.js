@@ -28,8 +28,8 @@ export class Reader {
 
   /** The line of a position, from 1. @param {number} position */
   lineAt(position) {
-    let low = 0,
-      high = this.lineBreaks.length;
+    let low = 0;
+    let high = this.lineBreaks.length;
     while (low < high) {
       const middle = (low + high) >> 1;
       if (this.lineBreaks[middle] < position) low = middle + 1;

@@ -14,8 +14,8 @@ const ROLL_POINTS = 48;
  * @param {boolean} first Of the bar.
  */
 export function playTick(studio, output, at, first) {
-  const volume = first ? 0.5 : 0.3,
-    frequency = first ? 3200 : 2300;
+  const volume = first ? 0.5 : 0.3;
+  const frequency = first ? 3200 : 2300;
   hiss(studio, output, { at, length: 0.05, volume, filter: 'bandpass', frequency, q: 5 });
 }
 
@@ -39,8 +39,8 @@ export function playWoodBlock(studio, output, at) {
  * @param {AudioNode} output
  */
 export function playScratch(studio, output) {
-  const at = studio.context.currentTime,
-    frequency = 500 + Math.random() * 500;
+  const at = studio.context.currentTime;
+  const frequency = 500 + Math.random() * 500;
   hiss(studio, output, { at, length: 0.06, volume: 0.14, filter: 'bandpass', frequency, q: 6 });
 }
 
@@ -65,8 +65,8 @@ export function playRise(studio, output) {
  * @param {boolean} big The long one, for star power itself.
  */
 export function playThunder(studio, output, reverb, big) {
-  const now = studio.context.currentTime,
-    volume = big ? 1 : 0.85;
+  const now = studio.context.currentTime;
+  const volume = big ? 1 : 0.85;
   for (let crack = 0; crack < (big ? 5 : 3); crack++) {
     hiss(studio, output, {
       at: now + crack * 0.04 + Math.random() * 0.02,
@@ -88,9 +88,9 @@ export function playThunder(studio, output, reverb, big) {
  * @param {number} volume
  */
 function playRoll({ context, noise }, outputs, at, length, volume) {
-  const roll = context.createBufferSource(),
-    lowpass = context.createBiquadFilter(),
-    gain = context.createGain();
+  const roll = context.createBufferSource();
+  const lowpass = context.createBiquadFilter();
+  const gain = context.createGain();
   roll.buffer = noise;
   roll.loop = true;
   roll.playbackRate.value = 0.7;
