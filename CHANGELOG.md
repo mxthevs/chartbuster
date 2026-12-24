@@ -1,0 +1,25 @@
+# Changelog
+
+Changes that players and song writers notice. The game's version is separate from the version of Strum Lang, which has [its own rules](docs/strum-versions.md).
+
+## 0.1.0 (not released yet)
+
+The first open source version. The game itself already existed, so this lists what changed on the way here.
+
+### Added
+
+- Songs can start with their language version, `strum 1`. A song for a newer version is refused with a clear message.
+- Licenses: MIT for the code, CC BY 4.0 for the songs.
+
+### Changed
+
+- The fonts come with the game, so it works offline and asks nothing of other websites.
+
+### Fixed
+
+- Songs with nested repeats, very long riffs or very deep brackets can no longer freeze or crash the game. They get an error with a line number.
+- A drum riff no longer accepts words such as `constructor` as a drum hit.
+
+### Known limits
+
+- Tested only in Chromium. Firefox, Safari, real phones and Bluetooth headphones still need testing.
