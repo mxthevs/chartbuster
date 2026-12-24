@@ -22,6 +22,8 @@ export default [
       'no-empty': ['error', { allowEmptyCatch: true }],
       'no-var': 'error',
       'prefer-const': 'error',
+      // one declaration for each name. The start of a for loop may still have several
+      'one-var': ['error', 'never'],
     },
   },
   {
