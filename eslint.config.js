@@ -53,7 +53,7 @@ export default [
     languageOptions: {
       globals: {
         ...globals.browser,
-        ...readonly(['Strum', 'SETLIST', 'Band', 'createStudio', 'laneX', 'summarize', 'LOOK_FIELDS', 'Calibrator']),
+        ...readonly(['Strum', 'SETLIST', 'Band', 'createStudio', 'laneX', 'summarize', 'LOOK_FIELDS', 'measureDelay']),
         ...readonly(['__t', '__ear', '__loud', '__render', '__toks']),
       },
     },

@@ -19,7 +19,7 @@ async function open({ saved, savedAs = 'chartbuster', ...context } = {}) {
         'config/fields',
         'game/scoring',
         'render/perspective',
-        'screens/calibrator/calibrator',
+        'screens/calibrator/measure',
       ];
       for (const module of await Promise.all(files.map((file) => import(`/src/${file}.js`)))) {
         Object.assign(window, module);

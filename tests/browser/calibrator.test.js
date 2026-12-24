@@ -74,9 +74,9 @@ test('it counts down, then measures sound and picture', async () => {
 test('uneven or missing taps are refused, one stray tap is ignored', async () => {
   const page = await open();
   const r = await page.evaluate(() => [
-    Calibrator.measure([0, 200, -90, 150, 300, -100, 80, 240, 20, 350]).ok,
-    Calibrator.measure([]).ok,
-    Calibrator.measure([40, 42, 39, 41, 300, 40, 38, 44, 41, 40]).mid,
+    measureDelay([0, 200, -90, 150, 300, -100, 80, 240, 20, 350]).ok,
+    measureDelay([]).ok,
+    measureDelay([40, 42, 39, 41, 300, 40, 38, 44, 41, 40]).delay,
   ]);
   assert.deepEqual(r, [false, false, 40]);
 });

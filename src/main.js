@@ -757,9 +757,8 @@ const calibrate = (back) => {
   calFrom = back;
   hush();
   show('calib');
-  calib.art = paintNotes({ look: DB.look, lanes: 3, keys: DB.set.keys, keyboard: stage.keyboard }).plain[0];
-  calib.col = DB.look.lanes.three[0];
-  calib.open(DB.set);
+  const sprites = paintNotes({ look: DB.look, lanes: 3, keys: DB.set.keys, keyboard: stage.keyboard });
+  calib.open(DB.set, { note: sprites.plain[0], color: DB.look.lanes.three[0] });
 };
 $('recal').onclick = () => calibrate('result');
 

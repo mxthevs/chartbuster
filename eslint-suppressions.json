@@ -7,17 +7,6 @@
       "count": 2
     }
   },
-  "src/screens/calibrator/calibrator.js": {
-    "@stylistic/max-len": {
-      "count": 6
-    },
-    "complexity": {
-      "count": 3
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "src/screens/settings/color-picker.js": {
     "@stylistic/max-len": {
       "count": 3
