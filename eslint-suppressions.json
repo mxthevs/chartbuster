@@ -83,17 +83,6 @@
       "count": 1
     }
   },
-  "src/strum/strum.js": {
-    "@stylistic/max-len": {
-      "count": 3
-    },
-    "complexity": {
-      "count": 2
-    },
-    "max-lines-per-function": {
-      "count": 2
-    }
-  },
   "tests/browser/play.test.js": {
     "max-lines-per-function": {
       "count": 1
