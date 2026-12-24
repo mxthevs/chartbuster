@@ -145,8 +145,9 @@ class JsonReader {
       this.lines.set(inner, nameLine);
       const valueLine = this.line;
       this.skipSpace();
-      if (!this.take(',') && this.next() !== '}')
+      if (!this.take(',') && this.next() !== '}') {
         this.fail(this.atEnd() ? UNCLOSED : `Expected a comma after "${name}"`, valueLine);
+      }
     }
   }
 

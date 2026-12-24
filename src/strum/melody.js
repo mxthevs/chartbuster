@@ -143,8 +143,9 @@ function melodyWriter(style) {
     /** @type {Step[]} */
     const bar = [];
     for (let step = 0; step < ending; step++) bar.push(next(strength(step, steps), bar.at(-1)));
-    for (let step = ending; step < steps; step++)
+    for (let step = ending; step < steps; step++) {
       bar.push(step === ending ? note(low <= 1 && high >= 1 ? 1 : degree) : { tie: true });
+    }
     return bar;
   };
 }

@@ -282,13 +282,14 @@ const STATEMENTS = {
       return;
     }
     const { from, density } = statement;
-    if (from !== 'none' && !(from in run.song.insts))
+    if (from !== 'none' && !(from in run.song.insts)) {
       fail(
         from in run.riffs
           ? `“${from}” is a riff, not an instrument. Try “chart ${run.riffs[from].instrument}”`
           : `There is no instrument called “${from}”`,
         line,
       );
+    }
     plan(run).from = from;
     plan(run).density = density ? inRange(evaluate(run, density, scope), 0, 1, 'density', line) : 1;
   },
@@ -351,8 +352,9 @@ function runLoop(run, { name, from, to, body, line }, scope) {
  */
 function runDefinition(run, { name, args, line }, scope) {
   const { parameters, body } = run.definitions[name] ?? fail(`Nothing called “${name}” is defined`, line);
-  if (parameters.length !== args.length)
+  if (parameters.length !== args.length) {
     fail(`“${name}” takes ${parameters.length} value(s), not ${args.length}`, line);
+  }
   const inner = newScope(run.globals);
   parameters.forEach((parameter, index) => {
     inner.variables[parameter] = evaluate(run, args[index], scope);
@@ -381,10 +383,13 @@ function preparePart(run, { name, line, times, reversed = false, changes }, scop
   };
   for (const [option, expression] of changes) {
     const value = evaluate(run, expression, scope);
-    if (option === 'up') part.up = value;
-    else if (option === 'oct') part.octaves = value;
-    else if (option === 'vol') part.volume = usableLevel(value, option, line);
-    else {
+    if (option === 'up') {
+      part.up = value;
+    } else if (option === 'oct') {
+      part.octaves = value;
+    } else if (option === 'vol') {
+      part.volume = usableLevel(value, option, line);
+    } else {
       const speed = inRange(value, 0.125, 8, option, line);
       part.speed *= option === 'fast' ? speed : 1 / speed;
     }

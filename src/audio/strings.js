@@ -69,8 +69,9 @@ function pluck(period, bright) {
  * @param {number} loss What is left after each round.
  */
 function ring(samples, period, loss) {
-  for (let i = period; i < samples.length; i++)
+  for (let i = period; i < samples.length; i++) {
     samples[i] = loss * 0.5 * (samples[i - period] + (i > period ? samples[i - period - 1] : 0));
+  }
 }
 
 /**

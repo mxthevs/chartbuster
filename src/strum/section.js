@@ -158,13 +158,16 @@ function addLayers(run, { layers }, timing, line) {
       if (run.song.events.length > LIMITS.events) fail('This song has too many notes', line);
     }
   };
-  for (const parts of layers)
-    for (let position = 0; position < beats - TINY;)
-      for (const part of parts)
+  for (const parts of layers) {
+    for (let position = 0; position < beats - TINY;) {
+      for (const part of parts) {
         for (let turn = 0; turn < part.times; turn++) {
           if (position < beats - TINY) addOnce(part, position);
           position += (part.riff.bars.length * run.beatsPerBar) / part.speed;
         }
+      }
+    }
+  }
   return counts;
 }
 
@@ -262,7 +265,7 @@ function midiOf({ pitchClass, scale }, part, pitch, lowest, above) {
 function addHandChart(run, { hand }, { beats, noteTimeOf }) {
   if (!hand) return;
   const { song, beatsPerBar } = run;
-  for (let position = 0; position < beats - TINY; position += hand.bars.length * beatsPerBar)
+  for (let position = 0; position < beats - TINY; position += hand.bars.length * beatsPerBar) {
     for (const { beat, length, pitches, step } of flatten(run, hand.bars, beatsPerBar, hand.line)) {
       const start = position + beat;
       if (start >= beats - TINY) continue;
@@ -280,6 +283,7 @@ function addHandChart(run, { hand }, { beats, noteTimeOf }) {
         bpb: beatsPerBar,
       });
     }
+  }
 }
 
 /**
@@ -293,8 +297,9 @@ function addHandChart(run, { hand }, { beats, noteTimeOf }) {
  * @param {StatementOf<'section'>} statement
  */
 function findLead({ song }, { from }, counts, { name, line }) {
-  if (from && from !== 'none' && !counts[from])
+  if (from && from !== 'none' && !counts[from]) {
     fail(`The chart follows “${from}”, but it doesn't play in “${name}”`, line);
+  }
   if (from) return from;
   /** @type {(instrument: string) => number} */
   const rank = (instrument) => {
@@ -312,9 +317,10 @@ function findLead({ song }, { from }, counts, { name, line }) {
 function addStarPhrases(run, { stars }, { beats, noteTimeOf }) {
   const { song, beatsPerBar } = run;
   if (stars.length) run.starsGiven = true;
-  for (const [first, last] of stars)
+  for (const [first, last] of stars) {
     song.stars.push([
       noteTimeOf(Math.max(0, (first - 1) * beatsPerBar)) - 0.01,
       noteTimeOf(Math.min(beats, last * beatsPerBar)) - 0.01,
     ]);
+  }
 }

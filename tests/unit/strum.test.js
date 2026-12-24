@@ -113,8 +113,9 @@ test('a loop that cannot reach its end is an error, even with nothing in it', ()
     `${big}..${big}`,
     `${big}..${big} + 100`,
     `${edge - 2}..${edge + 100}`,
-  ])
+  ]) {
     fails(`${HEAD}for i in ${range} { }${end}`, 3, /too big to count/);
+  }
   assert.equal(
     Strum.compile(`${HEAD}for i in 3..1 { }\nfor i in 0..500 { }\nfor i in 0.5..2 { }${end}`).events.length,
     1,
@@ -124,10 +125,11 @@ test('a loop that cannot reach its end is an error, even with nothing in it', ()
 test('an instrument or a volume needs a number that sound can use', () => {
   const huge = '9'.repeat(400),
     end = '\nriff a on g {1}\nsection "s" {\nplay a\n}';
-  for (const option of ['vol', 'pan', 'drive', 'tone', 'verb'])
+  for (const option of ['vol', 'pan', 'drive', 'tone', 'verb']) {
     for (const value of ['abs()', huge, `0 - ${huge}`, '1' + '0'.repeat(35)]) {
       fails(`inst g = guitar ${option} ${value}${end}`, 1, new RegExp(`“${option}” is not a number the game can use`));
     }
+  }
   fails(`${HEAD}riff a on g {1}\nsection "s" {\nplay a vol abs()\n}`, 5, /“vol” is not a number the game can use/);
   // too much, but it has always worked
   assert.equal(Strum.compile(`inst g = guitar vol 5 pan -3 drive 40${end}`).insts.g.vol, 5);
@@ -170,8 +172,9 @@ test('rests, holds, stacked notes and long sums count towards the limits', () =>
   };
   const play = 'section "s" { play a }',
     often = (body) => `repeat 100 { repeat 100 { ${body} } }`;
-  for (const cell of ['.', '~'])
+  for (const cell of ['.', '~']) {
     quick(`${HEAD}riff a on g { 1 [[[[[${cell}]*64]*64]*64]*64]*64 }\n${play}`, 4, /too many notes and rests/);
+  }
   quick(`${HEAD}riff a on g { 1 [[.]*64]*64 }\nsection "s" { ${often('play a')} }`, 4, /too many notes and rests/);
   quick(`${HEAD}riff a on k { [[${'k+'.repeat(400)}k]*64]*64 }\n${play}`, 4, /too many notes and rests/);
   quick(
@@ -232,8 +235,9 @@ test('a newer language version is refused before anything else is read', () => {
 
 test('a language version that is wrong or in the wrong place is an error', () => {
   const end = `\n${HEAD}riff a on g { 1 }\nsection "s" { play a }`;
-  for (const bad of ['strum', 'strum 0', 'strum 1.5', 'strum -1', 'strum 1x', 'strum one', 'strum "1"'])
+  for (const bad of ['strum', 'strum 0', 'strum 1.5', 'strum -1', 'strum 1x', 'strum one', 'strum "1"']) {
     fails(bad + end, 1, /whole number/);
+  }
   fails(`title "x"\nstrum 1${end}`, 2, /very top/);
   fails(`strum 1\nstrum 1${end}`, 2, /very top/);
   fails(`strum 1${end.replace('play a', '\nstrum 1\nplay a')}`, 6, /very top/);

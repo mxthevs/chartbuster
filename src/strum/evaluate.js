@@ -118,8 +118,9 @@ function valueOf(run, expression, scope) {
  */
 function call(run, { name, args, line }, scope) {
   const values = args.map((arg) => evaluate(run, arg, scope));
-  if (!Object.hasOwn(FUNCTIONS, name))
+  if (!Object.hasOwn(FUNCTIONS, name)) {
     fail(`Unknown function “${name}”. Try ${Object.keys(FUNCTIONS).join(', ')}`, line);
+  }
   return FUNCTIONS[name](values, run.random);
 }
 

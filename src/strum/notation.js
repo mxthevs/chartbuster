@@ -104,12 +104,14 @@ function readBraces(reader) {
   const { source, position: start } = reader;
   let text = '';
   while (reader.position < source.length && source[reader.position] !== '}') {
-    if (source.startsWith('//', reader.position))
+    if (source.startsWith('//', reader.position)) {
       while (reader.position < source.length && source[reader.position] !== '\n') {
         text += ' ';
         reader.position++;
       }
-    else text += source[reader.position++];
+    } else {
+      text += source[reader.position++];
+    }
   }
   if (source[reader.position] !== '}') reader.fail('These notes are never closed with “}”', start - 1);
   reader.position++;

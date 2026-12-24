@@ -26,12 +26,13 @@ test('each folder may import what the table in docs/architecture.md says', () =>
   const folders = rows.map(([folder]) => folder);
   assert.equal(folders.length, 9);
   const entry = (folder) => (folder === 'strum' ? 'strum/strum.js' : `${folder}/a.js`);
-  for (const [from, may] of rows)
+  for (const [from, may] of rows) {
     for (const to of folders) {
       if (from === to) continue;
       const expected = may.startsWith('All of the above') || may.includes(`\`${to}/\``);
       assert.equal(allowed(`${from}/b.js`, entry(to)), expected, `${from} -> ${to}`);
     }
+  }
 });
 
 test('strum has one way in, and screens and main.js stay apart', () => {
@@ -54,7 +55,8 @@ test('no other way of importing gets around the rules', () => {
     'import(`../audio/${name}.js`);',
     "import 'package';",
     "import '/src/audio/band.js';",
-  ])
+  ]) {
     assert.equal(complaints('game/run.js', code).length, 1, code);
+  }
   assert.deepEqual(complaints('game/run.js', 'export const a = 1;'), []);
 });

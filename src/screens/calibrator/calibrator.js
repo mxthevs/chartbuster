@@ -53,8 +53,13 @@ export class Calibrator {
         return;
       }
       if (e.ctrlKey || e.metaKey || e.altKey || e.code === 'Tab') return;
-      if (this.phase === 'check' && document.activeElement?.closest('#calib button') && /^(Space|Enter)$/.test(e.code))
+      if (
+        this.phase === 'check' &&
+        document.activeElement?.closest('#calib button') &&
+        /^(Space|Enter)$/.test(e.code)
+      ) {
         return;
+      }
       e.preventDefault();
       if (!e.repeat) this.tap(e.timeStamp);
     });
@@ -219,7 +224,7 @@ export class Calibrator {
       sound = this.phase === 'sound';
     this.halt();
     this.data[sound ? 'sound' : 'picture'] = r;
-    if (!r.ok)
+    if (!r.ok) {
       return this.card(
         'retry',
         r.n < 8 ? 'Not enough taps' : 'Those taps were too uneven',
@@ -228,6 +233,7 @@ export class Calibrator {
           : 'The timing jumped around too much to measure. Relax into the beat and go again.',
         [[sound ? 'runSound' : 'runPicture', 'Try again']],
       );
+    }
     if (sound) {
       this.audio = Math.max(-150, Math.min(350, r.mid));
       this.askPicture();
@@ -471,10 +477,11 @@ export class Calibrator {
     E(sy + 1, 0.96, '#141014');
     E(sy + (on ? 2 : -5), 0.82, on ? shade(this.col, 0.55) : this.col);
     E(sy + (on ? 2 : -5), 0.46, on ? '#fff' : '#1a1216');
-    for (const p of list.reverse())
+    for (const p of list.reverse()) {
       if (p.y < h + 20) {
         const W = hw * 1.75 * p.s;
         g.drawImage(this.art, cx - W / 2, p.y - W * 0.34, W, W * 0.625);
       }
+    }
   }
 }

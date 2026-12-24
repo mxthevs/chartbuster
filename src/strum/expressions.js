@@ -44,8 +44,9 @@ export function parseExpression(reader, tightness = 0) {
  */
 function parseOperand(reader) {
   const operand = () => reader.nested(() => parseOperand(reader));
-  if (reader.take('-'))
+  if (reader.take('-')) {
     return { type: 'operation', operator: '-', left: { type: 'number', value: 0 }, right: operand() };
+  }
   if (reader.isAt('!') && !reader.isAt('!=')) {
     reader.take('!');
     return { type: 'not', operand: operand() };
@@ -94,8 +95,9 @@ export function parseList(reader, readItem) {
 export function parseValue(reader, word, position) {
   const next = reader.peekWord(),
     forgotten = next && RESERVED.has(next) && !reader.variables.has(next);
-  if (forgotten || !reader.peek(/[\w.(!-]/y) || reader.peek(/\.\./y))
+  if (forgotten || !reader.peek(/[\w.(!-]/y) || reader.peek(/\.\./y)) {
     reader.fail(`“${word}” needs a number, like “${word} ${EXAMPLES[word] ?? 2}”`, position);
+  }
   return parseExpression(reader);
 }
 

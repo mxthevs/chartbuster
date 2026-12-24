@@ -14,8 +14,9 @@ const watched = async (options) => {
     // remembers hostile elements even if they are only there for a moment
     window.__hostile = document.querySelectorAll('.hostile').length;
     new MutationObserver((list) => {
-      for (const m of list)
+      for (const m of list) {
         for (const n of m.addedNodes) if (n.matches?.('.hostile') || n.querySelector?.('.hostile')) window.__hostile++;
+      }
     }).observe(document, { childList: true, subtree: true });
   });
   return page;
@@ -82,8 +83,9 @@ test('text in a song with a mistake stays text, in the error and on the poster',
     await page.click('#toedit');
     await type(page, head + line + end);
     assert.match(await text(page, 'msg'), /^Line \d+\. /, name);
-    if (['note', 'drum', 'section name'].includes(name))
+    if (['note', 'drum', 'section name'].includes(name)) {
       assert.ok((await text(page, 'msg')).includes(BAD), `${name}: the error quotes the text`);
+    }
     await page.click('#leave');
     assert.ok((await lastPoster(page)).includes('T' + BAD), name);
     assert.match(await page.evaluate(() => document.body.style.getPropertyValue('--c')), /^#[0-9a-f]{6}$/i, name);
@@ -122,7 +124,7 @@ test('text in a config stays text, wherever it is put', async () => {
   for (const {
     path: [group, name],
     len,
-  } of fields)
+  } of fields) {
     for (const value of [BAD_JSON, '#123456' + BAD_JSON]) {
       const message = await fill(
         config({ look: { [group]: { [name]: len ? Array(len).fill(value) : value } } }),
@@ -130,13 +132,15 @@ test('text in a config stays text, wherever it is put', async () => {
       );
       assert.match(message, /^Line \d+ .* must be /, `${group}.${name}`);
     }
+  }
   for (const [name, more] of Object.entries({
     play: { play: { noteSpeed: BAD_JSON } },
     key: { keys: { three: [BAD_JSON, 'a', 's'], five: ['a', 's', 'd', 'j', 'k'], star: 'Space' } },
     star: { keys: { three: ['a', 's', 'j'], five: ['a', 's', 'd', 'j', 'k'], star: BAD_JSON } },
     version: { chartbuster: BAD_JSON },
-  }))
+  })) {
     assert.match(await fill(config(more), name), /^Line \d+ /, name);
+  }
   assert.match(
     await fill(`{"chartbuster":1, ${JSON.stringify(BAD_JSON)}: 1, ${JSON.stringify(BAD_JSON)}: 2}`, 'repeated name'),
     /is here twice/,

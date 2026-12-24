@@ -67,7 +67,7 @@ export function playRise(studio, output) {
 export function playThunder(studio, output, reverb, big) {
   const now = studio.context.currentTime,
     volume = big ? 1 : 0.85;
-  for (let crack = 0; crack < (big ? 5 : 3); crack++)
+  for (let crack = 0; crack < (big ? 5 : 3); crack++) {
     hiss(studio, output, {
       at: now + crack * 0.04 + Math.random() * 0.02,
       length: 0.1,
@@ -76,6 +76,7 @@ export function playThunder(studio, output, reverb, big) {
       frequency: 1400 + Math.random() * 1800,
       q: 0.5,
     });
+  }
   playRoll(studio, [output, reverb], now, big ? 2.8 : 1.3, volume);
 }
 

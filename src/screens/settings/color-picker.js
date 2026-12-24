@@ -30,8 +30,9 @@ export class Picker {
     sv.addEventListener('pointermove', (e) => {
       if (this.drag === e.pointerId) at(e);
     });
-    for (const n of ['pointerup', 'pointercancel', 'lostpointercapture'])
+    for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) {
       sv.addEventListener(n, () => (this.drag = null));
+    }
     sv.addEventListener('keydown', (e) => {
       const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
       if (!d) return;

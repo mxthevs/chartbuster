@@ -18,8 +18,9 @@ async function open({ saved, savedAs = 'chartbuster', ...context } = {}) {
         'config/fields',
         'screens/calibrator/calibrator',
       ];
-      for (const module of await Promise.all(files.map((file) => import(`/src/${file}.js`))))
+      for (const module of await Promise.all(files.map((file) => import(`/src/${file}.js`)))) {
         Object.assign(window, module);
+      }
       window.__t = await import('/src/main.js');
     });
   });

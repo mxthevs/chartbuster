@@ -63,12 +63,13 @@ function freeze() {
   window.__advance = (ms, step) => {
     for (const end = now + ms; now < end;) {
       now = Math.min(end, now + step);
-      for (const [id, timer] of [...timers])
+      for (const [id, timer] of [...timers]) {
         if (timer.at <= now && timers.has(id)) {
           if (timer.every) timer.at += timer.every;
           else timers.delete(id);
           timer.run();
         }
+      }
       const due = frames;
       frames = new Map();
       for (const run of due.values()) run(now);
@@ -95,10 +96,11 @@ async function shoot(browser, folder, { name, saved, run }, size) {
       return url.origin === ORIGIN && fs.existsSync(file) ? route.fulfill({ path: file }) : route.abort();
     });
     await context.addInitScript(freeze);
-    if (saved)
+    if (saved) {
       await context.addInitScript((data) => {
         localStorage.chartbuster ||= data;
       }, JSON.stringify(saved));
+    }
     const page = await context.newPage(),
       errors = [],
       shots = [];

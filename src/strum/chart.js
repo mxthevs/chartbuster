@@ -65,8 +65,9 @@ export function chart(song, level) {
     kept.forEach((candidate, order) => {
       const lanes = lanesFor(candidate, ranks.get(candidate) ?? 0, order, level, memory),
         len = holdLength(candidate, kept[order + 1]);
-      for (const lane of lanes)
+      for (const lane of lanes) {
         gems.push({ t: candidate.t, b: candidate.b, lane, len, beats: len / section.spb, sec: index, star: -1 });
+      }
     });
   });
   gems.sort((a, b) => a.t - b.t || a.lane - b.lane);
@@ -221,11 +222,12 @@ function easedGap({ ease, beats, spb }, beat) {
 function makeRoom(gems, [first], gap) {
   if (!first) return;
   while (gems.length && first.t - gems[gems.length - 1].t < gap - SLACK) gems.pop();
-  for (const gem of gems)
+  for (const gem of gems) {
     if (gem.len && gem.t + gem.len > first.t - 0.1) {
       gem.len = 0;
       gem.beats = 0;
     }
+  }
 }
 
 /** @param {number[]} values */
@@ -336,12 +338,13 @@ function isChord({ notes = [], palm, accent, d }, since, level) {
  */
 function chordLanes({ accent }, lane, level) {
   const { lanes } = LEVELS[level];
-  if (lanes === 3)
+  if (lanes === 3) {
     return [
       [0, 1],
       [0, 2],
       [1, 2],
     ][lane];
+  }
   const width = level === 3 && accent ? 2 : 1,
     low = Math.min(lane, lanes - 1 - width);
   return [low, low + width];

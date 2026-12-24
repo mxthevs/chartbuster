@@ -90,7 +90,9 @@ export class Settings {
       this.setGrab(null);
       this.layout();
       this.$(`[data-p=${this.page}]`).focus();
-    } else this.app.leave();
+    } else {
+      this.app.leave();
+    }
   }
   go(p, open) {
     if (!(p in this.PAGES)) p = 'play';
@@ -205,12 +207,15 @@ export class Settings {
       why = `<small>${this.esc(f.why)}</small>`,
       color = (c, x, name) =>
         `<button class="ink" id="${id}${x}" data-f="${path}" data-x="${x}" data-name="${name}" aria-label="${name}, ${c}" aria-expanded="false"><i style="background:${c}"></i><code>${c}</code></button>`;
-    if (f.type === 'number')
+    if (f.type === 'number') {
       return `<label class="set" for="${id}"><span>${label}</span><output>${this.num(f, v)}</output><input type="range" id="${id}" data-f="${path}" min="${f.min}" max="${f.max}" step="${f.step}" value="${v}">${why}</label>`;
-    if (f.type === 'switch')
+    }
+    if (f.type === 'switch') {
       return `<label class="set" for="${id}"><span>${label}</span><input type="checkbox" id="${id}" data-f="${path}" ${v ? 'checked' : ''}>${why}</label>`;
-    if (f.type === 'colors')
+    }
+    if (f.type === 'colors') {
       return `<div class="set"><span>${label}</span><div class="inks">${v.map((c, i) => color(c, i, `${label}, lane ${i + 1}`)).join('')}</div>${why}</div>`;
+    }
     if (f.type === 'color') {
       const song = v === 'song';
       return `<div class="set"><span>${label}</span>${song ? '<i></i>' : color(v, '', label)}${f.allowsSong ? `<label class="tick"><input type="checkbox" id="${id}-song" data-f="${path}" data-song="1" ${song ? 'checked' : ''}>Use each song's colour</label>` : ''}${why}</div>`;
@@ -348,7 +353,9 @@ export class Settings {
     if (f.type === 'number') {
       setValue(db.look, f.path, +t.value);
       t.parentNode.querySelector('output').textContent = this.num(f, +t.value);
-    } else if (f.type === 'switch') setValue(db.look, f.path, t.checked);
+    } else if (f.type === 'switch') {
+      setValue(db.look, f.path, t.checked);
+    }
     this.keep();
   }
   ink(b) {
@@ -388,8 +395,9 @@ export class Settings {
       },
       change: (c) => {
         this.draft = null;
-        if (i === '') setValue(db.look, f.path, c);
-        else {
+        if (i === '') {
+          setValue(db.look, f.path, c);
+        } else {
           const a = [...getValue(db.look, f.path)];
           a[+i] = c;
           setValue(db.look, f.path, a);

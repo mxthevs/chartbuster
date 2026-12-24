@@ -113,10 +113,11 @@ function checkVersion(reader) {
   const version = reader.peek(/[\w.]+/y) ?? '';
   if (!/^0*[1-9]\d*$/.test(version)) reader.fail('The language version is a whole number, like “strum 1”', start);
   reader.skip(version);
-  if (Number(version) > VERSION)
+  if (Number(version) > VERSION) {
     throw new StrumError(`This song needs a newer version of the game (Strum ${version})`, reader.lineAt(start), {
       newer: true,
     });
+  }
 }
 
 /**
@@ -134,8 +135,9 @@ function parseStatement(reader) {
     const type = /** @type {keyof typeof FIELDS} */ (word);
     return /** @type {Statement} */ ({ type, line, ...FIELDS[type](reader, start) });
   }
-  if (word === 'strum' && !reader.isAt('('))
+  if (word === 'strum' && !reader.isAt('(')) {
     reader.fail('The language version goes at the very top of the song', start);
+  }
   if (!reader.take('(')) reader.fail(`Unknown command “${word}”`, start);
   return { type: 'call', line, name: word, args: parseList(reader, () => parseExpression(reader)) };
 }

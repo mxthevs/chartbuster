@@ -51,10 +51,12 @@ export class Band {
     this.reverb = createReverb(studio, this.master);
     /** @type {Record<string, ReturnType<typeof createChannel>>} */
     this.channels = Object.create(null); // no prototype: an instrument may have any name
-    for (const [name, instrument] of Object.entries(insts))
+    for (const [name, instrument] of Object.entries(insts)) {
       this.channels[name] = createChannel(studio, instrument, this.master, this.reverb);
-    for (const { inst, notes = [] } of events)
+    }
+    for (const { inst, notes = [] } of events) {
       for (const midi of notes) this.channels[inst].kind.prepare?.(studio, midi);
+    }
   }
 
   /**

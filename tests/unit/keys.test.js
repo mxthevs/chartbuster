@@ -42,8 +42,9 @@ test('damaged bindings become the defaults', () => {
     { ...fine, 5: ['a'] },
     { ...fine, star: 'a' },
     { ...fine, star: 'Escape' },
-  ])
+  ]) {
     assert.deepEqual(repairKeys(damaged), defaultKeys(), JSON.stringify(damaged));
+  }
 });
 
 test('a key keeps its name with Shift and on other layouts', () => {

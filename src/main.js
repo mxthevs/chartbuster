@@ -310,8 +310,9 @@ let counting = false;
 const leaveStage = () => {
   stage.stop();
   audioContext().resume();
-  if (from === 'edit') openEdit(cur);
-  else {
+  if (from === 'edit') {
+    openEdit(cur);
+  } else {
     show('menu');
     deck();
   }
@@ -362,13 +363,14 @@ addEventListener('keydown', (e) => {
   } else if (screen === 'menu') {
     if (k === 'ArrowLeft') go(() => slide(-1));
     if (k === 'ArrowRight') go(() => slide(1));
-    if (k === 'ArrowUp' || k === 'ArrowDown')
+    if (k === 'ArrowUp' || k === 'ArrowDown') {
       go(() => {
         DB.level = Math.max(0, Math.min(3, DB.level + (k === 'ArrowUp' ? 1 : -1)));
         levels();
         pickSong(DB.at);
         save();
       });
+    }
     if (k === 'Enter' && free && cur.song) go(() => perform(cur, 'menu'));
   } else if (screen === 'settings') {
     if (k === 'Escape') go(() => settings.back());
@@ -735,13 +737,15 @@ $('openset').onclick = () => openSettings();
 for (const [b, d] of [
   ['cguide', 'dguide'],
   ['csong', 'dsong'],
-])
+]) {
   $(b).onclick = () => $(d).close();
+}
 let calFrom = 'settings';
 const calib = new Calibrator($('calib'), (saved) => {
   if (saved) save();
-  if (calFrom === 'result') show('result');
-  else {
+  if (calFrom === 'result') {
+    show('result');
+  } else {
     openSettings('timing');
     if (saved) settings.tell('Timing saved.');
   }

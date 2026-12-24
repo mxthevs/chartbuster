@@ -276,8 +276,9 @@ function strings({ bright, vibrato = false }) {
           gain = noteGain(studio.context, output),
           source = playBuffer(studio.context, gain, string, start, start + length + 0.2);
         shapeNote(gain, { at: start, length, volume, attack: 0.001, release: palm ? 0.025 : 0.02 });
-        if (vibrato && notes.length === 1 && dur > 0.45)
+        if (vibrato && notes.length === 1 && dur > 0.45) {
           addVibrato(studio.context, source, string.rate, start, start + length + 0.2);
+        }
       });
     },
   };

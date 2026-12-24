@@ -67,7 +67,7 @@ test('data saved by the first version still loads', async () => {
   assert.deepEqual(page.errors, []);
 });
 
-for (const oldName of ['threefret', 'power-chord'])
+for (const oldName of ['threefret', 'power-chord']) {
   test(`everything saved under the name ${oldName} carries over`, async () => {
     const song = 'title "Mine"\ninst g = guitar\nriff a on g { 1 2 3 4 }\nsection "s" { play a }';
     const page = await open({
@@ -102,6 +102,7 @@ for (const oldName of ['threefret', 'power-chord'])
     assert.ok(await page.evaluate((old) => localStorage.chartbuster && localStorage[old], oldName));
     assert.deepEqual(page.errors, []);
   });
+}
 
 test('settings fit a small phone', async () => {
   const page = await open({ viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true });

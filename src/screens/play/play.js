@@ -39,7 +39,9 @@ const outline = (g, kind, x, y, rx, ry) => {
     g.lineTo(x + rx * 0.42, y + ry);
     g.lineTo(x - rx * 0.42, y + ry);
     g.closePath();
-  } else g.ellipse(x, y, rx, ry, 0, 0, 7);
+  } else {
+    g.ellipse(x, y, rx, ry, 0, 0, 7);
+  }
 };
 const starPath = (g, x, y, rx, ry) => {
   g.beginPath();
@@ -203,8 +205,9 @@ export class Stage {
       if (mark === 'none') {
         starPath(g, 0, 2, 31, 31);
         g.fill();
-      } else if (mark === 'shape') this.symbol(g, this.n === 5 ? l : l * 2);
-      else {
+      } else if (mark === 'shape') {
+        this.symbol(g, this.n === 5 ? l : l * 2);
+      } else {
         const s = mark === 'key' && this.kb ? keyLabel((this.opt?.keys || this.keyset)[this.n][l]) : String(l + 1);
         g.font = `700 ${s.length === 1 ? 70 : Math.min(54, 200 / s.length)}px Barlow,sans-serif`;
         g.textAlign = 'center';
@@ -311,13 +314,14 @@ export class Stage {
       ink2 = shade(c, -0.68),
       base = top + 16 * u;
     g.fillStyle = ink2;
-    for (const s of [-1, 1])
+    for (const s of [-1, 1]) {
       for (let k = 0; k < 3; k++) {
         const x = cx + s * (92 + k * 62) * u - 27 * u;
         g.fillRect(x, base - (92 - k * 6) * u, 54 * u, 94 * u);
-      } // amp stacks
-    for (const s of [-1, 1])
-      for (let k = 0; k < 3; k++)
+      }
+    } // amp stacks
+    for (const s of [-1, 1]) {
+      for (let k = 0; k < 3; k++) {
         for (let j = 0; j < 2; j++) {
           const x = cx + s * (92 + k * 62) * u,
             y = base - (92 - k * 6) * u + (26 + j * 42) * u;
@@ -330,6 +334,8 @@ export class Stage {
           g.arc(x, y, 6 * u, 0, 7);
           g.fill();
         }
+      }
+    }
     g.fillStyle = ink; // drummer and kit
     const E = (x, y, a, r = a, t = 0) => {
       g.beginPath();
@@ -468,7 +474,7 @@ export class Stage {
     let hit = null;
     const bounce = t - this.tapped[l] < RULES.bounce;
     if (!bounce) this.tapped[l] = t; // one press that a worn key reports twice
-    if (!bounce)
+    if (!bounce) {
       for (let i = this.head; i < this.notes.length; i++) {
         const n = this.notes[i];
         if (n.t > t + W) break;
@@ -477,6 +483,7 @@ export class Stage {
           break;
         }
       }
+    }
     if (hit) return this.hit(hit, t - hit.t);
     const h = this.holds[l];
     if (h && h.idle && t < h.n.t + h.n.len) {
@@ -489,8 +496,14 @@ export class Stage {
     for (let i = Math.max(0, this.head - 16); i < this.notes.length; i++) {
       const n = this.notes[i];
       if (n.t > t + RULES.near) break;
-      if (n.lane === l && n.done !== 1 && n.t >= t - RULES.near && (!near || Math.abs(n.t - t) < Math.abs(near.t - t)))
+      if (
+        n.lane === l &&
+        n.done !== 1 &&
+        n.t >= t - RULES.near &&
+        (!near || Math.abs(n.t - t) < Math.abs(near.t - t))
+      ) {
         near = n;
+      }
     }
     const why = !near ? 'none' : near.t > t ? 'early' : 'late';
     this.extra[why]++;
@@ -517,10 +530,12 @@ export class Stage {
       this.band.thunder(false);
       this.pop(this.star >= 0.5 && !this.power_ ? 'Star power ready' : 'Star phrase', 1, '#8be9ff', 1.1);
     }
-    if (this.streak === 50 || (this.streak && this.streak % 100 === 0))
+    if (this.streak === 50 || (this.streak && this.streak % 100 === 0)) {
       this.pop(this.streak + ' note streak', 1, '#ffd42e', 1.1);
-    if (!this.opt.bot && this.look.labels.timing && Math.abs(err) > RULES.sharp)
+    }
+    if (!this.opt.bot && this.look.labels.timing && Math.abs(err) > RULES.sharp) {
       this.pop(err < 0 ? 'Early' : 'Late', n.lane, '#fffc', 0.4);
+    }
     this.fx.push({
       l: n.lane,
       age: 0,
@@ -607,11 +622,12 @@ export class Stage {
     const cur = S[Math.max(0, s)],
       beats = dt / cur.spb;
     if (this.opt.bot) {
-      for (let i = this.head; i < N.length && N[i].t <= t; i++)
+      for (let i = this.head; i < N.length && N[i].t <= t; i++) {
         if (!N[i].done) {
           this.press[N[i].lane] = 1;
           this.hit(N[i], 0);
         }
+      }
       if (this.star >= 0.5) this.power();
     }
     while (this.head < N.length && (N[this.head].done || N[this.head].t < t - RULES.window)) {
@@ -709,13 +725,14 @@ export class Stage {
     q.addColorStop(1, col ? shade(P, -0.85) : shade(L.neck.color, -0.5));
     g.fillStyle = q;
     quad(far, near, -1, 1);
-    if (L.lanes.tint)
+    if (L.lanes.tint) {
       for (let l = 0; l < N; l++) {
         const x = ((l - mid) * 2) / N;
         g.globalAlpha = L.lanes.tint;
         g.fillStyle = col || C[l];
         quad(far, near, x - half, x + half);
       }
+    }
     const B = this.song.beats;
     let lo = 0,
       hi = B.length;
@@ -790,7 +807,7 @@ export class Stage {
       if ((n.t - t) / look > 1) break;
       if (n.done !== 1 || this.holds[n.lane]?.n === n) if (n.t + n.len > t - 0.35) vis.push(n);
     }
-    for (const n of vis)
+    for (const n of vis) {
       if (n.len) {
         const live = this.holds[n.lane]?.n === n,
           a = Math.max(live ? 0 : -0.17, (n.t - t) / look),
@@ -806,6 +823,7 @@ export class Stage {
         g.fillStyle = dead ? '#8a807a' : live ? '#fff' : col || C[n.lane];
         quad(Z, A, x - wd * 0.5, x + wd * 0.5);
       }
+    }
     // pads
     const shape = L.notes.shape,
       R = lw * (shape === 'bar' ? 0.45 : 0.435);
@@ -863,8 +881,9 @@ export class Stage {
     g.globalAlpha = 1;
     // sparks
     this.holds.forEach((x, l) => {
-      if (x && !x.idle && !this.still() && Math.random() < 0.5)
+      if (x && !x.idle && !this.still() && Math.random() < 0.5) {
         this.fx.push({ l, age: 0.1, bits: [{ a: -Math.PI * Math.random(), v: 80 + Math.random() * 130, r: 2.5 }] });
+      }
     });
     this.fx = this.fx.filter((f) => (f.age += dt) < 0.4);
     for (const f of this.fx) {

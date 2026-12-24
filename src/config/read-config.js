@@ -81,8 +81,9 @@ function checkFormat(file) {
   const mark = MARKS.find((name) => value[name] !== undefined);
   if (!mark) return failAt(file, '', 'This is not a Chartbuster config. It needs "chartbuster": 1 at the top');
   const format = value[mark];
-  if (typeof format !== 'number' || format < 1 || format % 1)
+  if (typeof format !== 'number' || format < 1 || format % 1) {
     failAt(file, mark, `"${mark}" must be 1, the version of the format`);
+  }
   if (format > FORMAT) failAt(file, mark, `This config needs a newer version of the game (format ${format})`);
   return mark;
 }
@@ -93,8 +94,9 @@ function checkFormat(file) {
  */
 function readText(file, name) {
   const text = file.value[name] ?? '';
-  if (file.value[name] === null || typeof text !== 'string' || text.length > MAX_TEXT)
+  if (file.value[name] === null || typeof text !== 'string' || text.length > MAX_TEXT) {
     failAt(file, name, `"${name}" must be text of up to ${MAX_TEXT} letters`);
+  }
   return text.trim();
 }
 
@@ -212,15 +214,17 @@ function readKeys(file) {
 function readLanes(file, given, name, count) {
   const keys = given[name],
     path = `keys.${name}`;
-  if (!Array.isArray(keys) || keys.length !== count)
+  if (!Array.isArray(keys) || keys.length !== count) {
     return failAt(file, keys === undefined ? 'keys' : path, `"${name}" must be a list of ${count} keys`);
+  }
   keys.forEach((key, lane) => {
-    if (!isKey(key))
+    if (!isKey(key)) {
       failAt(
         file,
         `${path}.${lane}`,
         `${quote(key)} is not a key the game can use. Write "a", "7", "Space" or "ArrowLeft"`,
       );
+    }
     if (keys.indexOf(key) !== lane) failAt(file, `${path}.${lane}`, `${quote(key)} is used for two lanes`);
   });
   return [...keys];
