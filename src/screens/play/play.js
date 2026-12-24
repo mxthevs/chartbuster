@@ -1,7 +1,7 @@
 // Stage: draws the highway and runs the rules of play. No menus in here.
 import { Sound } from '../../audio/band.js';
 import { defaultKeys, keyLabel, keyName } from '../../config/keys.js';
-import { Look } from '../../config/look.js';
+import { newLook } from '../../config/look.js';
 import { Strum } from '../../strum/strum.js';
 
 export const LANES = ['#23b551', '#f03a3f', '#ffc91f', '#2f78ff', '#ff8a1f'];
@@ -60,7 +60,7 @@ export class Stage {
     this.n = 3;
     this.press = Array(5).fill(0);
     this.keyset = defaultKeys();
-    this.skin(Look.fresh());
+    this.skin(newLook());
     new ResizeObserver(() => this.size()).observe(canvas);
     canvas.addEventListener('pointerdown', (e) => {
       e.preventDefault();

@@ -1,11 +1,21 @@
 // The config file format, version 1.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Look, defaultKeys } from '../game.js';
+import {
+  defaultKeys,
+  LOOK_FIELDS,
+  newLook,
+  readConfig,
+  READY_MADE,
+  repairLook,
+  writeConfig,
+  writeSchema,
+  writeSpec,
+} from '../game.js';
 
 const fails = (source, line, pattern) =>
   assert.throws(
-    () => Look.parse(source),
+    () => readConfig(source),
     (e) => {
       assert.equal(e.line, line, e.message);
       assert.match(e.message, pattern);
@@ -14,10 +24,10 @@ const fails = (source, line, pattern) =>
   );
 
 test('every ready-made look survives being written and read back', () => {
-  for (const preset of Look.PRESETS) {
+  for (const preset of READY_MADE) {
     const set = { speed: 1.2, fail: true, buzz: false, keys: defaultKeys() };
-    const back = Look.parse(Look.write(preset.look, { name: preset.name, by: 'Someone', set }));
-    assert.deepEqual(back.look, Look.clean(preset.look), preset.name);
+    const back = readConfig(writeConfig(preset.look, { name: preset.name, by: 'Someone', set }));
+    assert.deepEqual(back.look, repairLook(preset.look), preset.name);
     assert.deepEqual(back.keys, set.keys);
     assert.deepEqual(back.unknown, []);
     assert.equal(back.name, preset.name);
@@ -25,17 +35,17 @@ test('every ready-made look survives being written and read back', () => {
 });
 
 test('the spec and the schema mention every field', () => {
-  const spec = Look.spec(),
-    schema = JSON.parse(Look.schema());
-  for (const f of Look.FIELDS) {
-    const [group, name] = f.p.split('.');
-    assert.ok(spec.includes(`look.${f.p}`), `spec: ${f.p}`);
-    assert.ok(schema.properties.look.properties[group].properties[name], `schema: ${f.p}`);
+  const spec = writeSpec(),
+    schema = JSON.parse(writeSchema());
+  for (const f of LOOK_FIELDS) {
+    const [group, name] = f.path.split('.');
+    assert.ok(spec.includes(`look.${f.path}`), `spec: ${f.path}`);
+    assert.ok(schema.properties.look.properties[group].properties[name], `schema: ${f.path}`);
   }
 });
 
 test('comments and trailing commas are fine, and unknown names are listed', () => {
-  const c = Look.parse('{\n  // mine\n  "chartbuster": 1,\n  "look": { "zzz": {}, },\n}');
+  const c = readConfig('{\n  // mine\n  "chartbuster": 1,\n  "look": { "zzz": {}, },\n}');
   assert.deepEqual(c.unknown, ['look.zzz']);
   assert.equal(c.keys, null);
 });
@@ -54,9 +64,41 @@ test('mistakes name the line', () => {
 test("configs made under the game's earlier names still open", () => {
   let c;
   for (const name of ['threefret', 'powerchord']) {
-    c = Look.parse(`{"${name}": 1, "name": "Old", "look": {"notes": {"shape": "bar"}}}`);
+    c = readConfig(`{"${name}": 1, "name": "Old", "look": {"notes": {"shape": "bar"}}}`);
     assert.deepEqual([c.name, c.look.notes.shape, c.unknown], ['Old', 'bar', []]);
   }
   fails('{\n"threefret": 99\n}', 2, /newer version/);
-  assert.ok(Look.write(c.look).includes('"chartbuster": 1'));
+  assert.ok(writeConfig(c.look).includes('"chartbuster": 1'));
+});
+
+test('a damaged look keeps what is sound, and gets the default for the rest', () => {
+  const look = newLook({ 'neck.color': '#123456', 'notes.shape': 'bar' });
+  const saved = { ...look, notes: { ...look.notes, size: 99 }, lanes: null, power: 'x', more: 1 };
+  assert.deepEqual(repairLook(saved), look);
+  for (const nothing of [undefined, null, 'x', 3, []]) assert.deepEqual(repairLook(nothing), newLook());
+});
+
+test('looks do not share their lists of colours', () => {
+  const look = repairLook(READY_MADE[1].look);
+  look.lanes.three[0] = '#000000';
+  assert.notEqual(READY_MADE[1].look.lanes.three[0], '#000000');
+  assert.notEqual(newLook().lanes.three[0], '#000000');
+});
+
+test('colours are read in lower case, and "song" only where it makes sense', () => {
+  const { look } = readConfig(
+    '{"chartbuster": 1, "look": {"neck": {"color": "#ABCDEF"}, "background": {"color": "song"}}}',
+  );
+  assert.deepEqual([look.neck.color, look.background.color], ['#abcdef', 'song']);
+  fails('{"chartbuster": 1, "look": {\n"neck": {"color": "song"}}}', 2, /must be a colour/);
+});
+
+test('mistakes in the writing name their line', () => {
+  fails('{\n"chartbuster": 1', 2, /never closed/);
+  fails('{\n"chartbuster": 1\n"name": "x"}', 2, /comma after "chartbuster"/);
+  fails('{"chartbuster": 1,\n"by": "x,\n"name": ""}', 2, /closing quote/);
+  fails('{"name": "a",\n\n"name": "b"}', 3, /here twice/);
+  fails('{"chartbuster": 1}\n{}', 2, /after the end/);
+  fails('{"chartbuster": 1,\n"a": [[[[[[1]]]]]]}', 2, /Too many brackets/);
+  fails(' '.repeat(20001), 1, /too long/);
 });

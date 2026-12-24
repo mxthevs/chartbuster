@@ -10,17 +10,6 @@
       "count": 2
     }
   },
-  "src/config/look.js": {
-    "@stylistic/max-len": {
-      "count": 3
-    },
-    "complexity": {
-      "count": 3
-    },
-    "max-lines-per-function": {
-      "count": 3
-    }
-  },
   "src/main.js": {
     "@stylistic/max-len": {
       "count": 25

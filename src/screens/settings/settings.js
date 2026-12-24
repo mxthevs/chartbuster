@@ -1,7 +1,12 @@
 // The settings page: a list of pages on the left, the chosen page beside it, and a live preview of the stage.
 // `app` gives it DB (what is saved), save(), calibrate() and leave().
 import { bindKey, defaultKeys, isBindable, keyLabel, keyName, LANE_NAMES } from '../../config/keys.js';
-import { Look } from '../../config/look.js';
+import { LOOK_FIELDS } from '../../config/fields.js';
+import { getValue, newLook, repairLook, setValue } from '../../config/look.js';
+import { readConfig } from '../../config/read-config.js';
+import { READY_MADE } from '../../config/ready-made.js';
+import { ROWS, RULES, writeSchema, writeSpec } from '../../config/spec.js';
+import { writeConfig } from '../../config/write-config.js';
 import { Picker } from './color-picker.js';
 import { Stage } from '../play/play.js';
 
@@ -163,7 +168,7 @@ export class Settings {
     this.$('#ptitle').textContent = this.PAGES[p][1];
     this.$('#pbody').innerHTML = own
       ? own()
-      : Look.FIELDS.filter((f) => f.ui === p)
+      : LOOK_FIELDS.filter((f) => f.page === p)
           .map((f) => this.field(f))
           .join('') + '<button class="reset" data-do="reset">Reset this page</button>';
     this.status();
@@ -194,25 +199,26 @@ export class Settings {
     return f.min === 0.6 && f.max === 4 ? v.toFixed(1) : Math.round(v * 100) + '%';
   }
   field(f) {
-    const v = Look.get(this.db.look, f.p),
-      id = 'f-' + f.p.replace('.', '-'),
+    const { path, label } = f,
+      v = getValue(this.db.look, path),
+      id = 'f-' + path.replace('.', '-'),
       why = `<small>${this.esc(f.why)}</small>`,
       color = (c, x, name) =>
-        `<button class="ink" id="${id}${x}" data-f="${f.p}" data-x="${x}" data-name="${name}" aria-label="${name}, ${c}" aria-expanded="false"><i style="background:${c}"></i><code>${c}</code></button>`;
-    if (f.t === 'num')
-      return `<label class="set" for="${id}"><span>${f.n}</span><output>${this.num(f, v)}</output><input type="range" id="${id}" data-f="${f.p}" min="${f.min}" max="${f.max}" step="${f.step}" value="${v}">${why}</label>`;
-    if (f.t === 'bool')
-      return `<label class="set" for="${id}"><span>${f.n}</span><input type="checkbox" id="${id}" data-f="${f.p}" ${v ? 'checked' : ''}>${why}</label>`;
-    if (f.t === 'colors')
-      return `<div class="set"><span>${f.n}</span><div class="inks">${v.map((c, i) => color(c, i, `${f.n}, lane ${i + 1}`)).join('')}</div>${why}</div>`;
-    if (f.t === 'color') {
+        `<button class="ink" id="${id}${x}" data-f="${path}" data-x="${x}" data-name="${name}" aria-label="${name}, ${c}" aria-expanded="false"><i style="background:${c}"></i><code>${c}</code></button>`;
+    if (f.type === 'number')
+      return `<label class="set" for="${id}"><span>${label}</span><output>${this.num(f, v)}</output><input type="range" id="${id}" data-f="${path}" min="${f.min}" max="${f.max}" step="${f.step}" value="${v}">${why}</label>`;
+    if (f.type === 'switch')
+      return `<label class="set" for="${id}"><span>${label}</span><input type="checkbox" id="${id}" data-f="${path}" ${v ? 'checked' : ''}>${why}</label>`;
+    if (f.type === 'colors')
+      return `<div class="set"><span>${label}</span><div class="inks">${v.map((c, i) => color(c, i, `${label}, lane ${i + 1}`)).join('')}</div>${why}</div>`;
+    if (f.type === 'color') {
       const song = v === 'song';
-      return `<div class="set"><span>${f.n}</span>${song ? '<i></i>' : color(v, '', f.n)}${f.song ? `<label class="tick"><input type="checkbox" id="${id}-song" data-f="${f.p}" data-song="1" ${song ? 'checked' : ''}>Use each song's colour</label>` : ''}${why}</div>`;
+      return `<div class="set"><span>${label}</span>${song ? '<i></i>' : color(v, '', label)}${f.allowsSong ? `<label class="tick"><input type="checkbox" id="${id}-song" data-f="${path}" data-song="1" ${song ? 'checked' : ''}>Use each song's colour</label>` : ''}${why}</div>`;
     }
-    return `<div class="set"><span>${f.n}</span><div class="opts" role="group" aria-label="${f.n}">${Object.entries(
-      f.of,
+    return `<div class="set"><span>${label}</span><div class="opts" role="group" aria-label="${label}">${Object.entries(
+      f.choices,
     )
-      .map(([k, n]) => `<button data-f="${f.p}" data-v="${k}" id="${id}-${k}" aria-pressed="${k === v}">${n}</button>`)
+      .map(([k, n]) => `<button data-f="${path}" data-v="${k}" id="${id}-${k}" aria-pressed="${k === v}">${n}</button>`)
       .join('')}</div>${why}</div>`;
   }
   same(a, b) {
@@ -225,7 +231,7 @@ export class Settings {
       return `<div class="look"><button data-do="use" data-own="${own}" data-i="${i}" aria-pressed="${this.same(L, this.db.look)}"><span class="chip" style="background:${L.neck.color};border-color:${L.neck.edge}">${L.lanes.five.map((c) => `<i style="background:${c};border-radius:${r}"></i>`).join('')}</span><span><b>${this.esc(l.name)}</b>${l.why ? `<small>${this.esc(l.why)}</small>` : ''}</span></button>${own ? `<button class="bin" data-do="bin" data-i="${i}" aria-label="Delete ${this.esc(l.name)}">Delete</button>` : ''}</div>`;
     };
     return (
-      Look.PRESETS.map((l, i) => card(l, '', i)).join('') +
+      READY_MADE.map((l, i) => card(l, '', i)).join('') +
       `<h3>Your looks</h3>` +
       (this.db.looks.map((l, i) => card(l, '1', i)).join('') ||
         '<p class="under">Change anything on the pages below, then save it here to keep it.</p>') +
@@ -234,17 +240,17 @@ export class Settings {
   }
   specPage() {
     return (
-      `<p>Write a config by hand, or give this to an AI and describe the look you want. A code editor can use the JSON Schema to complete and check the file as you type.</p><div class="acts"><button data-do="copyspec">Copy the spec</button><button data-do="copyschema">Copy the JSON Schema</button></div><ul>${Look.RULES.map((r) => `<li>${this.esc(r)}</li>`).join('')}</ul>` +
-      Look.ROWS.map(
-        ([p, k, d, w]) =>
-          `<div class="ref"><code>${this.esc(p)}</code><span>${this.esc(w)}</span><span class="vals">${this.esc(k)}. Default <code>${this.esc(d)}</code></span></div>`,
+      `<p>Write a config by hand, or give this to an AI and describe the look you want. A code editor can use the JSON Schema to complete and check the file as you type.</p><div class="acts"><button data-do="copyspec">Copy the spec</button><button data-do="copyschema">Copy the JSON Schema</button></div><ul>${RULES.map((r) => `<li>${this.esc(r)}</li>`).join('')}</ul>` +
+      ROWS.map(
+        ({ name, values, standard, purpose }) =>
+          `<div class="ref"><code>${this.esc(name)}</code><span>${this.esc(purpose)}</span><span class="vals">${this.esc(values)}. Default <code>${this.esc(standard)}</code></span></div>`,
       ).join('')
     );
   }
 
   // ----- the config file: a view of the current settings that can be typed over -----
   text() {
-    return Look.write(this.db.look, { ...this.db.card, set: this.own ? this.db.set : null });
+    return writeConfig(this.db.look, { ...this.db.card, set: this.own ? this.db.set : null });
   }
   filePage() {
     return `<p>This is your current look. Edit it here and the game changes as you type. To share it, copy the text. To use someone else's, paste it over this or open their file.</p><label class="tick"><input type="checkbox" id="fown" ${this.own ? 'checked' : ''}>Include my keys and play options</label>
@@ -258,7 +264,7 @@ export class Settings {
     this.badLine = 0;
     let r;
     try {
-      r = Look.parse(T.value);
+      r = readConfig(T.value);
     } catch (e) {
       if (!('line' in e)) throw e;
       this.draft = T.value;
@@ -330,19 +336,19 @@ export class Settings {
       if (s[5]) t.parentNode.querySelector('output').textContent = s[5](db.set[s[0]]);
       return this.keep();
     }
-    const f = Look.FIELDS.find((x) => x.p === t.dataset.f);
+    const f = LOOK_FIELDS.find((x) => x.path === t.dataset.f);
     if (!f) return;
     this.draft = null;
     if (t.dataset.song) {
-      Look.put(db.look, f.p, t.checked ? 'song' : '#24242c');
+      setValue(db.look, f.path, t.checked ? 'song' : '#24242c');
       this.keep();
       this.render();
       return this.$('#' + t.id).focus();
     }
-    if (f.t === 'num') {
-      Look.put(db.look, f.p, +t.value);
+    if (f.type === 'number') {
+      setValue(db.look, f.path, +t.value);
       t.parentNode.querySelector('output').textContent = this.num(f, +t.value);
-    } else if (f.t === 'bool') Look.put(db.look, f.p, t.checked);
+    } else if (f.type === 'switch') setValue(db.look, f.path, t.checked);
     this.keep();
   }
   ink(b) {
@@ -354,21 +360,21 @@ export class Settings {
     }
     this.inked = null;
     if (mine) return;
-    const f = Look.FIELDS.find((x) => x.p === b.dataset.f),
+    const f = LOOK_FIELDS.find((x) => x.path === b.dataset.f),
       db = this.db,
       i = b.dataset.x,
-      now = Look.get(db.look, f.p),
+      now = getValue(db.look, f.path),
       host = document.createElement('div');
     this.inked = b;
     b.setAttribute('aria-expanded', true);
     (b.closest('.inks') || b).after(host);
-    if (f.len && f.len !== this.lanes) {
-      this.lanes = f.len;
+    if (f.count && f.count !== this.lanes) {
+      this.lanes = f.count;
       this.demo();
     }
     const swatches = [
       ...new Set(
-        Look.FIELDS.flatMap((x) => (x.t === 'colors' || x.t === 'color' ? Look.get(db.look, x.p) : [])).filter(
+        LOOK_FIELDS.flatMap((x) => (x.type === 'colors' || x.type === 'color' ? getValue(db.look, x.path) : [])).filter(
           (c) => c !== 'song',
         ),
       ),
@@ -382,11 +388,11 @@ export class Settings {
       },
       change: (c) => {
         this.draft = null;
-        if (i === '') Look.put(db.look, f.p, c);
+        if (i === '') setValue(db.look, f.path, c);
         else {
-          const a = [...Look.get(db.look, f.p)];
+          const a = [...getValue(db.look, f.path)];
           a[+i] = c;
-          Look.put(db.look, f.p, a);
+          setValue(db.look, f.path, a);
         }
         b.firstElementChild.style.background = c;
         b.lastElementChild.textContent = c;
@@ -414,7 +420,7 @@ export class Settings {
       e.preventDefault();
       const name = this.$('#lookname').value.trim() || `Look ${db.looks.length + 1}`,
         i = db.looks.findIndex((l) => l.name === name),
-        l = { name, look: Look.clean(db.look) };
+        l = { name, look: repairLook(db.look) };
       i < 0 ? db.looks.push(l) : (db.looks[i] = l);
       this.app.save();
       this.render();
@@ -422,7 +428,7 @@ export class Settings {
     }
     if (b.dataset.v) {
       this.draft = null;
-      Look.put(db.look, b.dataset.f, b.dataset.v);
+      setValue(db.look, b.dataset.f, b.dataset.v);
       this.keep();
       this.render();
       return this.$('#' + b.id).focus();
@@ -442,9 +448,9 @@ export class Settings {
     switch (b.dataset.do) {
       case 'use': {
         const own = b.dataset.own,
-          l = (own ? db.looks : Look.PRESETS)[i];
+          l = (own ? db.looks : READY_MADE)[i];
         this.draft = null;
-        db.look = Look.clean(l.look);
+        db.look = repairLook(l.look);
         db.card = { name: l.name, by: '' };
         this.keep();
         this.render();
@@ -460,16 +466,16 @@ export class Settings {
         this.app.save();
         return this.render();
       case 'reset': {
-        const d = Look.fresh();
+        const d = newLook();
         this.draft = null;
-        for (const f of Look.FIELDS) if (f.ui === this.page) Look.put(db.look, f.p, Look.get(d, f.p));
+        for (const f of LOOK_FIELDS) if (f.page === this.page) setValue(db.look, f.path, getValue(d, f.path));
         this.keep();
         this.render();
         return this.tell('This page is back to the defaults.', was);
       }
       case 'fresh':
         this.draft = null;
-        db.look = Look.fresh();
+        db.look = newLook();
         db.card = { name: '', by: '' };
         this.keep();
         this.render();
@@ -487,9 +493,9 @@ export class Settings {
       case 'copyfile':
         return copy(this.$('#ftext').value);
       case 'copyspec':
-        return copy(Look.spec());
+        return copy(writeSpec());
       case 'copyschema':
-        return copy(Look.schema());
+        return copy(writeSchema());
     }
   }
 

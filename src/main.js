@@ -2,7 +2,7 @@
 import { Sound } from './audio/band.js';
 import { Calibrator } from './screens/calibrator/calibrator.js';
 import { keyLabel, repairKeys } from './config/keys.js';
-import { Look } from './config/look.js';
+import { repairLook } from './config/look.js';
 import { Settings } from './screens/settings/settings.js';
 import { BLANK, SETLIST, rollSong } from './songs/setlist.js';
 import { LANES, Stage, shade } from './screens/play/play.js';
@@ -30,10 +30,10 @@ try {
   Object.assign(DB, s, { set: { ...DB.set, ...s.set } });
 } catch {}
 DB.set.keys = repairKeys(DB.set.keys);
-DB.look = Look.clean(DB.look);
+DB.look = repairLook(DB.look);
 DB.looks = (Array.isArray(DB.looks) ? DB.looks : [])
   .filter((l) => typeof l?.name === 'string')
-  .map((l) => ({ name: l.name, look: Look.clean(l.look) }));
+  .map((l) => ({ name: l.name, look: repairLook(l.look) }));
 const slot = () => (Strum.LEVELS[DB.level].lanes === 5 ? DB.level + 'x5' : DB.level); // five-lane scores start fresh
 let kept = true;
 const save = () => {

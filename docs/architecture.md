@@ -81,7 +81,7 @@ Every file may use the types in `types.js`. They are comments, so nothing is imp
 
 | File | What it does |
 |---|---|
-| `fields.js` | Every value in a config file: name, limits, default and purpose |
+| `fields.js` | Every value in a config file except the keys: name, limits, default and purpose. Says what is wrong with a value |
 | `look.js` | A new look, reading and changing one value, and repairing a damaged look |
 | `ready-made.js` | The ready-made looks |
 | `json.js` | Reads JSON with comments, and remembers the line of each value |
@@ -178,7 +178,6 @@ Each of these still holds the work of several files. They are split one componen
 | File today | Holds |
 |---|---|
 | `songs/setlist.js` | `blank.js` and `random-song.js` too |
-| `config/look.js` | All of `config/` except `keys.js` |
 | `audio/band.js` | All of `audio/` |
 | `screens/play/play.js` | All of `game/` and `render/`, and the input |
 | `screens/calibrator/calibrator.js` | The whole calibrator |

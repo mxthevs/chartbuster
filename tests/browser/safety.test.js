@@ -118,7 +118,7 @@ test('text in a config stays text, wherever it is put', async () => {
   await assertClean(page, 'config text box');
 
   // every setting refuses it, also after a colour that starts well
-  const fields = await page.evaluate(() => Look.FIELDS.map((f) => ({ path: f.p.split('.'), len: f.len })));
+  const fields = await page.evaluate(() => LOOK_FIELDS.map((f) => ({ path: f.path.split('.'), len: f.count })));
   for (const {
     path: [group, name],
     len,

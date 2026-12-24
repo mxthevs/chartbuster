@@ -102,8 +102,8 @@
 /** @typedef {0 | 1 | 2 | 3} Level Easy, Medium, Hard, Expert. */
 
 /**
- * How the stage looks. Look.FIELDS has the default, the limits and the purpose
- * of each value. Colours are written as #23b551.
+ * How the stage looks. LOOK_FIELDS in config/fields.js has the default, the
+ * limits and the purpose of each value. Colours are written as #23b551.
  *
  * @typedef {object} LookData
  * @property {{

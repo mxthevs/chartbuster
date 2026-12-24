@@ -49,7 +49,7 @@ export default [
     languageOptions: {
       globals: {
         ...globals.browser,
-        ...readonly(['Strum', 'SETLIST', 'Sound', 'Look', 'Calibrator']),
+        ...readonly(['Strum', 'SETLIST', 'Sound', 'LOOK_FIELDS', 'Calibrator']),
         ...readonly(['__t', '__ear', '__loud', '__render', '__toks']),
       },
     },
