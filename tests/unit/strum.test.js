@@ -141,6 +141,38 @@ test('any name works for an instrument, a riff or a definition', () => {
   }
 });
 
+test('a song may start with its language version, and means version 1 without it', () => {
+  const body = `${HEAD}riff a on g { 1 2? 3/5 4 }\nsection "s" x4 { play a }`, plain = Strum.compile(body);
+  const same = src => { const s = Strum.compile(src); assert.deepEqual([s.events, Strum.chart(s, 3)], [plain.events, Strum.chart(plain, 3)], src); };
+  same(`strum 1 ${body}`);
+  same(`\n// mine\n\nstrum 1 // the version\n${body}`);
+  for (const s of [...SETLIST, { src: BLANK }, { src: rollSong(3) }]) assert.match(s.src, /^strum 1\n/);
+});
+
+test('a newer language version is refused before anything else is read', () => {
+  const newer = (src, line, name) => assert.throws(() => Strum.compile(src), e => {
+    assert.deepEqual([e.constructor.name, e.line, e.newer], ['StrumError', line, true], e.message);
+    assert.equal(e.message, `This song needs a newer version of the game (Strum ${name})`);
+    return true;
+  });
+  newer('strum 2\n@@ {{ not something this version can read', 1, '2');
+  newer('// mine\nstrum 10\n', 2, '10');
+});
+
+test('a language version that is wrong or in the wrong place is an error', () => {
+  const end = `\n${HEAD}riff a on g { 1 }\nsection "s" { play a }`;
+  for (const bad of ['strum', 'strum 0', 'strum 1.5', 'strum -1', 'strum 1x', 'strum one', 'strum "1"']) fails(bad + end, 1, /whole number/);
+  fails(`title "x"\nstrum 1${end}`, 2, /very top/);
+  fails(`strum 1\nstrum 1${end}`, 2, /very top/);
+  fails(`strum 1${end.replace('play a', '\nstrum 1\nplay a')}`, 6, /very top/);
+});
+
+test('songs that already use “strum” as a name still work', () => {
+  const s = Strum.compile(`def strum(n) { section "s" { play strum up n } }\ninst strum = guitar\nriff strum on strum { 1 }\nlet strum = 2\nstrum(strum)`);
+  assert.equal(s.events.length, 1);
+  assert.throws(() => Strum.compile('strum(1)'), /strum/); // a call, not a version
+});
+
 const nested = n => `${HEAD}riff a on g { ${'['.repeat(n)}1${']'.repeat(n)} }\nsection "s" { play a }`;
 
 test('very deep brackets give a StrumError, not a crash', () => {

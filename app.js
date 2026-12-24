@@ -61,7 +61,7 @@
   const tempo = m => { const b = m.sections.flatMap(s => [Math.round(60 / s.spb0), Math.round(60 / s.spb1)]), lo = Math.min(...b), hi = Math.max(...b); return lo === hi ? lo : `${lo} to ${hi}`; };
   function deck(i = DB.at) {
     const list = all(); DB.at = i = Math.max(0, Math.min(list.length - 1, i));
-    $('deck').innerHTML = list.map((s, n) => { meta(s); const m = s.song; return `<article class="poster">${poster(color(s), s.art ?? n % 3, n)}<div class="col"><h2>${esc(field(s, 'title'))}</h2><p>${esc(field(s, 'artist'))}</p><p>${s.boss ? 'Final boss. ' : ''}${m ? `${tempo(m)} bpm, ${esc(m.key)}, ${Math.floor(m.length / 60)}:${String(Math.round(m.length % 60)).padStart(2, '0')}` : 'This song has a mistake in its code'}</p></div></article>`; }).join('');
+    $('deck').innerHTML = list.map((s, n) => { meta(s); const m = s.song; return `<article class="poster">${poster(color(s), s.art ?? n % 3, n)}<div class="col"><h2>${esc(field(s, 'title'))}</h2><p>${esc(field(s, 'artist'))}</p><p>${s.boss ? 'Final boss. ' : ''}${m ? `${tempo(m)} bpm, ${esc(m.key)}, ${Math.floor(m.length / 60)}:${String(Math.round(m.length % 60)).padStart(2, '0')}` : s.err.newer ? 'This song needs a newer version of the game' : 'This song has a mistake in its code'}</p></div></article>`; }).join('');
     $('deck').scrollLeft = i * $('deck').clientWidth; pickSong(i);
   }
   function pickSong(i) { DB.at = i; cur = meta(all()[i]); document.body.style.setProperty('--c', color(cur)); const b = DB.best[cur.id]?.[slot()];
@@ -119,7 +119,7 @@
 
   // ----- editor -----
   const T = $('src'), pre = $('code').querySelector('pre'); let song = null, timer, gems = [], errLine = 0;
-  const KW = /^(title|artist|color|bpm|beats|swing|key|seed|inst|riff|gen|on|section|bars|play|chart|star|let|for|in|repeat|if|else|def|up|oct|vol|fast|slow|rev|density|steps|low|high|leap|hold|pan|drive|tone|verb|none|from|ease|out|to)$/;
+  const KW = /^(strum|title|artist|color|bpm|beats|swing|key|seed|inst|riff|gen|on|section|bars|play|chart|star|let|for|in|repeat|if|else|def|up|oct|vol|fast|slow|rev|density|steps|low|high|leap|hold|pan|drive|tone|verb|none|from|ease|out|to)$/;
   function paint() { pre.innerHTML = T.value.split('\n').map((ln, n) => { const h = ln.replace(/(\/\/.*)|("[^"]*"?)|([A-Za-z_]\w*)|(\d+(?:\.\d+)?)|([|~.]+)|[&<>]/g, (m, c, s, w, d, r) => c ? `<span class="cm">${esc(m)}</span>` : s ? `<span class="st">${esc(m)}</span>` : w ? (KW.test(w) ? `<span class="kw">${w}</span>` : w) : d ? `<span class="nu">${d}</span>` : r ? `<span class="dim">${r}</span>` : esc(m)); return n + 1 === errLine ? `<span class="bad">${h || ' '}</span>` : h; }).join('\n') + '\n'; sync(); }
   const sync = () => pre.style.transform = `translate(${-T.scrollLeft}px,${-T.scrollTop}px)`;
   function check() { meta(cur); if (cur.song) { song = cur.song; gems = Strum.chart(song, DB.level); errLine = 0; $('msg').className = 'col'; $('msg').textContent = `${gems.length} notes on ${Strum.LEVELS[DB.level].name}, ${song.sections.length} sections, ${Math.round(song.length)} seconds.` + (kept ? '' : ' This browser is not saving songs, so copy the code to keep it.'); }

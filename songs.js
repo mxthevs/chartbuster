@@ -1,6 +1,7 @@
 // Built-in setlist (written in Strum) and the "roll a song" writer, which also outputs Strum.
 const SETLIST = [
-{ id:'gravel-crown', art:0, src:`title  "Gravel Crown"
+{ id:'gravel-crown', art:0, src:`strum 1
+title  "Gravel Crown"
 artist "The Loading Docks"
 bpm    122
 key    E minor
@@ -100,7 +101,8 @@ section "Ring out" {
 }
 ` },
 
-{ id:'last-tram-shuffle', art:1, src:`title  "Last Tram Shuffle"
+{ id:'last-tram-shuffle', art:1, src:`strum 1
+title  "Last Tram Shuffle"
 artist "Marguerite & the Fares"
 bpm    116
 key    A mixolydian
@@ -180,7 +182,8 @@ section "Home" {
 }
 ` },
 
-{ id:'paper-comet', art:2, src:`title  "Paper Comet"
+{ id:'paper-comet', art:2, src:`strum 1
+title  "Paper Comet"
 artist "Second Hand Summer"
 bpm    164
 key    D major
@@ -280,7 +283,8 @@ section "Landing" {
 }
 ` },
 
-{ id:'iron-weather', art:0, src:`// This one is mostly generated. Change the seed and
+{ id:'iron-weather', art:0, src:`strum 1
+// This one is mostly generated. Change the seed and
 // every riff, solo and fill comes out different.
 title  "Iron Weather"
 artist "Seed No. 11"
@@ -360,7 +364,8 @@ section "After" {
 }
 ` },
 
-{ id:'layali-al-qamar', art:3, src:`title "Layali Al Qamar"
+{ id:'layali-al-qamar', art:3, src:`strum 1
+title "Layali Al Qamar"
 artist "The Desert Roses"
 
 bpm 108
@@ -538,7 +543,8 @@ section "Eternal Night" {
 }
 ` },
 
-{ id:'ode-to-joy', art:1, src:`// Music: Ludwig van Beethoven, from the Ninth Symphony, 1824 (public domain).
+{ id:'ode-to-joy', art:1, src:`strum 1
+// Music: Ludwig van Beethoven, from the Ninth Symphony, 1824 (public domain).
 // This punk arrangement was written for Chartbuster.
 title  "Ode to Joy"
 artist "Ludwig van Beethoven"
@@ -702,7 +708,8 @@ section "Amen" {
 }
 ` },
 
-{ id:'mountain-king', art:2, src:`// Music: Edvard Grieg, from Peer Gynt, 1875 (public domain).
+{ id:'mountain-king', art:2, src:`strum 1
+// Music: Edvard Grieg, from Peer Gynt, 1875 (public domain).
 // This metal arrangement was written for Chartbuster. The plan is Grieg's: one tune, three times over,
 // faster and louder until the mountain comes down. The crashes at the end are arranged freely.
 title  "In the Hall of the Mountain King"
@@ -920,7 +927,8 @@ section "Dawn" {
 ` },
 
 // the final boss
-{ id:'ember-and-crown', art:4, boss:true, src:`// A hero's journey in twenty-eight scenes. One melody, the oath, runs through all of it:
+{ id:'ember-and-crown', art:4, boss:true, src:`strum 1
+// A hero's journey in twenty-eight scenes. One melody, the oath, runs through all of it:
 // a far-off horn, then a chorus, then a duel, then a crown.
 title  "The Ember and the Crown"
 artist "Vigil of the Ninth Gate"
@@ -1481,7 +1489,8 @@ function rollSong(seed) {
   const prog = pick(mode === 'major' || mode === 'mixolydian' ? [['1','5,','6,','4,'],['1','4','5','4'],['6,','4,','1','5,']] : mode === 'phrygian' ? [['1','2','1','4'],['1','1','3','2']] : [['1','6,','3','7,'],['1','4','6,','7,'],['1','7,','6,','7,']]);
   const title = pick(['Copper','Velvet','Broken','Paper','Midnight','Sugar','Hollow','Electric','Borrowed','Winter']) + ' ' + pick(['Highway','Antenna','Lions','Machine','Orchard','Riot','Telegram','Harbour','Parade','Engine']);
   const hit = pick(['p! ~ ~ ~  . . Dp Dp','p! ~ ~ .  Dp . Dp .','p! ~ . Dp  ~ . Dp ~']);
-  return `// Rolled with seed ${seed}. Edit anything.
+  return `strum 1
+// Rolled with seed ${seed}. Edit anything.
 title  "${title}"
 artist "Seed ${seed}"
 seed   ${seed}
@@ -1535,7 +1544,8 @@ for lap in 1..2 {
 section "End" { play end  play boom }
 `;
 }
-const BLANK = `title  "Untitled"
+const BLANK = `strum 1
+title  "Untitled"
 artist "You"
 bpm    120
 key    E minor

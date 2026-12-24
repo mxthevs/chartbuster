@@ -74,3 +74,13 @@ test('settings fit a small phone', async () => {
   await page.tap('[data-p=lanes]');
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 360);
 });
+
+test('a song for a newer version of the game says so on its poster and in the editor', async () => {
+  const page = await open({ saved: { songs: [{ id: 'new', src: 'strum 99\ntitle "Future"\nwhatever comes next' }], at: 8 } });
+  const poster = await page.textContent('#deck article:last-child .col');
+  assert.match(poster, /Future.*needs a newer version of the game/);
+  assert.ok(await page.isDisabled('#go'));
+  await page.click('#toedit');
+  assert.equal(await page.textContent('#msg'), 'Line 1. This song needs a newer version of the game (Strum 99)');
+  assert.deepEqual(page.errors, []);
+});

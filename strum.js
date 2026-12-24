@@ -17,6 +17,7 @@ const Strum = (() => {
   const PLAY_OPTS = ['up','oct','vol','fast','slow'];
   const SAMPLE = { bpm:120, beats:4, seed:7, swing:0.3, vol:0.8, pan:-0.3, drive:0.7, tone:0.5, verb:0.4, bars:4, steps:16, density:0.7, low:1, high:8, hold:0.4, up:2, oct:1, to:170 };
   const RESERVED = new Set(['title','artist','color','bpm','seed','beats','swing','key','inst','riff','gen','section','play','chart','star','ease','to','let','repeat','for','if','else','def','x','rev','on','in', ...INST_OPTS, ...GEN_OPTS, ...PLAY_OPTS]);
+  const VERSION = 1; // of the language. What may change within a version: docs/strum-versions.md
   const LIMITS = { steps: 20000, events: 20000, seconds: 900,
     cells: 400000, // steps read out of riffs, rests and holds included, plus the notes stacked in them
     math: 1000000, // parts of expressions worked out
@@ -122,6 +123,11 @@ const Strum = (() => {
     const opts = allowed => { const o = {}; for (;;) { const w = peek(); if (!allowed.includes(w)) return o; const p = i; i += w.length; o[w] = value(w, p); } };
     const block = why => { need('{', why); const out = []; while (!eat('}')) { ws(); if (i >= src.length) fail('A “{” is never closed'); out.push(inside(stmt)); } return out; };
 
+    function version() { // the first command, if it is there. Checked before the rest is read, which may be written in ways this version does not know
+      ws(); const p = i; if (peek() !== 'strum') return; i += 5; if (is('(')) { i = p; return; } // a definition may have this name
+      const n = at(/[\w.]+/y); if (!/^0*[1-9]\d*$/.test(n || '')) fail('The language version is a whole number, like “strum 1”', p); i += n.length;
+      if (+n > VERSION) throw Object.assign(new StrumError(`This song needs a newer version of the game (Strum ${n})`, lineAt(p)), { newer:true });
+    }
     function stmt() {
       ws(); const p = i, w = peek(), line = lineAt(p);
       if (!w) fail(`I didn't expect “${src[i]}” here`);
@@ -160,10 +166,11 @@ const Strum = (() => {
           if (word('else')) other = peek() === 'if' ? [inside(stmt)] : block('after else'); return N({ e, body, other }); }
         case 'def': { const name = ident('a name'); need('(', 'after the name'); return N({ name, params:args(() => { const n = ident('a parameter name'); names.add(n); return n; }), body:block('to start the definition') }); }
       }
+      if (w === 'strum' && !is('(')) fail('The language version goes at the very top of the song', p);
       if (eat('(')) return { k:'call', name:w, args:args(expr), line };
       fail(`Unknown command “${w}”`, p);
     }
-    const out = []; for (;;) { ws(); if (i >= src.length) return out; out.push(stmt()); }
+    version(); const out = []; for (;;) { ws(); if (i >= src.length) return out; out.push(stmt()); }
   }
 
   // ---------- interpreter ----------
@@ -379,6 +386,7 @@ const Strum = (() => {
 
   const GUIDE = [
     ['Set up the song', [
+      ['strum 1', 'The version of the language. It comes first; only comments may stand above it. A song without it is version 1.'],
       ['title "Name"   artist "You"', 'Shown on the poster.'],
       ['bpm 128   beats 4   swing 0.3', 'Speed, beats per bar, shuffle (0 to 0.5).'],
       ['key E minor', 'Seven-note scales: major (or ionian), minor (natural minor, or aeolian), harmonic minor, melodic minor, dorian, phrygian, lydian, mixolydian, locrian. Shorter ones: minor pentatonic, major pentatonic (5 notes, so 6 is the next 1 up) and blues (6 notes). bpm and key can change between sections.'],
