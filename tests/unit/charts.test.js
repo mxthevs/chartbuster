@@ -7,7 +7,7 @@ const { fingerprints } = require('../songs.js');
 const sources = [...SETLIST.map(s => [s.id, s.src]), ...Array.from({ length: 100 }, (_, i) => [`roll ${i + 1}`, rollSong(i + 1)])];
 
 test('built-in songs play and chart exactly as before', () => {
-  // If this fails on purpose, run "npm run snapshot" and review the diff.
+  // If this fails on purpose, run "pnpm snapshot" and review the diff.
   assert.deepEqual(fingerprints(), require('./songs.snapshot.json'));
 });
 
