@@ -80,3 +80,28 @@ test('uneven or missing taps are refused, one stray tap is ignored', async () =>
   ]);
   assert.deepEqual(r, [false, false, 40]);
 });
+
+test('a failed test by ear keeps the amplifier behind it, also after a test by eye', async () => {
+  const page = await open();
+  await page.click('#openset');
+  await page.click('[data-p=timing]');
+  await page.click('#cal');
+  const middle = () =>
+    page.evaluate(async () => {
+      // the canvas is drawn after the page is laid out
+      for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
+      const { canvas } = __t.calib.g;
+      const { width, height } = canvas;
+      const size = Math.min(width * 0.7, height * 0.86, 300 * Math.min(2, devicePixelRatio));
+      return [...__t.calib.g.getImageData(width / 2, height / 2 + size * 0.1, 1, 1).data];
+    });
+  const amplifier = await middle();
+  await page.evaluate(() => {
+    __t.calib.measured = { picture: measureDelay([]) };
+    __t.calib.runTest('sound');
+    __t.calib.finish('sound');
+  });
+  assert.equal(await page.textContent('#calh'), 'Not enough taps');
+  assert.deepEqual(await middle(), amplifier);
+  assert.deepEqual(page.errors, []);
+});

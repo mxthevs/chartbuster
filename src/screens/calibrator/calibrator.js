@@ -66,6 +66,12 @@ export class Calibrator {
   video = 0;
   /** @type {Partial<Record<TestName, Measurement>>} */
   measured = {};
+  /**
+   * The test that was last shown or done. Its picture stays behind the words.
+   *
+   * @type {TestName}
+   */
+  current = 'sound';
   test = new TapTest();
   /**
    * How late the last taps of the try-out were, in milliseconds.
@@ -256,11 +262,13 @@ export class Calibrator {
 
   askSound() {
     const { title, intro } = TESTS.sound;
+    this.current = 'sound';
     this.card('askSound', title, intro, [['runSound', 'Start']]);
   }
 
   askPicture() {
     const { title, intro } = TESTS.picture;
+    this.current = 'picture';
     this.card('askPicture', title, intro, [
       ['runPicture', 'Start'],
       ['askSound', 'Redo test 1'],
@@ -285,6 +293,7 @@ export class Calibrator {
 
   /** @param {TestName} name */
   runTest(name) {
+    this.current = name;
     this.begin(name, name === 'sound' ? BEATS : 0);
     this.say('Get ready', TESTS[name].start, [], TAP_DOTS);
   }
@@ -407,8 +416,7 @@ export class Calibrator {
   /** What is behind the words between the tests. */
   drawIdle() {
     if (this.testing || this.phase === 'off') return;
-    const byEar = this.phase === 'askSound' || (this.phase === 'retry' && !this.measured.picture);
-    if (byEar) this.drawAmplifier();
+    if (this.current === 'sound') this.drawAmplifier();
     else this.drawLane(-BEAT * 0.45, Infinity);
   }
 
