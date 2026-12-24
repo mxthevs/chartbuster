@@ -1,7 +1,5 @@
 # Strum Lang versions
 
-> **Draft.** These rules are proposed, not yet agreed.
-
 A song can start with the version of the language it is written in:
 
 ```
