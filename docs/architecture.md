@@ -115,14 +115,15 @@ Every file may use the types in `types.js`. They are comments, so nothing is imp
 
 | File | What it does |
 |---|---|
-| `color.js` | Makes a colour lighter or darker |
+| `color.js` | The standard lane colours, and making a colour lighter or darker |
 | `perspective.js` | Where a lane and a moment in time are on the canvas |
 | `shapes.js` | Outlines of notes, pads and stars |
 | `note-sprites.js` | Notes, painted once for each look |
 | `backdrop.js` | The scene behind the neck |
 | `neck.js` | Fretboard, strings, frets and pads |
+| `meters.js` | The crowd, star power and the multiplier |
 | `notes.js` | Notes and held notes on their way to the player |
-| `effects.js` | Sparks, and words such as "Early" |
+| `effects.js` | Lights on the lanes, sparks, and words such as "Early" |
 | `highway.js` | Draws one frame of a play, using the files above |
 
 ### `storage/`
@@ -137,6 +138,7 @@ Every file may use the types in `types.js`. They are comments, so nothing is imp
 | File | What it does |
 |---|---|
 | `safe-text.js` | Makes text from songs and configs safe to put in the page. The only function for this |
+| `lane-input.js` | Which lanes are held down, by touch, mouse or key. The stage and the settings preview use it |
 | `copy.js` | Copies text, and says on the button whether that worked |
 | `base.css` | Colours, fonts, buttons and layout that all screens share |
 
@@ -147,7 +149,7 @@ Each folder has a file with the screen's name, which is the only one that `main.
 | Folder | Files besides the screen itself and its styles |
 |---|---|
 | `menu/` | `poster.js` draws a song's poster |
-| `play/` | `input.js` turns touches and keys into lanes, `hud.js` shows score and star power, `pause.js` pauses and counts back in |
+| `play/` | `keyboard.js` turns keys into lanes, `hud.js` shows score and star power, `pause.js` pauses and counts back in |
 | `results/` | None |
 | `editor/` | `highlight.js` colours the code, `song-map.js` draws the strip with the whole chart, `listen.js` plays from a place in the song, `guide.js` fills the guide, `song-menu.js` is the Song dialog |
 | `settings/` | `pages/` has a file for each kind of page: `options.js` (playing and timing), `keyboard.js`, `ready-made.js`, `look-fields.js` (the five pages made from `config/fields.js`), `config-file.js` and `file-format.js`. `preview.js` is the moving example, `color-picker.js` the colour picker |
@@ -178,10 +180,7 @@ Each of these still holds the work of several files. They are split one componen
 | File today | Holds |
 |---|---|
 | `songs/setlist.js` | `blank.js` and `random-song.js` too |
-| `screens/play/play.js` | All of `game/` and `render/`, and the input |
 | `screens/calibrator/calibrator.js` | The whole calibrator |
-| `screens/settings/settings.js` | All settings pages and the preview |
-| `main.js` | `storage/`, `ui/`, `songs/library.js`, and the menu, results and editor |
+| `screens/settings/settings.js` | All settings pages |
+| `main.js` | `storage/`, `ui/`, `songs/library.js`, `hud.js` and `pause.js` of the play screen, and the menu, results and editor |
 | `ui/base.css` | The styles of every screen |
-
-The calibrator and the settings import parts of `screens/play/play.js`, which breaks a rule. The linter lists both as exceptions until that file is split.
