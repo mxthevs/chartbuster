@@ -2,7 +2,7 @@
 
 How the code is divided, what each file is for, and which parts may use which.
 
-> **Status: proposed.** The code is still in the project's root folder. [The move](#the-move) says how it gets here. This note and that section go away when it is done.
+> **Status: in progress.** Every file is in its folder, but most still have to be split into the files listed here. [What is left to split](#what-is-left-to-split) has the list. This note and that section go away when it is done.
 
 Chartbuster is plain HTML, CSS and JavaScript modules, with no build step and no dependencies in the browser. `index.html` loads `src/main.js`, which loads the rest.
 
@@ -36,6 +36,8 @@ Three more rules:
 - **`strum/` has one way in.** Other folders import only `strum/strum.js`. The other files in there can then change freely, and the folder can become a package of its own.
 - **Screens do not know each other.** A screen that leads to another one calls a function that `main.js` gave it.
 - **Parts are passed in.** `game/` gets the sound it triggers as an argument. The settings preview passes a silent one, and so can a test.
+
+The linter enforces the table and the first two rules, through `scripts/import-rules.js`. It also refuses names such as `document` in `strum/`, `songs/`, `config/` and `game/`, because these run without a browser too.
 
 Every file may use the types in `types.js`. They are comments, so nothing is imported when the game runs.
 
@@ -168,27 +170,20 @@ The fixed HTML of a screen is in `index.html`. The settings and the calibrator m
 
 `tests/unit/` and `tests/browser/` follow the folders of `src/`. Everything in `strum/`, `songs/`, `config/` and `game/` runs in Node, without a browser. [tests/README.md](../tests/README.md) has the details.
 
-## The move
+## What is left to split
 
-First, whole files move, so that Git can follow their history. Nothing in them changes but the paths of their imports.
+Each of these still holds the work of several files. They are split one component at a time.
 
-| Now | First moves to |
+| File today | Holds |
 |---|---|
-| `strum.js` | `src/strum/strum.js` |
-| `songs.js` | `src/songs/setlist.js` |
-| `look.js` | `src/config/look.js` |
-| `keys.js` | `src/config/keys.js` |
-| `audio.js` | `src/audio/band.js` |
-| `stage.js` | `src/screens/play/play.js` |
-| `calib.js` | `src/screens/calibrator/calibrator.js` |
-| `settings.js` | `src/screens/settings/settings.js` |
-| `picker.js` | `src/screens/settings/color-picker.js` |
-| `app.js` | `src/main.js` |
-| `style.css` | `src/ui/base.css` |
-| `types.js` | `src/types.js` |
+| `strum/strum.js` | All of `strum/` |
+| `songs/setlist.js` | `blank.js` and `random-song.js` too |
+| `config/look.js` | All of `config/` except `keys.js` |
+| `audio/band.js` | All of `audio/` |
+| `screens/play/play.js` | All of `game/` and `render/`, and the input |
+| `screens/calibrator/calibrator.js` | The whole calibrator |
+| `screens/settings/settings.js` | All settings pages and the preview |
+| `main.js` | `storage/`, `ui/`, `songs/library.js`, and the menu, results and editor |
+| `ui/base.css` | The styles of every screen |
 
-`index.html`, `fonts/`, `scripts/`, `tests/` and `docs/` stay where they are.
-
-Then ESLint enforces the import rules. Two imports break them until `stage.js` is split: the calibrator and the settings both use parts of it. They are listed as exceptions, like the long functions.
-
-Last, each file is split into the files above, one component at a time.
+The calibrator and the settings import parts of `screens/play/play.js`, which breaks a rule. The linter lists both as exceptions until that file is split.

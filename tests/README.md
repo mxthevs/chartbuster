@@ -4,7 +4,7 @@ Needs Node 26, version 26.15.0 or newer, for its security fixes. `pnpm install` 
 
 | Command | What it checks | Needs | Time |
 |---|---|---|---|
-| `pnpm test` | Language, charts, config files, key bindings, the local server | Nothing to install | About 6 seconds |
+| `pnpm test` | Language, charts, config files, key bindings, the local server, the import rules | Nothing to install | About 6 seconds |
 | `pnpm test:browser` | Taps, scoring, sound, settings, calibrator, and hostile songs and configs, fonts, in Chromium | `pnpm install`, then `pnpm exec playwright install chromium` | About 35 seconds |
 | `pnpm check` | The formatting, the linter, the types and both suites. Run it before every push | The same as `pnpm test:browser` | About 40 seconds |
 | `pnpm screenshots` | That every screen looks as it did in the last commit, on a phone and on a desktop | The same as `pnpm test:browser` | About 45 seconds |
@@ -14,6 +14,6 @@ Needs Node 26, version 26.15.0 or newer, for its security fixes. `pnpm install` 
 - **Snapshots.** `unit/songs.snapshot.json` holds a fingerprint of every built-in song and its four charts. If the test fails and you meant to change a song, run `pnpm snapshot` and review the diff. If you did not mean to, you have broken existing songs. `unit/fingerprint.snapshot.json` does the same for 1,500 rolled songs, and for small songs that use what the others do not. A new part of the language needs a new song in `language-songs.js`.
 - **Screenshots.** `pnpm screenshots HEAD~3` compares with an older commit, and `pnpm screenshots HEAD menu` takes only the scenes with "menu" in their name. Scenes that differ are saved in `screenshots/`, with the changed pixels in red. Time stands still while a picture is taken, so even one changed pixel is a real change. The scenes are in `scenes.js`. They leave out what fades by itself, such as section names.
 - **`todo` tests** describe known problems. They fail without failing the run. Remove the `todo` flag along with the fix.
-- **How the source is loaded.** `game.js` gathers the parts that run without a browser. `browser/open.js` serves the game on a free port, and puts what the tests use on the page: `window.__t` is what `app.js` exports.
+- **How the source is loaded.** `game.js` gathers the parts that run without a browser. `browser/open.js` serves the game on a free port, and puts what the tests use on the page: `window.__t` is what `src/main.js` exports.
 - **Time limits.** A few tests check that a hostile song is refused quickly. If one fails, run `pnpm test` again with nothing else running before you look for a cause.
 - **What tests cannot tell you.** Whether a song sounds good, how a chart feels to play, and anything about real phones, Bluetooth, Firefox or Safari.
