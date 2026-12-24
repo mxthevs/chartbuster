@@ -12,7 +12,7 @@
   const all = () => [...SETLIST, ...DB.songs];
   const uid = () => 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const meta = s => { if (s.for !== s.src) { s.for = s.src; try { s.song = Strum.compile(s.src); s.err = null; } catch (e) { s.err = e; s.song = null; } } return s; };
-  const field = (s, k) => s.song?.[k] ?? new RegExp(`^\\s*${k}\\s+"([^"]*)"`, 'm').exec(s.src)?.[1] ?? { title:'Untitled', artist:'You', color:'#7a1f5c' }[k];
+  const field = (s, k) => s.song?.[k] ?? new RegExp(`^[ \\t]*${k}\\s+"([^"]*)"`, 'm').exec(s.src)?.[1] ?? { title:'Untitled', artist:'You', color:'#7a1f5c' }[k];
   const color = s => /^#[0-9a-f]{6}$/i.test(field(s, 'color')) ? field(s, 'color') : '#7a1f5c';
 
   let screen = 'menu', cur = null, stage, from = 'menu', listen = null, settings = null;
