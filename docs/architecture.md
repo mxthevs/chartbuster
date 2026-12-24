@@ -101,7 +101,7 @@ Every file may use the types in `types.js`. They are comments, so nothing is imp
 | `drums.js` | One entry for each drum |
 | `noises.js` | The short bursts and thumps that drums and effects are made of |
 | `effects.js` | Metronome, countdown, wrong note, star power |
-| `band.js` | Plays the events of a song on time, and mutes the lead when the player misses |
+| `band.js` | Plays the events of a song on time, mutes the lead when the player misses, and keeps the sound from clipping |
 
 ### `game/`
 

@@ -128,3 +128,28 @@ test('thunder is heard over the loudest music, without clipping', async () => {
   assert.ok(r.big.end < -45, 'and then it is over');
   if (process.env.SHOW) console.log(JSON.stringify(r, (k, v) => (typeof v === 'number' ? +v.toFixed(2) : v), 1));
 });
+
+test('star power over a loud solo never clips', async () => {
+  const page = await studio();
+  const peaks = await page.evaluate(async () => {
+    const RATE = 44100,
+      song = Strum.compile(SETLIST.find((s) => s.id === 'iron-weather').src),
+      start = song.sections.find((s) => s.name === 'Solo').t,
+      events = song.events.filter((e) => e.t >= start && e.t < start + 1).map((e) => ({ ...e, t: e.t - start })),
+      peaks = [];
+    // thunder is a little different each time
+    for (let i = 0; i < 12; i++) {
+      const offline = new OfflineAudioContext(2, RATE, RATE),
+        band = new Band({ ...song, events }, createStudio(offline));
+      for (const e of events) band.play(e, e.t + 0.02);
+      band.thunder(true);
+      const sound = await offline.startRendering();
+      for (const channel of [0, 1]) {
+        peaks.push(sound.getChannelData(channel).reduce((peak, x) => Math.max(peak, Math.abs(x)), 0));
+      }
+    }
+    return peaks;
+  });
+  assert.ok(Math.max(...peaks) < 1, `peaks ${peaks}`);
+  assert.ok(Math.min(...peaks) > 0.5, `peaks ${peaks}`);
+});

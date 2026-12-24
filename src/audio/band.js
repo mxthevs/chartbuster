@@ -20,6 +20,16 @@ const AHEAD = 0.3;
 /** How often to look for the next notes, in milliseconds. */
 const LOOK_EVERY = 40;
 
+/**
+ * Sound up to here is left as it is. A speaker can play up to 1, and anything
+ * louder would crackle.
+ */
+const LOUD = 0.9;
+/** The loudest that the game ever gets. */
+const LOUDEST = 0.99;
+/** Louder than anything that reaches the ceiling. */
+const CEILING_RANGE = 8;
+
 export class Band {
   /** The audio time at which the song starts. */
   zero = 0;
@@ -44,7 +54,7 @@ export class Band {
     this.studio = studio;
     this.events = events;
     this.limiter = createLimiter(context);
-    this.limiter.connect(context.destination);
+    this.limiter.connect(createCeiling(context, context.destination));
     this.master = context.createGain();
     this.master.gain.value = 0.6;
     this.master.connect(this.limiter);
@@ -166,7 +176,8 @@ export class Band {
 }
 
 /**
- * Keeps loud moments from clipping.
+ * Turns loud moments down. It takes a few milliseconds to react, so a sudden
+ * peak still gets through: see createCeiling().
  *
  * @param {BaseAudioContext} context
  */
@@ -177,6 +188,30 @@ function createLimiter(context) {
   limiter.attack.value = 0.004;
   limiter.release.value = 0.16;
   return limiter;
+}
+
+/**
+ * Rounds off the peaks that are too loud to play. Everything else passes
+ * through unchanged.
+ *
+ * @param {BaseAudioContext} context
+ * @param {AudioNode} output
+ * @returns {AudioNode}
+ */
+function createCeiling(context, output) {
+  const scale = context.createGain(),
+    ceiling = context.createWaveShaper();
+  scale.gain.value = 1 / CEILING_RANGE; // the curve below covers -1 to 1 only
+  ceiling.curve = Float32Array.from({ length: 16385 }, (_, i) => roundOff((i / 8192 - 1) * CEILING_RANGE));
+  scale.connect(ceiling).connect(output);
+  return scale;
+}
+
+/** @param {number} sample */
+function roundOff(sample) {
+  const room = LOUDEST - LOUD,
+    over = Math.abs(sample) - LOUD;
+  return over <= 0 ? sample : Math.sign(sample) * (LOUD + room * Math.tanh(over / room));
 }
 
 /**
