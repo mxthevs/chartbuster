@@ -8,7 +8,7 @@ import { READY_MADE } from '../../config/ready-made.js';
 import { ROWS, RULES, writeSchema, writeSpec } from '../../config/spec.js';
 import { writeConfig } from '../../config/write-config.js';
 import { Picker } from './color-picker.js';
-import { Stage } from '../play/play.js';
+import { Preview } from './preview.js';
 
 export class Settings {
   constructor(root, app) {
@@ -60,7 +60,7 @@ export class Settings {
       if (e.target.closest('button')) this.revert();
     };
     this.binding();
-    this.stage = new Stage($('canvas'), { section() {}, hud() {}, finish() {} });
+    this.preview = new Preview($('canvas'));
     root.addEventListener('dragover', (e) => {
       if (this.page === 'file') e.preventDefault();
     });
@@ -77,11 +77,10 @@ export class Settings {
   }
   open(page) {
     this.go(page || this.page, !!page);
-    this.run();
+    this.preview.start();
   }
   close() {
-    cancelAnimationFrame(this.raf);
-    this.raf = 0;
+    this.preview.stop();
     this.setGrab(null);
   }
   back() {
@@ -111,6 +110,7 @@ export class Settings {
     let last = '';
     const has = !['timing', 'keys', 'spec'].includes(this.page);
     this.$('#setview').hidden = !has;
+    this.preview.visible = has;
     this.root.classList.toggle('viewing', has);
     this.$('#setnav').innerHTML = Object.entries(this.PAGES)
       .map(
@@ -572,114 +572,16 @@ export class Settings {
     );
   }
 
-  // ----- preview: the real stage, playing a short loop by itself -----
+  // shows the settings as they are now on the preview
   demo() {
-    const s = this.stage,
-      n = this.lanes,
-      db = this.db;
-    this.$('#setview .seg')
-      .querySelectorAll('button')
-      .forEach((b) => b.setAttribute('aria-pressed', +b.dataset.n === n));
-    if (this.$('#setview').hidden) return;
-    const spb = 0.5,
-      notes = (
-        n === 5
-          ? '0 1 2 3 4 3 2h . . . 0+2 . 1 2 3 4 . 3 1 . 4h . . . 1+3 . 2 0'
-          : '0 1 2 1 0 2 1h . . . 0+2 . 1 2 0 1 . 2 1 . 0h . . . 0+1 . 2 1'
-      )
-        .split(' ')
-        .flatMap((x, i) =>
-          x === '.'
-            ? []
-            : x
-                .replace('h', '')
-                .split('+')
-                .map((l) => ({
-                  t: 1 + ((i * spb) / 2) * 1.5,
-                  b: i,
-                  lane: +l,
-                  len: x.includes('h') ? spb * 1.6 : 0,
-                  beats: 0,
-                  sec: 0,
-                  star: i > 11 && i < 20 ? 0 : -1,
-                })),
-        );
-    if (this.made !== n) {
-      this.made = n;
-      this.notes = notes;
-      this.len = notes.at(-1).t + 1.6;
-      this.t = 0;
-      s.n = n;
-      s.press.fill(0);
-      s.song = {
-        color: '#a3122f',
-        length: 1e9,
-        beats: Array.from({ length: 60 }, (_, i) => ({ t: i * spb, bar: i % 4 === 0 })),
-        sections: [{ t: 0, end: 1e9, spb, bpb: 4, lead: null, name: '' }],
-      };
-      s.band = { duck() {}, swell() {}, clank() {}, stop() {} };
-      Object.assign(s, {
-        score: 0,
-        streak: 0,
-        best: 0,
-        hits: 0,
-        sharp: 0,
-        meter: 0.7,
-        star: 0.25,
-        power_: false,
-        sec: 0,
-        fx: [],
-        pops: [],
-        errs: [],
-        shown: {},
-        over: false,
-        failed: false,
-      });
-      this.rewind();
+    for (const button of this.$('#setview .seg').querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', +button.dataset.n === this.lanes);
     }
-    s.song.color = this.app.color();
-    s.opt = { ...db.set, bot: true, fail: false };
-    s.look = null;
-    s.skin(db.look, n);
-    s.size();
-    if (s.w && !this.moving()) s.draw(2.2, 0);
-  }
-  rewind() {
-    const s = this.stage;
-    this.t = 0;
-    s.notes = this.notes.map((n) => ({ ...n, done: 0 }));
-    s.head = 0;
-    s.holds = Array(5).fill(null);
-    const c = s.notes.filter((n) => n.star === 0).length;
-    s.phr = [{ n: c, hit: 0, lost: false }];
-  }
-  moving() {
-    return !this.stage.calm;
-  }
-  run() {
-    cancelAnimationFrame(this.raf);
-    let prev = performance.now(),
-      hits = 0;
-    const f = (now) => {
-      this.raf = requestAnimationFrame(f);
-      const dt = Math.min(0.05, (now - prev) / 1000),
-        s = this.stage;
-      prev = now;
-      if (this.$('#setview').hidden || !s.w || !s.song) return;
-      if (!this.moving()) {
-        if (now % 500 < 20) s.draw(2.2, 0);
-        return;
-      }
-      this.t += dt;
-      if (this.t > this.len) this.rewind();
-      s.step(this.t, dt);
-      if (s.hits !== hits) {
-        hits = s.hits;
-        const l = s.notes.findLast?.((x) => x.done === 1);
-        if (l && hits % 7 === 0 && s.look.labels.timing) s.pop('Early', l.lane, '#fffc', 0.4);
-      }
-      s.draw(this.t, dt);
-    };
-    this.raf = requestAnimationFrame(f);
+    this.preview.show({
+      look: this.db.look,
+      settings: this.db.set,
+      lanes: this.lanes,
+      songColor: this.app.color(),
+    });
   }
 }

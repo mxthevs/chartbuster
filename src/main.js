@@ -7,7 +7,9 @@ import { keyLabel, repairKeys } from './config/keys.js';
 import { repairLook } from './config/look.js';
 import { Settings } from './screens/settings/settings.js';
 import { BLANK, SETLIST, rollSong } from './songs/setlist.js';
-import { LANES, Stage, shade } from './screens/play/play.js';
+import { LANE_COLORS, shade } from './render/color.js';
+import { paintNotes } from './render/note-sprites.js';
+import { Stage } from './screens/play/play.js';
 import { Strum } from './strum/strum.js';
 
 const $ = (id) => document.getElementById(id),
@@ -177,7 +179,7 @@ function poster(c, kind, id) {
       <path d="${b}" fill="url(#g${id})"/><g clip-path="url(#c${id})"><path d="M150 100H320V460H120Z" fill="${c}" opacity=".2"/><path d="M40 410Q150 370 260 410V460H40Z" fill="${c}" opacity=".28"/></g><path d="${b}" fill="none" stroke="#1a0d0f" stroke-width="5"/><path d="${b}" fill="none" stroke="#fff" stroke-width="2" opacity=".8" clip-path="url(#c${id})"/>
       <path d="M131-140h38v392h-38z" fill="#1a0d0f"/><path d="M134-140h32v389h-32z" fill="#5a3522"/><path d="M155-140h11v389h-11z" fill="#3f2316"/>${frets}
       ${[164, 122, 80, 38].map((y) => `<circle cx="150" cy="${y - 5}" r="4" fill="#f3ead8"/>`).join('')}
-      <rect x="124" y="268" width="52" height="19" rx="4" fill="#1a0d0f"/><rect x="124" y="300" width="52" height="19" rx="4" fill="#1a0d0f"/>${LANES.slice(
+      <rect x="124" y="268" width="52" height="19" rx="4" fill="#1a0d0f"/><rect x="124" y="300" width="52" height="19" rx="4" fill="#1a0d0f"/>${LANE_COLORS.slice(
         0,
         3,
       )
@@ -261,6 +263,7 @@ $('level').onclick = (e) => {
 };
 
 // ----- playing -----
+const shown = { score: -1, streak: '' }; // the page is changed only when these do
 const stage = new Stage($('stage'), {
   section: (name) => {
     if (!DB.look.labels.sections) return;
@@ -270,19 +273,19 @@ const stage = new Stage($('stage'), {
     void b.offsetWidth;
     b.classList.add('on');
   },
-  hud: (s, p) => {
-    const n = Math.round(s.score);
-    if (s.shown.n !== n) $('score').textContent = (s.shown.n = n).toLocaleString();
-    const k = s.power_
+  hud: (run, p) => {
+    const n = Math.round(run.score);
+    if (shown.score !== n) $('score').textContent = (shown.score = n).toLocaleString();
+    const k = run.powered
       ? 'Star power on'
-      : s.star >= 0.5
-        ? s.kb
-          ? `Press ${keyLabel(s.opt.keys.star)} for star power`
+      : run.starReady
+        ? stage.keyboard
+          ? `Press ${keyLabel(DB.set.keys.star)} for star power`
           : 'Tap up here for star power'
-        : s.streak >= 5
-          ? s.streak + ' in a row'
+        : run.streak >= 5
+          ? run.streak + ' in a row'
           : '';
-    if (s.shown.k !== k) $('streak').textContent = s.shown.k = k;
+    if (shown.streak !== k) $('streak').textContent = shown.streak = k;
     $('prog').firstChild.style.transform = `scaleX(${p})`;
   },
   finish: (r) => results(r),
@@ -296,12 +299,11 @@ function perform(s, back) {
   const set = DB.set;
   $('paused').hidden = true;
   $('count').textContent = '';
-  $('streak').textContent = '';
+  $('streak').textContent = shown.streak = '';
   $('banner').classList.remove('on');
   document.body.style.setProperty('--c', color(cur));
   show('play');
-  stage.look = DB.look;
-  stage.start(Strum.compile(cur.src, { rate: set.rate / 100 }), DB.level, set);
+  stage.start(Strum.compile(cur.src, { rate: set.rate / 100 }), DB.level, set, DB.look);
 }
 const pause = () => {
   if (screen === 'play' && !counting && stage.pause()) $('paused').hidden = false;
@@ -345,7 +347,7 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 addEventListener('blur', () => {
-  if (stage.kb) pause();
+  if (stage.keyboard) pause();
 }); // keys stop arriving once the page loses focus
 addEventListener('keydown', (e) => {
   if (e.repeat && e.code === 'Enter') return e.preventDefault();
@@ -755,8 +757,7 @@ const calibrate = (back) => {
   calFrom = back;
   hush();
   show('calib');
-  stage.skin(DB.look, 3);
-  calib.art = stage.gems[0];
+  calib.art = paintNotes({ look: DB.look, lanes: 3, keys: DB.set.keys, keyboard: stage.keyboard }).plain[0];
   calib.col = DB.look.lanes.three[0];
   calib.open(DB.set);
 };

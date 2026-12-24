@@ -56,7 +56,7 @@ test('text in a song that works stays text on every screen', async () => {
   await page.evaluate(() => {
     const s = __t.stage;
     s.stop();
-    s.on.finish(s.summary(1));
+    s.hooks.finish(summarize(s.run, 1));
   });
   assert.equal(await text(page, 'rtitle'), 'T' + BAD);
   assert.ok((await text(page, 'rsub')).includes('A' + BAD));

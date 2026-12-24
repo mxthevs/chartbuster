@@ -5,11 +5,22 @@
 import { Band } from '../../audio/band.js';
 import { audioTime, outputDelay } from '../../audio/clock.js';
 import { startAudio } from '../../audio/context.js';
-import { LANES, RULES, shade } from '../play/play.js';
+import { LANE_COLORS, shade } from '../../render/color.js';
+import { fillBand, NOTE_TRAVEL, perspective } from '../../render/perspective.js';
 
 export class Calibrator {
   constructor(root, done) {
-    Object.assign(this, { root, done, art: null, col: LANES[0], phase: 'off', BEAT: 0.6, WARM: 4, TAPS: 16, COUNT: 3 });
+    Object.assign(this, {
+      root,
+      done,
+      art: null,
+      col: LANE_COLORS[0],
+      phase: 'off',
+      BEAT: 0.6,
+      WARM: 4,
+      TAPS: 16,
+      COUNT: 3,
+    });
     root.innerHTML = `<header class="col"><h2>Timing</h2><button id="calx">Cancel</button></header>
       <div class="cstage"><canvas aria-hidden="true"></canvas><div class="cnum" aria-live="assertive"></div></div>
       <footer><div class="col"><h3 id="calh" tabindex="-1"></h3><p id="calp"></p><div id="calview"></div><div id="calbtn"></div></div></footer>`;
@@ -416,27 +427,12 @@ export class Calibrator {
     // one lane, drawn with the stage's own perspective and note speed
     const { w, h } = this.fit(),
       g = this.g,
-      look = RULES.look / this.set.speed,
+      look = NOTE_TRAVEL / this.set.speed,
       sy = h * 0.82,
-      top = h * 0.04,
-      f = 1 / (1 + RULES.tail),
-      vy = (top - sy * f) / (1 - f),
       hw = Math.min(w * 0.26, h * 0.24, 110),
-      at = (d) => {
-        const s = 1 / (1 + RULES.tail * d);
-        return { s, y: vy + (sy - vy) * s };
-      },
-      far = at(1),
-      near = { y: h, s: (h - vy) / (sy - vy) },
-      cx = w / 2;
-    const quad = (a, b, x0, x1) => {
-      g.beginPath();
-      g.moveTo(cx + x0 * hw * a.s, a.y);
-      g.lineTo(cx + x1 * hw * a.s, a.y);
-      g.lineTo(cx + x1 * hw * b.s, b.y);
-      g.lineTo(cx + x0 * hw * b.s, b.y);
-      g.fill();
-    };
+      cx = w / 2,
+      { at, far, near } = perspective(h * 0.04, sy, h, 2.4);
+    const quad = (a, b, x0, x1) => fillBand(g, { center: cx, half: hw }, a, b, x0, x1);
     g.fillStyle = '#2b1a12';
     quad(far, near, -1, 1);
     if (this.flash > 0) {
@@ -461,7 +457,7 @@ export class Calibrator {
     for (const p of list) {
       g.globalAlpha = 0.5;
       g.fillStyle = '#d9d2c4';
-      g.fillRect(cx - hw * p.s, p.y - 1.5 * p.s, hw * 2 * p.s, 3 * p.s);
+      g.fillRect(cx - hw * p.scale, p.y - 1.5 * p.scale, hw * 2 * p.scale, 3 * p.scale);
     }
     g.globalAlpha = 1;
     const R = hw * 0.8,
@@ -479,7 +475,7 @@ export class Calibrator {
     E(sy + (on ? 2 : -5), 0.46, on ? '#fff' : '#1a1216');
     for (const p of list.reverse()) {
       if (p.y < h + 20) {
-        const W = hw * 1.75 * p.s;
+        const W = hw * 1.75 * p.scale;
         g.drawImage(this.art, cx - W / 2, p.y - W * 0.34, W, W * 0.625);
       }
     }

@@ -14,19 +14,8 @@
     "complexity": {
       "count": 3
     },
-    "game/imports": {
-      "count": 1
-    },
     "max-lines-per-function": {
       "count": 1
-    }
-  },
-  "src/screens/play/play.js": {
-    "complexity": {
-      "count": 6
-    },
-    "max-lines-per-function": {
-      "count": 3
     }
   },
   "src/screens/settings/color-picker.js": {
@@ -42,13 +31,10 @@
       "count": 20
     },
     "complexity": {
-      "count": 4
-    },
-    "game/imports": {
-      "count": 1
+      "count": 3
     },
     "max-lines-per-function": {
-      "count": 3
+      "count": 2
     }
   },
   "src/songs/setlist.js": {

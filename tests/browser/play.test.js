@@ -16,28 +16,30 @@ test('taps on a phone-sized screen hit every note', async () => {
     () =>
       new Promise((done) => {
         const s = __t.stage,
+          { notes } = s.run,
+          { height } = s.highway.view,
           seen = new Set();
         let id = 10;
         const frame = () => {
           const t = s.time();
-          s.notes.forEach((n, i) => {
+          notes.forEach((n, i) => {
             if (seen.has(i) || n.t > t + 0.008) return;
             seen.add(i);
             const at = {
               pointerId: id++,
               pointerType: 'touch',
-              clientX: s.X(n.lane, 1),
-              clientY: s.h * 0.9,
+              clientX: laneX(s.highway.view, n.lane),
+              clientY: height * 0.9,
               bubbles: true,
               cancelable: true,
             };
-            s.cv.dispatchEvent(new PointerEvent('pointerdown', at));
-            setTimeout(() => s.cv.dispatchEvent(new PointerEvent('pointerup', at)), Math.max(50, n.len * 1000));
+            s.canvas.dispatchEvent(new PointerEvent('pointerdown', at));
+            setTimeout(() => s.canvas.dispatchEvent(new PointerEvent('pointerup', at)), Math.max(50, n.len * 1000));
           });
           if (t < 12) return requestAnimationFrame(frame);
           done({
-            due: s.notes.filter((n) => n.t < s.time() - 0.11).length,
-            missed: s.notes.filter((n) => n.done === 2).length,
+            due: notes.filter((n) => n.t < s.time() - 0.11).length,
+            missed: notes.filter((n) => n.result === 'missed').length,
           });
         };
         frame();
@@ -54,25 +56,31 @@ test('the rules for early, late, stray and double taps', async () => {
     const s = __t.stage,
       out = {};
     document.getElementById('go').click();
-    cancelAnimationFrame(s.raf);
+    cancelAnimationFrame(s.frame);
+    const { run, highway } = s;
     let now = 0,
       scratches = 0;
     s.time = () => now;
     s.band.clank = () => scratches++;
     const tap = (t, lane) => {
       now = t;
-      s.step(t, 0);
+      run.advance(t, 0);
       s.tap(lane, 0);
     };
-    const state = () => ({ hits: s.hits, extra: { ...s.extra }, scratches, says: s.pops.at(-1)?.text });
-    s.notes = [
+    const state = () => ({
+      hits: run.hits,
+      extra: { ...run.strays },
+      scratches,
+      says: highway.effects.words.at(-1)?.text,
+    });
+    const notes = [
       [2, 0, 0],
       [4, 1, 0],
       [6, 2, 1.5],
       [9, 0, 0],
       [9.176, 0, 0],
     ].map(([t, lane, len]) => ({ t, b: 0, lane, len, beats: 0, sec: 0, star: -1 }));
-    s.head = 0;
+    run.rewind(notes);
     tap(1.85, 0);
     out.early = state();
     tap(2, 0);
@@ -86,13 +94,13 @@ test('the rules for early, late, stray and double taps', async () => {
     out.flurry = state();
     tap(6, 2);
     now = 6.02;
-    s.lift(2);
+    s.release(2);
     tap(6.035, 2);
-    out.holdKept = !s.holds[2].idle;
-    const before = s.hits;
+    out.holdKept = !run.holds[2].dropped;
+    const before = run.hits;
     tap(9, 0);
     tap(9.176, 0);
-    out.fastRepeat = s.hits - before;
+    out.fastRepeat = run.hits - before;
     return out;
   });
   assert.match(r.early.says, /early/i);
@@ -150,7 +158,7 @@ test('thunder: a crack for a finished star phrase, a long roll for star power', 
     const s = __t.stage,
       heard = [];
     document.getElementById('go').click();
-    cancelAnimationFrame(s.raf);
+    cancelAnimationFrame(s.frame);
     let now = 0;
     s.time = () => now;
     const thunder = s.band.thunder;
@@ -158,20 +166,17 @@ test('thunder: a crack for a finished star phrase, a long roll for star power', 
       heard.push(big);
       return thunder.call(this, big);
     };
-    s.notes = [2, 3, 4, 5].map((t, i) => ({ t, b: 0, lane: 0, len: 0, beats: 0, sec: 0, star: i >> 1 }));
-    s.phr = [
-      { n: 2, hit: 0 },
-      { n: 2, hit: 0 },
-    ];
-    s.head = 0;
+    const { run } = s;
+    const notes = [2, 3, 4, 5].map((t, i) => ({ t, b: 0, lane: 0, len: 0, beats: 0, sec: 0, star: i >> 1 }));
+    run.rewind(notes);
     for (const t of [2, 3, 4, 5]) {
       now = t;
-      s.step(t, 0);
+      run.advance(t, 0);
       s.tap(0, 0);
     }
     const phrases = heard.splice(0);
-    s.power();
-    s.power();
+    s.startPower();
+    s.startPower();
     return { phrases, power: heard };
   });
   assert.deepEqual(r, { phrases: [false, false], power: [true] });
