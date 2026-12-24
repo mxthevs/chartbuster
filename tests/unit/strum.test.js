@@ -83,6 +83,15 @@ test('a loop that cannot reach its end is an error, even with nothing in it', ()
   assert.equal(Strum.compile(`${HEAD}for i in 3..1 { }\nfor i in 0..500 { }\nfor i in 0.5..2 { }${end}`).events.length, 1);
 });
 
+test('an instrument or a volume needs a number that sound can use', () => {
+  const huge = '9'.repeat(400), end = '\nriff a on g {1}\nsection "s" {\nplay a\n}';
+  for (const option of ['vol', 'pan', 'drive', 'tone', 'verb']) for (const value of ['abs()', huge, `0 - ${huge}`, '1' + '0'.repeat(35)]) {
+    fails(`inst g = guitar ${option} ${value}${end}`, 1, new RegExp(`“${option}” is not a number the game can use`));
+  }
+  fails(`${HEAD}riff a on g {1}\nsection "s" {\nplay a vol abs()\n}`, 5, /“vol” is not a number the game can use/);
+  assert.equal(Strum.compile(`inst g = guitar vol 5 pan -3 drive 40${end}`).insts.g.vol, 5); // too much, but it has always worked
+});
+
 test('names from JavaScript are ordinary names', () => {
   const s = Strum.compile('inst constructor = guitar\nriff toString on constructor {1}\nsection "x" { play toString }');
   assert.equal(s.events.length, 1);

@@ -22,6 +22,7 @@ const Strum = (() => {
     cells: 400000, // steps read out of riffs, rests and holds included, plus the notes stacked in them
     math: 1000000, // parts of expressions worked out
     token: 1000, // characters in one step of a riff
+    level: 1e30, // of a volume or another sound option: far beyond any use, and still a number the browser's sound accepts
     nest: 200, // brackets, blocks and else-ifs inside each other in the source
     depth: 500 }; // the same while the song runs, where definitions add up, and the terms of one long sum
 
@@ -200,6 +201,8 @@ const Strum = (() => {
     const range = (v, lo, hi, what, line) => { if (!(v >= lo && v <= hi)) bad(`${what} must be from ${lo} to ${hi}, not ${v}`, line); return v; };
     const evalOpts = (o, env) => Object.fromEntries(Object.entries(o).map(([k, e]) => [k, ev(e, env)]));
 
+    const usable = (v, what, line) => { if (!(Math.abs(v) < LIMITS.level)) bad(`“${what}” is not a number the game can use`, line); return v; };
+
     const degMidi = (deg, base) => { const sc = SCALES[S.mode], n = sc.length, d = deg - 1; return base + sc[((d % n) + n) % n] + 12 * Math.floor(d / n); };
     const baseOf = kind => { const lo = KINDS[kind]; return lo + ((S.pc - lo) % 12 + 12) % 12; };
 
@@ -251,7 +254,7 @@ const Strum = (() => {
           case 'beats': S.beats = Math.floor(range(ev(s.e, env), 2, 12, 'beats', s.line)); break;
           case 'swing': S.swing = range(ev(s.e, env), 0, .5, 'swing', s.line); break;
           case 'key': S.pc = s.pc; S.mode = s.mode; if (!song.sections.length) song.key = s.label; break;
-          case 'inst': song.insts[s.name] = { kind:s.kind, ...evalOpts(s.o, env) }; break;
+          case 'inst': { const o = evalOpts(s.o, env); for (const k in o) usable(o[k], k, s.line); song.insts[s.name] = { kind:s.kind, ...o }; break; }
           case 'riff': case 'gen': { const I = Object.hasOwn(song.insts, s.on) && song.insts[s.on]; if (!I) bad(`There is no instrument called “${s.on}”`, s.line);
             pats[s.name] = { on:s.on, bars:s.bars || generate(evalOpts(s.o, env), I.kind, s.line) }; break; }
           case 'let': { const v = ev(s.e, env); let t = env; for (let q = env; q; q = q.up) if (s.name in q.vars) { t = q; break; } t.vars[s.name] = v; break; }
@@ -267,7 +270,7 @@ const Strum = (() => {
           case 'section': section(s, env); break;
           case 'play': S.sec.layers.push(s.segs.map(g => { const P = Object.hasOwn(pats, g.name) && pats[g.name]; if (!P) { if (!Object.hasOwn(song.insts, g.name)) bad(`There is no riff called “${g.name}”`, g.line); const r = Object.keys(pats).find(k => pats[k].on === g.name); bad(`“${g.name}” is an instrument, not a riff. ` + (r ? `Try “play ${r}”` : `Write a riff on ${g.name} first`), g.line); }
             const o = { P, line:g.line, up:0, oct:0, vol:1, speed:1, rev:g.rev, x:Math.floor(range(g.x ? ev(g.x, env) : 1, 1, 64, 'x', g.line)) };
-            for (const [m, e] of g.mods) { const v = ev(e, env); if (m === 'fast' || m === 'slow') { range(v, .125, 8, m, g.line); o.speed *= m === 'fast' ? v : 1 / v; } else o[m] = v; }
+            for (const [m, e] of g.mods) { const v = ev(e, env); if (m === 'fast' || m === 'slow') { range(v, .125, 8, m, g.line); o.speed *= m === 'fast' ? v : 1 / v; } else o[m] = m === 'vol' ? usable(v, m, g.line) : v; }
             return o; })); break;
           case 'chart': if (s.bars) S.sec.hand = { bars:s.bars, line:s.line };
             else { if (s.from !== 'none' && !Object.hasOwn(song.insts, s.from)) bad(Object.hasOwn(pats, s.from) ? `“${s.from}” is a riff, not an instrument. Try “chart ${pats[s.from].on}”` : `There is no instrument called “${s.from}”`, s.line); S.sec.from = s.from; S.sec.density = s.density ? range(ev(s.density, env), 0, 1, 'density', s.line) : 1; } break;
