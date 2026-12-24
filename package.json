@@ -14,8 +14,9 @@
     "test": "node --test \"tests/unit/*.test.js\"",
     "test:browser": "node --test \"tests/browser/*.test.js\"",
     "test:all": "node --test \"tests/**/*.test.js\"",
-    "check": "prettier --check . && eslint . && node --test \"tests/**/*.test.js\"",
+    "check": "prettier --check . && eslint . && tsc && node --test \"tests/**/*.test.js\"",
     "lint": "eslint .",
+    "types": "tsc",
     "format": "prettier --write .",
     "screenshots": "node tests/screenshots.js",
     "snapshot": "node tests/update-snapshots.js",
@@ -28,6 +29,7 @@
     "globals": "17.15.1",
     "playwright": "1.63.0",
     "prettier": "3.10.3",
-    "prettier-plugin-jsdoc": "1.8.1"
+    "prettier-plugin-jsdoc": "1.8.1",
+    "typescript": "7.1.2"
   }
 }

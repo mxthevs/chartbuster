@@ -1,0 +1,15 @@
+{
+  // Checks types only, and writes no files. A file is checked once it starts with // @ts-check
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": false,
+    "noEmit": true,
+    "strict": true,
+    "target": "esnext",
+    "module": "nodenext",
+    "lib": ["esnext", "dom", "dom.iterable"],
+    "types": []
+  },
+  "include": ["*.js"],
+  "exclude": ["eslint.config.js"]
+}

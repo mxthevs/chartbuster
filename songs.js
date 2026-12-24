@@ -1,3 +1,4 @@
+// @ts-check
 // The songs in SETLIST are licensed under CC BY 4.0, with credits in SONGS.md.
 // The rest of this file is code, under the MIT license.
 // Built-in setlist (written in Strum) and the "roll a song" writer, which also outputs Strum.
@@ -1515,9 +1516,12 @@ section "The Fire Still Burns" {
   },
 ];
 
+/** @param {number} seed */
 export function rollSong(seed) {
   const r = Strum.rng(seed),
+    /** @type {<T>(a: T[]) => T} */
     pick = (a) => a[Math.floor(r() * a.length)],
+    /** @type {(a: number, b: number) => number} */
     n = (a, b) => a + Math.floor(r() * (b - a + 1));
   const style = pick([
     {
@@ -1587,7 +1591,7 @@ export function rollSong(seed) {
 title  "${title}"
 artist "Seed ${seed}"
 seed   ${seed}
-bpm    ${n(...style.bpm)}
+bpm    ${n(.../** @type {[number, number]} */ (style.bpm))}
 key    ${key} ${mode}
 color  "${pick(['#a3122f', '#0f5c8a', '#b8430b', '#1d5b4f', '#7a1f5c', '#7a5200'])}"
 
