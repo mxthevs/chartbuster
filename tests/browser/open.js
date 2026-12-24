@@ -15,9 +15,11 @@ async function open({ saved, savedAs = 'chartbuster', ...context } = {}) {
     if (!source.includes(MARK)) throw new Error('tests/browser/open.js can no longer find its place in app.js');
     return route.fulfill({ contentType: 'text/javascript', body: source.replace(MARK, `  window.__t = { stage, DB, settings, calib, results };\n${MARK}`) });
   });
-  await ctx.route(/^https?:/, route => route.abort()); // web fonts: not needed, and no network in tests
+  const outside = []; // the game must work without a network: anything it asks for is refused, and listed here
+  await ctx.route(/^https?:/, route => { outside.push(route.request().url()); return route.abort(); });
   const page = await ctx.newPage();
   page.errors = [];
+  page.outside = outside;
   page.on('pageerror', e => page.errors.push(e.message));
   await page.goto(pathToFileURL(path.join(root, 'index.html')).href);
   await page.waitForFunction(() => window.__t);
