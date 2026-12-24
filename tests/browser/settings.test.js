@@ -31,7 +31,8 @@ test('a config changes the game, and a bad one does not', async () => {
   const page = await settings('file');
   await page.fill(
     '#ftext',
-    '{"chartbuster":1,"look":{"lanes":{"three":["#000001","#000002","#000003"]}},"keys":{"three":["q","w","e"],"five":["q","w","e","r","t"],"star":"ArrowUp"}}',
+    '{"chartbuster":1,"look":{"lanes":{"three":["#000001","#000002","#000003"]}},' +
+      '"keys":{"three":["q","w","e"],"five":["q","w","e","r","t"],"star":"ArrowUp"}}',
   );
   const now = () => page.evaluate(() => [__t.DB.look.lanes.three[0], __t.DB.set.keys[3].join('')]);
   assert.deepEqual(await now(), ['#000001', 'qwe']);

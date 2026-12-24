@@ -1,4 +1,5 @@
-// The songs in SETLIST are licensed under CC BY 4.0, with credits in SONGS.md. The rest of this file is code, under the MIT license.
+// The songs in SETLIST are licensed under CC BY 4.0, with credits in SONGS.md.
+// The rest of this file is code, under the MIT license.
 // Built-in setlist (written in Strum) and the "roll a song" writer, which also outputs Strum.
 const SETLIST = [
   {
