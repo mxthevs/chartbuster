@@ -10,7 +10,14 @@ async function open({ saved, savedAs = 'chartbuster', ...context } = {}) {
   // the names that the tests use inside the page. A module that is imported twice is the same one both times
   await ctx.addInitScript(() => {
     addEventListener('DOMContentLoaded', async () => {
-      const files = ['strum/strum', 'songs/setlist', 'audio/band', 'config/fields', 'screens/calibrator/calibrator'];
+      const files = [
+        'strum/strum',
+        'songs/setlist',
+        'audio/band',
+        'audio/context',
+        'config/fields',
+        'screens/calibrator/calibrator',
+      ];
       for (const module of await Promise.all(files.map((file) => import(`/src/${file}.js`))))
         Object.assign(window, module);
       window.__t = await import('/src/main.js');

@@ -1,5 +1,7 @@
 // Screens: setlist, stage, results, editor, settings.
-import { Sound } from './audio/band.js';
+import { Band } from './audio/band.js';
+import { audioTime, outputDelay } from './audio/clock.js';
+import { audioContext, startAudio } from './audio/context.js';
 import { Calibrator } from './screens/calibrator/calibrator.js';
 import { keyLabel, repairKeys } from './config/keys.js';
 import { repairLook } from './config/look.js';
@@ -290,7 +292,7 @@ function perform(s, back) {
   from = back;
   cur = meta(s);
   if (!cur.song) return;
-  Sound.unlock();
+  startAudio();
   const set = DB.set;
   $('paused').hidden = true;
   $('count').textContent = '';
@@ -307,7 +309,7 @@ const pause = () => {
 let counting = false;
 const leaveStage = () => {
   stage.stop();
-  Sound.ctx.resume();
+  audioContext().resume();
   if (from === 'edit') openEdit(cur);
   else {
     show('menu');
@@ -610,12 +612,12 @@ function hush() {
 }
 function hear(at) {
   hush();
-  Sound.unlock();
-  const L = (listen = { band: new Sound.Band(song), t: at });
+  startAudio();
+  const L = (listen = { band: new Band(song), t: at });
   L.band.start(at);
   $('listen').textContent = 'Stop';
   const go = () => {
-    L.t = Sound.clock() - L.band.zero - Sound.lag() - (DB.set.offset - DB.set.video) / 1000;
+    L.t = audioTime() - L.band.zero - outputDelay() - (DB.set.offset - DB.set.video) / 1000;
     if (L.t > song.length + 1) return hush();
     map(Math.max(at, L.t));
     L.raf = requestAnimationFrame(go);

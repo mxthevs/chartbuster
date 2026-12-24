@@ -1,5 +1,7 @@
 // Stage: draws the highway and runs the rules of play. No menus in here.
-import { Sound } from '../../audio/band.js';
+import { Band } from '../../audio/band.js';
+import { audioTime, outputDelay } from '../../audio/clock.js';
+import { audioContext } from '../../audio/context.js';
 import { defaultKeys, keyLabel, keyName } from '../../config/keys.js';
 import { newLook } from '../../config/look.js';
 import { Strum } from '../../strum/strum.js';
@@ -432,7 +434,7 @@ export class Stage {
     this.keys.clear();
     this.size();
     this.max = this.perfect();
-    this.band = new Sound.Band(song);
+    this.band = new Band(song);
     const spb = song.sections[0].spb0,
       bpb = song.sections[0].bpb;
     this.lead = Math.max(2.2, spb * bpb);
@@ -449,7 +451,7 @@ export class Stage {
     return s || 1;
   }
   time(perf) {
-    return Sound.clock(perf) - this.band.zero - Sound.lag() - this.opt.offset / 1000;
+    return audioTime(perf) - this.band.zero - outputDelay() - this.opt.offset / 1000;
   }
   mult() {
     return Math.min(4, 1 + Math.floor(this.streak / 10)) * (this.power_ ? 2 : 1);
@@ -560,19 +562,21 @@ export class Stage {
   pause() {
     if (!this.live || this.pausing || this.over) return false;
     this.pausing = true;
-    Sound.ctx.suspend();
+    audioContext().suspend();
     cancelAnimationFrame(this.raf);
     this.down.clear();
     this.keys.clear();
     return true;
   }
   resume() {
-    Sound.ctx.resume().then(() => {
-      if (!this.live) return;
-      this.pausing = false;
-      this.prev = null;
-      this.loop();
-    });
+    audioContext()
+      .resume()
+      .then(() => {
+        if (!this.live) return;
+        this.pausing = false;
+        this.prev = null;
+        this.loop();
+      });
   }
   stop() {
     this.live = false;

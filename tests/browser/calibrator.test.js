@@ -34,9 +34,9 @@ test('it counts down, then measures sound and picture', async () => {
   await page.click('[data-p=timing]');
   await page.click('#cal');
   await page.evaluate(() => {
-    const tok = Sound.Band.prototype.tok;
+    const tok = Band.prototype.tok;
     window.__toks = [];
-    Sound.Band.prototype.tok = function (t) {
+    Band.prototype.tok = function (t) {
       __toks.push(t);
       return tok.call(this, t);
     };

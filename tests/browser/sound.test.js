@@ -15,23 +15,10 @@ async function studio() {
       const events = song.events
         .filter((e) => e.t >= start && e.t < start + seconds && (!only || e.inst === only))
         .map((e) => ({ ...e, t: e.t - start }));
-      // under another address, a module is a fresh copy: here one that has not made any sound yet
-      const { Sound: Snd } = await import(`/src/audio/band.js?copy=${Math.random()}`);
-      const Real = window.AudioContext;
-      let offline;
-      window.AudioContext = function () {
-        offline = new OfflineAudioContext(2, RATE * (seconds + 1), RATE);
-        offline.resume = () => Promise.resolve();
-        return offline;
-      };
-      try {
-        Snd.unlock();
-        const insts = only ? { [only]: { ...song.insts[only], verb: 0 } } : song.insts;
-        const band = new Snd.Band({ ...song, insts, events });
-        for (const e of events) band.play(e, e.t + 0.02);
-      } finally {
-        window.AudioContext = Real;
-      }
+      const offline = new OfflineAudioContext(2, RATE * (seconds + 1), RATE),
+        insts = only ? { [only]: { ...song.insts[only], verb: 0 } } : song.insts,
+        band = new Band({ ...song, insts, events }, createStudio(offline));
+      for (const e of events) band.play(e, e.t + 0.02);
       return { events, data: (await offline.startRendering()).getChannelData(0), RATE };
     };
   });
@@ -113,23 +100,10 @@ test('thunder is heard over the loudest music, without clipping', async () => {
       start = song.sections.find((s) => s.name === 'They Have You').t;
     const events = song.events.filter((e) => e.t >= start && e.t < start + 3).map((e) => ({ ...e, t: e.t - start }));
     const render = async (music, big) => {
-      // under another address, a module is a fresh copy: here one that has not made any sound yet
-      const { Sound: Snd } = await import(`/src/audio/band.js?copy=${Math.random()}`);
-      const Real = window.AudioContext;
-      let offline;
-      window.AudioContext = function () {
-        offline = new OfflineAudioContext(2, RATE * 3, RATE);
-        offline.resume = () => Promise.resolve();
-        return offline;
-      };
-      try {
-        Snd.unlock();
-        const band = new Snd.Band({ ...song, events: music ? events : [] });
-        if (music) for (const e of events) band.play(e, e.t + 0.02);
-        if (big !== undefined) band.thunder(big);
-      } finally {
-        window.AudioContext = Real;
-      }
+      const offline = new OfflineAudioContext(2, RATE * 3, RATE),
+        band = new Band({ ...song, events: music ? events : [] }, createStudio(offline));
+      if (music) for (const e of events) band.play(e, e.t + 0.02);
+      if (big !== undefined) band.thunder(big);
       const d = (await offline.startRendering()).getChannelData(0);
       const level = (a, b) => {
         let q = 0;

@@ -94,13 +94,13 @@ Every file may use the types in `types.js`. They are comments, so nothing is imp
 
 | File | What it does |
 |---|---|
-| `context.js` | Starts sound after a tap. Holds the audio context, the noise and the reverb |
+| `context.js` | Starts sound after a tap. Holds the studio: the audio context, and the noise, echo and strings that instruments share |
 | `clock.js` | The steady clock, and the delay of the sound output |
 | `strings.js` | The plucked string sound |
 | `instruments.js` | One entry for each instrument: its effects chain and how it plays a note |
 | `drums.js` | One entry for each drum |
 | `noises.js` | The short bursts and thumps that drums and effects are made of |
-| `effects.js` | Metronome, count-in, wrong note, star power |
+| `effects.js` | Metronome, countdown, wrong note, star power |
 | `band.js` | Plays the events of a song on time, and mutes the lead when the player misses |
 
 ### `game/`
@@ -178,7 +178,6 @@ Each of these still holds the work of several files. They are split one componen
 | File today | Holds |
 |---|---|
 | `songs/setlist.js` | `blank.js` and `random-song.js` too |
-| `audio/band.js` | All of `audio/` |
 | `screens/play/play.js` | All of `game/` and `render/`, and the input |
 | `screens/calibrator/calibrator.js` | The whole calibrator |
 | `screens/settings/settings.js` | All settings pages and the preview |

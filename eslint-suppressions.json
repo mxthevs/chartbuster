@@ -1,15 +1,4 @@
 {
-  "src/audio/band.js": {
-    "@stylistic/max-len": {
-      "count": 1
-    },
-    "complexity": {
-      "count": 3
-    },
-    "max-lines-per-function": {
-      "count": 2
-    }
-  },
   "src/main.js": {
     "@stylistic/max-len": {
       "count": 25

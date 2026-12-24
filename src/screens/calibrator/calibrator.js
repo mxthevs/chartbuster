@@ -2,7 +2,9 @@
 //   by ear: taps land at  sound delay + input delay    -> audio
 //   by eye: taps land at  picture delay + input delay  -> video
 // The stage judges taps `audio` ms late, and draws `audio - video` ms late, so notes land when you hear them.
-import { Sound } from '../../audio/band.js';
+import { Band } from '../../audio/band.js';
+import { audioTime, outputDelay } from '../../audio/clock.js';
+import { startAudio } from '../../audio/context.js';
 import { LANES, RULES, shade } from '../play/play.js';
 
 export class Calibrator {
@@ -124,18 +126,18 @@ export class Calibrator {
   // ----- running a test -----
   begin(phase) {
     this.halt();
-    Sound.unlock();
+    startAudio();
     this.phase = phase;
     this.taps = new Map();
     this.flash = 0;
     this.last = null;
     document.activeElement?.blur();
-    this.band = new Sound.Band({ events: [], insts: {} });
+    this.band = new Band({ events: [], insts: {} });
     this.band.start(0, this.COUNT);
     this.zero = performance.now() / 1000 + this.COUNT + 0.12; // the picture test needs no audio clock
     const beats = phase === 'sound' ? this.WARM + this.TAPS : phase === 'check' ? 200 : 0;
     for (let i = 0; i < beats; i++) this.band.tick(i * this.BEAT, i % 4 === 0);
-    const early = phase === 'picture' ? Sound.lag() : 0;
+    const early = phase === 'picture' ? outputDelay() : 0;
     for (let s = this.COUNT; s > 0; s--) this.band.tok(-s - early); // one for each number, and none on the first beat
     this.prev = performance.now();
     this.loop();
@@ -167,7 +169,7 @@ export class Calibrator {
   now(perf = performance.now()) {
     return this.phase === 'picture'
       ? perf / 1000 - this.zero
-      : Sound.clock(perf) - this.band.zero - Sound.lag() - (this.phase === 'check' ? this.audio / 1000 : 0);
+      : audioTime(perf) - this.band.zero - outputDelay() - (this.phase === 'check' ? this.audio / 1000 : 0);
   }
   tap(stamp) {
     const n = performance.now(),
