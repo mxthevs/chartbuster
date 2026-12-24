@@ -5,7 +5,7 @@ Needs Node 26, version 26.15.0 or newer, for its security fixes. `pnpm install` 
 | Command | What it checks | Needs | Time |
 |---|---|---|---|
 | `pnpm test` | Language, charts, config files, key bindings | Nothing to install | About 10 seconds |
-| `pnpm test:browser` | Taps, scoring, sound, settings, calibrator, in Chromium | `pnpm install`, then `pnpm exec playwright install chromium` | About 35 seconds |
+| `pnpm test:browser` | Taps, scoring, sound, settings, calibrator, and hostile songs and configs, in Chromium | `pnpm install`, then `pnpm exec playwright install chromium` | About 35 seconds |
 | `pnpm snapshot` | Nothing: it records how the built-in songs play now | Nothing to install | A few seconds |
 
 - **Snapshots.** `unit/songs.snapshot.json` holds a fingerprint of every built-in song and its four charts. If the test fails and you meant to change a song, run `pnpm snapshot` and review the diff. If you did not mean to, you have broken existing songs.
