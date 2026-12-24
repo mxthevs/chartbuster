@@ -20,7 +20,9 @@ const Strum = (() => {
   const LIMITS = { steps: 20000, events: 20000, seconds: 900,
     cells: 400000, // steps read out of riffs, rests and holds included, plus the notes stacked in them
     math: 1000000, // parts of expressions worked out
-    token: 1000 }; // characters in one step of a riff
+    token: 1000, // characters in one step of a riff
+    nest: 200, // brackets, blocks and else-ifs inside each other in the source
+    depth: 500 }; // the same while the song runs, where definitions add up, and the terms of one long sum
 
   class StrumError extends Error { constructor(msg, line) { super(msg); this.line = line; } }
   const rng = seed => { let a = (seed * 2654435761) >>> 0 || 1; return () => {
@@ -29,10 +31,11 @@ const Strum = (() => {
 
   // ---------- parser ----------
   function parse(src) {
-    let i = 0;
+    let i = 0, nest = 0;
     const breaks = []; for (let k = src.indexOf('\n'); k >= 0; k = src.indexOf('\n', k + 1)) breaks.push(k);
     const lineAt = p => { let lo = 0, hi = breaks.length; while (lo < hi) { const mid = (lo + hi) >> 1; if (breaks[mid] < p) lo = mid + 1; else hi = mid; } return lo + 1; }; // line breaks before p, plus one
     const fail = (msg, p = i) => { throw new StrumError(msg, lineAt(p)); };
+    const inside = read => { if (++nest > LIMITS.nest) fail('Too many things are nested inside each other here'); const r = read(); nest--; return r; };
     const ws = () => { for (;;) {
       while (i < src.length && /\s/.test(src[i])) i++;
       if (src[i] === '/' && src[i+1] === '/') { while (i < src.length && src[i] !== '\n') i++; } else return; } };
@@ -48,14 +51,14 @@ const Strum = (() => {
 
     const LEVELS = [['||'],['&&'],['==','!=','<=','>=','<','>'],['+','-'],['*','/','%']];
     function expr(l = 0) {
-      if (l === LEVELS.length) return unary();
+      if (l === LEVELS.length) return inside(unary);
       let a = expr(l + 1);
       for (;;) { ws(); const op = LEVELS[l].find(o => src.startsWith(o, i)); if (!op) return a;
         i += op.length; a = { op, a, b: expr(l + 1) }; }
     }
     function unary() {
-      if (eat('-')) return { op:'-', a:{ n:0 }, b:unary() };
-      if (is('!') && !is('!=')) { eat('!'); return { op:'!', a:unary() }; }
+      if (eat('-')) return { op:'-', a:{ n:0 }, b:inside(unary) };
+      if (is('!') && !is('!=')) { eat('!'); return { op:'!', a:inside(unary) }; }
       if (eat('(')) { const e = expr(); need(')', 'to close the bracket'); return e; }
       const num = at(/\d+(\.\d+)?|\.\d+/y); if (num) { i += num.length; return { n:+num }; }
       const p = i, w = peek(); if (!w) fail('Expected a number or a variable');
@@ -87,7 +90,7 @@ const Strum = (() => {
         if (tok.length > LIMITS.token) fail('This note is too long', p);
         if (tok === '\n') { if (stack.length === 1 && cur.length) { bars.push([]); stack[0] = bars[bars.length - 1]; } }
         else if (tok === '|') { if (stack.length > 1) fail('Close “]” before the bar line', p); bars.push([]); stack[0] = bars[bars.length - 1]; }
-        else if (tok === '[') { const g = { group:[] }; cur.push(g); stack.push(g.group); }
+        else if (tok === '[') { if (stack.length > LIMITS.nest) fail('Too many “[” are nested inside each other here', p); const g = { group:[] }; cur.push(g); stack.push(g.group); }
         else if (tok === ']') { if (stack.length < 2) fail('This “]” has no matching “[”', p); if (!cur.length) fail('Empty “[ ]”', p); stack.pop(); }
         else if (/^\??(\*\d+)?$/.test(tok) && cur.length && cur[cur.length-1].group) {
           const g = cur[cur.length-1]; if (tok[0] === '?') g.maybe = true;
@@ -117,7 +120,7 @@ const Strum = (() => {
       fail(`I can't read the note “${tok}”`, p);
     }
     const opts = allowed => { const o = {}; for (;;) { const w = peek(); if (!allowed.includes(w)) return o; const p = i; i += w.length; o[w] = value(w, p); } };
-    const block = why => { need('{', why); const out = []; while (!eat('}')) { ws(); if (i >= src.length) fail('A “{” is never closed'); out.push(stmt()); } return out; };
+    const block = why => { need('{', why); const out = []; while (!eat('}')) { ws(); if (i >= src.length) fail('A “{” is never closed'); out.push(inside(stmt)); } return out; };
 
     function stmt() {
       ws(); const p = i, w = peek(), line = lineAt(p);
@@ -154,7 +157,7 @@ const Strum = (() => {
         case 'for': { const name = ident('a variable name'); names.add(name); if (!word('in')) fail('Expected “in”, as in: for i in 1..4'); const a = expr(); need('..', 'between the two ends');
           return N({ name, a, b:expr(), body:block('after for') }); }
         case 'if': { const e = expr(), body = block('after if'); let other = null;
-          if (word('else')) other = peek() === 'if' ? [stmt()] : block('after else'); return N({ e, body, other }); }
+          if (word('else')) other = peek() === 'if' ? [inside(stmt)] : block('after else'); return N({ e, body, other }); }
         case 'def': { const name = ident('a name'); need('(', 'after the name'); return N({ name, params:args(() => { const n = ident('a parameter name'); names.add(n); return n; }), body:block('to start the definition') }); }
       }
       if (eat('(')) return { k:'call', name:w, args:args(expr), line };
@@ -168,10 +171,11 @@ const Strum = (() => {
     const ast = parse(src);
     const song = { title:'Untitled', artist:'You', color:'#a3122f', key:'E minor', bpm:120, events:[], sections:[], beats:[], insts:{}, hand:[], stars:[], length:0 };
     const S = { bpm:120, pc:4, mode:'minor', beats:4, swing:0, t:0, sec:null }, pats = {}, defs = {};
-    let rand = rng(1), budget = LIMITS.steps, cells = LIMITS.cells, math = LIMITS.math, line = 1, bpmSet = false, autoStar = true;
+    let rand = rng(1), budget = LIMITS.steps, cells = LIMITS.cells, math = LIMITS.math, line = 1, exprDepth = 0, runDepth = 0, bpmSet = false, autoStar = true;
     const bad = (m, l) => { throw new StrumError(m, l); };
 
-    const ev = (e, env) => {
+    const ev = (e, env) => { if (++exprDepth > LIMITS.depth) bad('This sum is too long. Split it with “let”', line); const v = work(e, env); exprDepth--; return v; };
+    const work = (e, env) => {
       if (--math < 0) bad('This song has too much to work out. Is a loop too long?', line);
       if (!e) return undefined;
       if ('n' in e) return e.n;
@@ -226,6 +230,7 @@ const Strum = (() => {
     }
 
     function run(list, env) {
+      if (++runDepth > LIMITS.depth) bad('Too many things are nested inside each other here', line);
       for (const s of list) {
         line = s.line;
         if (--budget < 0) bad('This song runs too many steps. Is a loop too long?', s.line);
@@ -263,6 +268,7 @@ const Strum = (() => {
           case 'star': S.sec.stars.push(s.a ? [ev(s.a, env), ev(s.b, env)] : [1, Infinity]); break;
         }
       }
+      runDepth--;
     }
 
     function section(s, env) {

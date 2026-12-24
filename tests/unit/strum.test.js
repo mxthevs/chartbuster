@@ -127,9 +127,27 @@ test('min and max take any number of values', () => {
   assert.equal(up(`max(${'2,'.repeat(200000)}7)`), 12);
 });
 
-// ---- Known problems. `todo` tests are allowed to fail: remove the flag with the fix. ----
 const nested = n => `${HEAD}riff a on g { ${'['.repeat(n)}1${']'.repeat(n)} }\nsection "s" { play a }`;
 
-test('very deep brackets give a StrumError, not a crash', { todo: 'RangeError today' }, () => {
+test('very deep brackets give a StrumError, not a crash', () => {
   fails(nested(20000), null, /./);
+});
+
+test('anything nested too deeply is a StrumError on the right line', () => {
+  const end = '\nriff a on g { 1 }\nsection "s" { play a }', many = 20000;
+  const value = (open, close) => fails(`${HEAD}let z = ${open.repeat(many)}1${close.repeat(many)}${end}`, 3, /nested/);
+  value('(', ')'); value('!', ''); value('- ', ''); value('abs(', ')');
+  fails(`${HEAD}${'repeat 1 { '.repeat(many)}${'} '.repeat(many)}${end}`, 3, /nested/);
+  fails(`${HEAD}if 0 { } ${'else if 0 { } '.repeat(many)}${end}`, 3, /nested/);
+  fails(`${HEAD}let z = 1${'+1'.repeat(many)}${end}`, 3, /sum is too long/);
+  fails(`${HEAD}def f(n) { ${'if 1 { '.repeat(150)}if n { f(n - 1) }${' }'.repeat(150)} }\nf(38)${end}`, 3, /nested/);
+});
+
+test('ordinary nesting is fine, and so is the most that is allowed', () => {
+  assert.equal(Strum.compile(nested(199)).events.length, 1);
+  const wrap = (open, body, close, n) => open.repeat(n) + body + close.repeat(n);
+  const deep = `${HEAD}riff a on g { 1 }
+    def f(n) { ${wrap('if 1 { ', `if n { f(n - 1) } else { let z = ${wrap('(', `1${'+1'.repeat(400)}`, ')', 40)} }`, ' }', 9)} }
+    f(38)\nsection "s" { play a }`;
+  assert.equal(Strum.compile(deep).events.length, 1);
 });
