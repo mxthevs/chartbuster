@@ -1,7 +1,7 @@
 // Songs and configs come from strangers. Whatever they contain must show up as text, never as part of the page.
-const { test, after } = require('node:test');
-const assert = require('node:assert/strict');
-const { open, close } = require('./open.js');
+import { test, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { open, close } from './open.js';
 after(close);
 
 // Closes an attribute and a text box, then adds an element. No spaces, so it is also one single "note".

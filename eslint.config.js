@@ -1,6 +1,6 @@
-const js = require('@eslint/js');
-const stylistic = require('@stylistic/eslint-plugin');
-const globals = require('globals');
+import js from '@eslint/js';
+import stylistic from '@stylistic/eslint-plugin';
+import globals from 'globals';
 
 // Until the source uses modules, these files share what they define through the page.
 const SHARED = {
@@ -18,12 +18,12 @@ const readonly = (names) => Object.fromEntries(names.map((name) => [name, 'reado
 
 // Existing code that breaks a rule is listed in eslint-suppressions.json. New code must follow them all.
 // When a fix makes an entry unnecessary, the linter asks to remove it: pnpm lint --prune-suppressions
-module.exports = [
+export default [
   { ignores: ['screenshots/'] },
   js.configs.recommended,
   {
     plugins: { '@stylistic': stylistic },
-    languageOptions: { sourceType: 'commonjs', globals: globals.node },
+    languageOptions: { globals: globals.node },
     rules: {
       complexity: ['error', 10],
       'max-lines-per-function': ['error', { max: 60, skipBlankLines: true, skipComments: true }],
@@ -52,7 +52,6 @@ module.exports = [
     files: ['songs.js', 'tests/**'],
     rules: { '@stylistic/max-len': ['error', { code: 120, ignoreTemplateLiterals: true }] },
   },
-  { files: ['tests/game.js'], languageOptions: { globals: readonly(['Strum', 'Keys']) } },
   {
     // Parts of these run inside the page, some with names of their own there
     files: ['tests/browser/*.js', 'tests/screenshots.js', 'tests/scenes.js'],

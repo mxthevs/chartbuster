@@ -1,11 +1,11 @@
 // Sound, rendered without speakers. This checks pitch and level; it cannot tell whether a song sounds good.
-const { test, after } = require('node:test');
-const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const { open, close } = require('./open.js');
+import { test, after } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { open, close } from './open.js';
 after(close);
-const source = fs.readFileSync(path.join(__dirname, '..', '..', 'audio.js'), 'utf8');
+const source = fs.readFileSync(path.join(import.meta.dirname, '..', '..', 'audio.js'), 'utf8');
 
 // Adds window.__render(songId, sectionName, seconds, instrument?) to the page.
 async function studio() {

@@ -4,7 +4,7 @@ const HEAD = 'strum 1\nseed 5\ninst g = guitar\ninst b = bass\ninst k = drums\n'
 const RIFFS = `${HEAD}riff a on g { 1 2 3 4  5 [6 7] 8 . | 5! ~ 3 1  [4 3] 2 1 ~ }\nriff low on b { 1*4 | 5,*4 }\nriff beat on k { k+h h s+h h  k k/t s+x o }\n`;
 const PLAIN = 'section "Plain" { play a  play low  play beat }';
 
-module.exports = {
+export default {
   'steps and marks': `${HEAD}riff a on g { 1p 2c 3m 4! 5pm! 6c! 1+5 1+3+5m | 1' 1'' 1, #4 b7 b3' E2 F#3 Bb4p | [1 2 [3 4]]*2 5*3 ~ . }\nsection "s" { play a }`,
   'steps that may be left out': `${HEAD}riff a on g { 1? 2? [3 4]? 5 6? ~ 7? 8 | [1 2]?*3 5/6/7 1+3/2+4 3/5p? . }\nriff d on k { k? s/t h? k+x }\nsection "s" x4 { play a  play d }`,
   'every drum': `${HEAD}riff d on k { k s h o x r t f | k+h s+o x+f [r r] t! h? k/s/f k+s+x }\nsection "s" x2 { play d }`,

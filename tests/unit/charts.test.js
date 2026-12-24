@@ -1,8 +1,9 @@
 // Turning music into notes to play.
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const { Strum, SETLIST, rollSong } = require('../game.js');
-const { fingerprints } = require('../songs.js');
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { Strum, SETLIST, rollSong } from '../game.js';
+import { fingerprints } from '../songs.js';
+import saved from './songs.snapshot.json' with { type: 'json' };
 
 const sources = [
   ...SETLIST.map((s) => [s.id, s.src]),
@@ -11,7 +12,7 @@ const sources = [
 
 test('built-in songs play and chart exactly as before', () => {
   // If this fails on purpose, run "pnpm snapshot" and review the diff.
-  assert.deepEqual(fingerprints(), require('./songs.snapshot.json'));
+  assert.deepEqual(fingerprints(), saved);
 });
 
 test('Easy and Medium use three lanes, Hard and Expert five', () => {

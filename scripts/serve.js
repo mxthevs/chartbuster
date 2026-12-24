@@ -1,10 +1,10 @@
 // A small web server for the game's own files. Browsers do not load modules from a page that is opened from disk.
 //   pnpm start
-const http = require('node:http');
-const fs = require('node:fs/promises');
-const path = require('node:path');
+import http from 'node:http';
+import fs from 'node:fs/promises';
+import path from 'node:path';
 
-const ROOT = path.join(__dirname, '..');
+const ROOT = path.join(import.meta.dirname, '..');
 // Always the same: browsers keep songs and scores per address, so on another port they would seem to be gone.
 const PORT = 7625;
 // Files of any other kind are not part of the game, and are not served.
@@ -57,5 +57,5 @@ async function main() {
   }
 }
 
-module.exports = { serve };
-if (require.main === module) main();
+export { serve };
+if (import.meta.main) main();

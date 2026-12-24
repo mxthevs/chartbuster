@@ -257,4 +257,4 @@ const calibrator = [
   },
 ];
 
-module.exports = { scenes: [...menu, ...play, ...looks, ...settings, ...editor, ...calibrator] };
+export const scenes = [...menu, ...play, ...looks, ...settings, ...editor, ...calibrator];

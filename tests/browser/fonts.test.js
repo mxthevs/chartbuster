@@ -1,7 +1,7 @@
 // The fonts come from the fonts folder, so playing needs no other website.
-const { test, after } = require('node:test');
-const assert = require('node:assert/strict');
-const { open, close } = require('./open.js');
+import { test, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { open, close } from './open.js';
 after(close);
 
 test('every font file loads, and nothing is fetched from the internet', async () => {

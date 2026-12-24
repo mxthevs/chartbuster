@@ -1,7 +1,7 @@
 // The config file format, version 1, and the key bindings it can carry.
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const { Look, Keys } = require('../game.js');
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { Look, Keys } from '../game.js';
 
 const fails = (source, line, pattern) =>
   assert.throws(

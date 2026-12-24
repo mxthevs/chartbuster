@@ -1,6 +1,6 @@
 // Shared by the snapshot test and its update script: a short fingerprint of how each built-in song plays and charts.
-const { createHash } = require('node:crypto');
-const { Strum, SETLIST } = require('./game.js');
+import { createHash } from 'node:crypto';
+import { Strum, SETLIST } from './game.js';
 
 // Round first, so a different processor's last decimal place is not reported as a change.
 const hash = (value) =>
@@ -19,4 +19,4 @@ function fingerprint(source) {
 }
 
 const fingerprints = () => Object.fromEntries(SETLIST.map((s) => [s.id, fingerprint(s.src)]));
-module.exports = { fingerprints };
+export { fingerprints };

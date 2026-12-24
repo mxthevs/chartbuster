@@ -3,15 +3,15 @@
 //   pnpm screenshots HEAD~3     the same, against an older commit
 //   pnpm screenshots HEAD menu  only the scenes with "menu" in their name
 // It writes the scenes that differ to screenshots/, with the changed pixels in red, and then exits with an error.
-const { chromium } = require('playwright');
-const { execFileSync } = require('node:child_process');
-const fs = require('node:fs');
-const os = require('node:os');
-const path = require('node:path');
-const { scenes } = require('./scenes.js');
+import { chromium } from 'playwright';
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { scenes } from './scenes.js';
 
 const [ref = 'HEAD', only = ''] = process.argv.slice(2);
-const root = path.join(__dirname, '..'),
+const root = path.join(import.meta.dirname, '..'),
   out = path.join(root, 'screenshots');
 const ORIGIN = 'http://localhost';
 const SIZES = {

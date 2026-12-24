@@ -1,7 +1,7 @@
 // A pretend player with a known delay goes through both timing tests. Takes about 35 seconds: it runs in real time.
-const { test, after } = require('node:test');
-const assert = require('node:assert/strict');
-const { open, close } = require('./open.js');
+import { test, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { open, close } from './open.js';
 after(close);
 
 // Taps `delay` ms after each true beat, with a little unevenness.

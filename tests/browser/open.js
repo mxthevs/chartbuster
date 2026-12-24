@@ -1,9 +1,9 @@
 // Opens the real game in Chromium. window.__t exposes the page's own objects, for tests only.
-const { chromium } = require('playwright');
-const fs = require('node:fs');
-const path = require('node:path');
-const { serve } = require('../../scripts/serve.js');
-const root = path.join(__dirname, '..', '..');
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+import path from 'node:path';
+import { serve } from '../../scripts/serve.js';
+const root = path.join(import.meta.dirname, '..', '..');
 const END = /}\s*$/; // of the block that all of app.js is in
 
 let browser, site;
@@ -49,4 +49,4 @@ const close = async () => {
   await browser?.close();
   site?.server.close();
 };
-module.exports = { open, close };
+export { open, close };

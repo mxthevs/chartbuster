@@ -1,7 +1,7 @@
 // The language: what compiles, what it means, and what the errors say.
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const { Strum, SETLIST, BLANK, rollSong } = require('../game.js');
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { Strum, SETLIST, BLANK, rollSong } from '../game.js';
 
 const HEAD = 'inst g = guitar\ninst k = drums\n';
 const song = (riff, head = HEAD, more = '') =>

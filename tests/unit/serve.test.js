@@ -1,8 +1,8 @@
 // The local server hands out the game, and nothing else on this computer.
-const { test, before, after } = require('node:test');
-const assert = require('node:assert/strict');
-const http = require('node:http');
-const { serve } = require('../../scripts/serve.js');
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import { serve } from '../../scripts/serve.js';
 
 let server, url;
 before(async () => ({ server, url } = await serve(0)));

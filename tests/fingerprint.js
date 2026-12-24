@@ -1,8 +1,8 @@
 // Fingerprints of songs beyond the built-in ones: rolled songs, and small ones that use the rest of the language.
 // Unlike songs.js, these cover everything the compiler returns, and ignore the order of the properties.
-const { createHash } = require('node:crypto');
-const { Strum, rollSong } = require('./game.js');
-const LANGUAGE_SONGS = require('./language-songs.js');
+import { createHash } from 'node:crypto';
+import { Strum, rollSong } from './game.js';
+import LANGUAGE_SONGS from './language-songs.js';
 
 const ROLLED = 1500,
   GROUP = 50;
@@ -53,4 +53,4 @@ const language = () =>
     ]),
   );
 
-module.exports = { rolled, language };
+export { rolled, language };
