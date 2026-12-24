@@ -1,0 +1,22 @@
+# Song credits and license
+
+The eight built-in songs, in the `SETLIST` part of `songs.js`, are copyright (c) 2026 Matheus Henrique. They are licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0). The full text is in [licenses/CC-BY-4.0.txt](licenses/CC-BY-4.0.txt).
+
+You may share and change them, also commercially, if you give credit, link to the license and say what you changed.
+
+| Song | Artist to credit |
+|---|---|
+| Gravel Crown | The Loading Docks |
+| Last Tram Shuffle | Marguerite & the Fares |
+| Paper Comet | Second Hand Summer |
+| Iron Weather | Seed No. 11 |
+| Layali Al Qamar | The Desert Roses |
+| Ode to Joy | Ludwig van Beethoven, arranged for Chartbuster |
+| In the Hall of the Mountain King | Edvard Grieg, arranged for Chartbuster |
+| The Ember and the Crown | Vigil of the Ninth Gate |
+
+For example: "Paper Comet" by Second Hand Summer, from Chartbuster by Matheus Henrique, CC BY 4.0.
+
+## Public domain music
+
+Beethoven's Ninth Symphony (1824) and Grieg's Peer Gynt (1875) are in the public domain, so anyone may use those tunes. The license covers only the arrangements made for Chartbuster.
