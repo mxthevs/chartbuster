@@ -266,10 +266,10 @@ class Stage {
     const g = b.getContext('2d');
     g.scale(this.d, this.d);
     const B = this.look.background,
-      { w, h, cx, top } = this,
+      { w, h } = this,
       c = B.color === 'song' ? this.song.color : B.color,
       u = Math.min(w, 620) / 390;
-    let q = g.createLinearGradient(0, 0, 0, h);
+    const q = g.createLinearGradient(0, 0, 0, h);
     q.addColorStop(0, shade(c, -0.45));
     q.addColorStop(0.27, shade(c, 0.12));
     q.addColorStop(0.5, shade(c, -0.35));
@@ -715,7 +715,6 @@ class Stage {
       const m = (lo + hi) >> 1;
       B[m].t < back ? (lo = m + 1) : (hi = m);
     }
-    let bar = 0;
     for (let i = lo; i < B.length; i++) {
       const d = (B[i].t - t) / look;
       if (d > 1) break;

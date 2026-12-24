@@ -257,7 +257,7 @@ const Strum = (() => {
       i++;
       const bars = [[]],
         stack = [bars[0]];
-      for (const m of text.matchAll(/\n|\||\[|\]|[^\s\[\]|]+/g)) {
+      for (const m of text.matchAll(/\n|\||\[|\]|[^\s[\]|]+/g)) {
         const tok = m[0],
           p = start + m.index,
           cur = stack[stack.length - 1];

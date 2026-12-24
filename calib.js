@@ -336,7 +336,7 @@ class Calibrator {
       if (this.testing() || this.phase === 'off') return;
       /Sound$/.test(this.phase) || (this.phase === 'retry' && !this.data.picture)
         ? this.amp()
-        : this.neck(-this.BEAT * 0.45, true);
+        : this.neck(-this.BEAT * 0.45);
     });
     this.idling.observe(this.cv);
   }
@@ -401,7 +401,7 @@ class Calibrator {
       g.globalAlpha = 1;
     }
   }
-  neck(t, still) {
+  neck(t) {
     // one lane, drawn with the stage's own perspective and note speed
     const { w, h } = this.fit(),
       g = this.g,

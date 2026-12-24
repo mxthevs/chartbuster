@@ -61,7 +61,6 @@
 
   let screen = 'menu',
     cur = null,
-    stage,
     from = 'menu',
     listen = null,
     settings = null;
@@ -257,7 +256,7 @@
   };
 
   // ----- playing -----
-  stage = new Stage($('stage'), {
+  const stage = new Stage($('stage'), {
     section: (name) => {
       if (!DB.look.labels.sections) return;
       const b = $('banner');

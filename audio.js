@@ -2,8 +2,8 @@
 const Sound = (() => {
   let ctx = null,
     noise = null,
-    hall = null,
-    strings = new Map();
+    hall = null;
+  const strings = new Map();
   const hz = (m) => 440 * 2 ** ((m - 69) / 12);
 
   function unlock() {
