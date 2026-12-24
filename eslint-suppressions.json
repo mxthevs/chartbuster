@@ -1,12 +1,4 @@
 {
-  "src/main.js": {
-    "@stylistic/max-len": {
-      "count": 25
-    },
-    "complexity": {
-      "count": 2
-    }
-  },
   "src/audio/band.js": {
     "@stylistic/max-len": {
       "count": 1
@@ -16,17 +8,6 @@
     },
     "max-lines-per-function": {
       "count": 2
-    }
-  },
-  "src/screens/calibrator/calibrator.js": {
-    "@stylistic/max-len": {
-      "count": 6
-    },
-    "complexity": {
-      "count": 3
-    },
-    "max-lines-per-function": {
-      "count": 1
     }
   },
   "src/config/keys.js": {
@@ -40,6 +21,36 @@
     },
     "complexity": {
       "count": 3
+    },
+    "max-lines-per-function": {
+      "count": 3
+    }
+  },
+  "src/main.js": {
+    "@stylistic/max-len": {
+      "count": 25
+    },
+    "complexity": {
+      "count": 2
+    }
+  },
+  "src/screens/calibrator/calibrator.js": {
+    "@stylistic/max-len": {
+      "count": 6
+    },
+    "complexity": {
+      "count": 3
+    },
+    "game/imports": {
+      "count": 1
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/screens/play/play.js": {
+    "complexity": {
+      "count": 6
     },
     "max-lines-per-function": {
       "count": 3
@@ -60,6 +71,9 @@
     "complexity": {
       "count": 4
     },
+    "game/imports": {
+      "count": 1
+    },
     "max-lines-per-function": {
       "count": 3
     }
@@ -67,14 +81,6 @@
   "src/songs/setlist.js": {
     "max-lines-per-function": {
       "count": 1
-    }
-  },
-  "src/screens/play/play.js": {
-    "complexity": {
-      "count": 6
-    },
-    "max-lines-per-function": {
-      "count": 3
     }
   },
   "src/strum/strum.js": {

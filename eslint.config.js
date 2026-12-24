@@ -1,6 +1,7 @@
 import js from '@eslint/js';
 import stylistic from '@stylistic/eslint-plugin';
 import globals from 'globals';
+import { importRules } from './scripts/import-rules.js';
 
 const readonly = (names) => Object.fromEntries(names.map((name) => [name, 'readonly']));
 
@@ -21,7 +22,17 @@ export default [
       'prefer-const': 'error',
     },
   },
-  { files: ['src/**'], languageOptions: { globals: globals.browser } },
+  {
+    files: ['src/**/*.js'],
+    plugins: { game: { rules: { imports: importRules } } },
+    languageOptions: { globals: globals.browser },
+    rules: { 'game/imports': 'error' },
+  },
+  // These also run without a browser, so names such as document do not exist in them
+  {
+    files: ['strum', 'songs', 'config', 'game'].map((folder) => `src/${folder}/**`),
+    languageOptions: { globals: Object.fromEntries(Object.keys(globals.browser).map((name) => [name, 'off'])) },
+  },
   { files: ['eslint.config.js', 'scripts/**', 'tests/**'], languageOptions: { globals: globals.node } },
   // The text of a song is never broken up to fit
   {
