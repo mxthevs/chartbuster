@@ -27,7 +27,8 @@ const Strum = (() => {
   // ---------- parser ----------
   function parse(src) {
     let i = 0;
-    const lineAt = p => { let n = 1; for (let k = 0; k < p && k < src.length; k++) if (src[k] === '\n') n++; return n; };
+    const breaks = []; for (let k = src.indexOf('\n'); k >= 0; k = src.indexOf('\n', k + 1)) breaks.push(k);
+    const lineAt = p => { let lo = 0, hi = breaks.length; while (lo < hi) { const mid = (lo + hi) >> 1; if (breaks[mid] < p) lo = mid + 1; else hi = mid; } return lo + 1; }; // line breaks before p, plus one
     const fail = (msg, p = i) => { throw new StrumError(msg, lineAt(p)); };
     const ws = () => { for (;;) {
       while (i < src.length && /\s/.test(src[i])) i++;

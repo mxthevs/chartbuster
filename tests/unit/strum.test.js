@@ -82,6 +82,24 @@ test('names from JavaScript are ordinary names', () => {
   assert.equal(s.events.length, 1);
 });
 
+test('a riff that is far too long is refused quickly', () => {
+  const started = performance.now();
+  assert.throws(() => song('1 '.repeat(40000)));
+  assert.ok(performance.now() - started < 200, `took ${Math.round(performance.now() - started)} ms`);
+});
+
+test('a file with very many lines compiles quickly', () => {
+  const started = performance.now();
+  Strum.compile(`${HEAD}${'let z = 1\n'.repeat(15000)}riff a on g {1}\nsection "s" { play a }`);
+  assert.ok(performance.now() - started < 300, `took ${Math.round(performance.now() - started)} ms`);
+});
+
+test('errors after many kinds of line still name the right one', () => {
+  fails(`\n\n// note\n${HEAD}\n\nriff a on g {\n  1 2\n  3 q\n}`, 10, /q/);
+  fails('wrong', 1, /wrong/);
+  fails('\nwrong\n', 2, /wrong/);
+});
+
 // ---- Known problems. `todo` tests are allowed to fail: remove the flag with the fix. ----
 const nested = n => `${HEAD}riff a on g { ${'['.repeat(n)}1${']'.repeat(n)} }\nsection "s" { play a }`;
 
@@ -93,10 +111,4 @@ test('nested repeats are refused before they are expanded', { todo: 'expands fir
   const started = performance.now();
   assert.throws(() => song('[[[[1]*99]*99]*99]*9'));
   assert.ok(performance.now() - started < 100, `took ${Math.round(performance.now() - started)} ms`);
-});
-
-test('a riff that is far too long is refused quickly', { todo: 'time grows with the square of the length' }, () => {
-  const started = performance.now();
-  assert.throws(() => song('1 '.repeat(40000)));
-  assert.ok(performance.now() - started < 200, `took ${Math.round(performance.now() - started)} ms`);
 });
