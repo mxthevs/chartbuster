@@ -21,11 +21,11 @@ export default [
       'prefer-const': 'error',
     },
   },
-  { files: ['*.js'], ignores: ['eslint.config.js'], languageOptions: { globals: globals.browser } },
+  { files: ['src/**'], languageOptions: { globals: globals.browser } },
   { files: ['eslint.config.js', 'scripts/**', 'tests/**'], languageOptions: { globals: globals.node } },
   // The text of a song is never broken up to fit
   {
-    files: ['songs.js', 'tests/**'],
+    files: ['src/songs/**', 'tests/**'],
     rules: { '@stylistic/max-len': ['error', { code: 120, ignoreTemplateLiterals: true }] },
   },
   {

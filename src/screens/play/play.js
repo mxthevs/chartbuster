@@ -1,8 +1,8 @@
 // Stage: draws the highway and runs the rules of play. No menus in here.
-import { Sound } from './audio.js';
-import { Keys } from './keys.js';
-import { Look } from './look.js';
-import { Strum } from './strum.js';
+import { Sound } from '../../audio/band.js';
+import { Keys } from '../../config/keys.js';
+import { Look } from '../../config/look.js';
+import { Strum } from '../../strum/strum.js';
 
 export const LANES = ['#23b551', '#f03a3f', '#ffc91f', '#2f78ff', '#ff8a1f'];
 export const RULES = {
@@ -117,7 +117,7 @@ export class Stage {
 
   // ----- drawing assets -----
   skin(look, n = this.n) {
-    // redraws the notes for a look; see look.js
+    // redraws the notes for a look; see config/look.js
     const old = this.look;
     this.look = look;
     this.n = n;
@@ -589,7 +589,7 @@ export class Stage {
     const t = this.time(now);
     this.step(t, dt);
     if (this.live) this.draw(t + this.opt.video / 1000, dt);
-  } // see calib.js for how the two offsets work together
+  } // see calibrator.js for how the two offsets work together
   step(t, dt) {
     const N = this.notes,
       S = this.song.sections;

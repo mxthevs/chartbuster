@@ -10,6 +10,5 @@
     "lib": ["esnext", "dom", "dom.iterable"],
     "types": []
   },
-  "include": ["*.js"],
-  "exclude": ["eslint.config.js"]
+  "include": ["src"]
 }

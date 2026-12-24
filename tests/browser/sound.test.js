@@ -16,7 +16,7 @@ async function studio() {
         .filter((e) => e.t >= start && e.t < start + seconds && (!only || e.inst === only))
         .map((e) => ({ ...e, t: e.t - start }));
       // under another address, a module is a fresh copy: here one that has not made any sound yet
-      const { Sound: Snd } = await import(`/audio.js?copy=${Math.random()}`);
+      const { Sound: Snd } = await import(`/src/audio/band.js?copy=${Math.random()}`);
       const Real = window.AudioContext;
       let offline;
       window.AudioContext = function () {
@@ -114,7 +114,7 @@ test('thunder is heard over the loudest music, without clipping', async () => {
     const events = song.events.filter((e) => e.t >= start && e.t < start + 3).map((e) => ({ ...e, t: e.t - start }));
     const render = async (music, big) => {
       // under another address, a module is a fresh copy: here one that has not made any sound yet
-      const { Sound: Snd } = await import(`/audio.js?copy=${Math.random()}`);
+      const { Sound: Snd } = await import(`/src/audio/band.js?copy=${Math.random()}`);
       const Real = window.AudioContext;
       let offline;
       window.AudioContext = function () {

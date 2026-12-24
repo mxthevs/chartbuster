@@ -1,4 +1,4 @@
-// Opens the real game in Chromium. window.__t holds the page's own objects: what app.js exports.
+// Opens the real game in Chromium. window.__t holds the page's own objects: what main.js exports.
 import { chromium } from 'playwright';
 import { serve } from '../../scripts/serve.js';
 
@@ -10,9 +10,10 @@ async function open({ saved, savedAs = 'chartbuster', ...context } = {}) {
   // the names that the tests use inside the page. A module that is imported twice is the same one both times
   await ctx.addInitScript(() => {
     addEventListener('DOMContentLoaded', async () => {
-      const files = ['strum', 'songs', 'audio', 'look', 'calib'];
-      for (const module of await Promise.all(files.map((file) => import(`/${file}.js`)))) Object.assign(window, module);
-      window.__t = await import('/app.js');
+      const files = ['strum/strum', 'songs/setlist', 'audio/band', 'config/look', 'screens/calibrator/calibrator'];
+      for (const module of await Promise.all(files.map((file) => import(`/src/${file}.js`))))
+        Object.assign(window, module);
+      window.__t = await import('/src/main.js');
     });
   });
   const outside = []; // the game must work without other websites: anything it asks for is refused, and listed here

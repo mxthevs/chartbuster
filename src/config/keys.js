@@ -1,6 +1,6 @@
 // @ts-check
 // Keyboard bindings. A key is stored as a name: a letter or digit by what is printed on it, anything else by its position.
-/** @import {KeyBindings} from './types.js' */
+/** @import {KeyBindings} from '../types.js' */
 
 export const Keys = {
   // three lanes for Easy and Medium, five for Hard and Expert, and star power for both

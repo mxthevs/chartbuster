@@ -20,7 +20,7 @@ const get = (path, method = 'GET') =>
 
 test('the game is served, with the types that browsers insist on', async () => {
   assert.deepEqual(await get('/'), [200, 'text/html; charset=utf-8']);
-  assert.deepEqual(await get('/app.js?again'), [200, 'text/javascript; charset=utf-8']);
+  assert.deepEqual(await get('/src/main.js?again'), [200, 'text/javascript; charset=utf-8']);
   assert.deepEqual(await get('/fonts/barlow/barlow-latin-500.woff2'), [200, 'font/woff2']);
 });
 
