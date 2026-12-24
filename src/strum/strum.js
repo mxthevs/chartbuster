@@ -1,117 +1,15 @@
 // Strum: a small language that describes a song AND its note chart (3 lanes on Easy and Medium, 5 on Hard and Expert).
 // Strum.compile(source, {rate}) -> song.  Strum.chart(song, level) -> gems.
 // Pipeline: source text -> parse() -> AST -> run() -> timed events -> chart() -> gems.
+import { StrumError } from './error.js';
+import { GUIDE, guideText } from './guide.js';
+import { LEVELS } from './levels.js';
+import { LIMITS, VERSION } from './limits.js';
+import { DRUMS, KINDS, PITCH_CLASSES, SCALES } from './music.js';
+import { rng } from './random.js';
+import { EXAMPLES, INSTRUMENT_OPTIONS, MELODY_OPTIONS, PLAY_OPTIONS, RESERVED } from './words.js';
+
 export const Strum = (() => {
-  const SCALES = {
-    major: [0, 2, 4, 5, 7, 9, 11],
-    minor: [0, 2, 3, 5, 7, 8, 10],
-    dorian: [0, 2, 3, 5, 7, 9, 10],
-    phrygian: [0, 1, 3, 5, 7, 8, 10],
-    lydian: [0, 2, 4, 6, 7, 9, 11],
-    mixolydian: [0, 2, 4, 5, 7, 9, 10],
-    harmonic: [0, 2, 3, 5, 7, 8, 11],
-    locrian: [0, 1, 3, 5, 6, 8, 10],
-    melodic: [0, 2, 3, 5, 7, 9, 11], // melodic minor, the rising form in both directions
-    pentatonic: [0, 3, 5, 7, 10],
-    'major pentatonic': [0, 2, 4, 7, 9],
-    blues: [0, 3, 5, 6, 7, 10],
-  };
-  // other names for the same scales
-  Object.assign(SCALES, {
-    aeolian: SCALES.minor,
-    ionian: SCALES.major,
-    'natural minor': SCALES.minor,
-    'harmonic minor': SCALES.harmonic,
-    'melodic minor': SCALES.melodic,
-    'minor pentatonic': SCALES.pentatonic,
-  });
-  const PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
-  const KINDS = { guitar: 40, clean: 40, bass: 28, saw: 52, square: 52, pad: 52, organ: 52, bell: 64, drums: 0 }; // lowest note of degree 1
-  const DRUMS = { k: 'kick', s: 'snare', h: 'hat', o: 'open hat', x: 'crash', r: 'ride', t: 'tom', f: 'floor tom' };
-  const INST_OPTS = ['vol', 'pan', 'drive', 'tone', 'verb'];
-  const GEN_OPTS = ['bars', 'steps', 'density', 'low', 'high', 'leap', 'hold', 'seed'];
-  const PLAY_OPTS = ['up', 'oct', 'vol', 'fast', 'slow'];
-  const SAMPLE = {
-    bpm: 120,
-    beats: 4,
-    seed: 7,
-    swing: 0.3,
-    vol: 0.8,
-    pan: -0.3,
-    drive: 0.7,
-    tone: 0.5,
-    verb: 0.4,
-    bars: 4,
-    steps: 16,
-    density: 0.7,
-    low: 1,
-    high: 8,
-    hold: 0.4,
-    up: 2,
-    oct: 1,
-    to: 170,
-  };
-  const RESERVED = new Set([
-    'title',
-    'artist',
-    'color',
-    'bpm',
-    'seed',
-    'beats',
-    'swing',
-    'key',
-    'inst',
-    'riff',
-    'gen',
-    'section',
-    'play',
-    'chart',
-    'star',
-    'ease',
-    'to',
-    'let',
-    'repeat',
-    'for',
-    'if',
-    'else',
-    'def',
-    'x',
-    'rev',
-    'on',
-    'in',
-    ...INST_OPTS,
-    ...GEN_OPTS,
-    ...PLAY_OPTS,
-  ]);
-  const VERSION = 1; // of the language. What may change within a version: docs/strum-versions.md
-  const LIMITS = {
-    steps: 20000,
-    events: 20000,
-    seconds: 900,
-    cells: 400000, // steps read out of riffs, rests and holds included, plus the notes stacked in them
-    math: 1000000, // parts of expressions worked out
-    token: 1000, // characters in one step of a riff
-    level: 1e30, // of a volume or another sound option: far beyond any use, and still a number the browser's sound accepts
-    nest: 200, // brackets, blocks and else-ifs inside each other in the source
-    depth: 500,
-  }; // the same while the song runs, where definitions add up, and the terms of one long sum
-
-  class StrumError extends Error {
-    constructor(msg, line) {
-      super(msg);
-      this.line = line;
-    }
-  }
-  const rng = (seed) => {
-    let a = (seed * 2654435761) >>> 0 || 1;
-    return () => {
-      a = (a + 0x6d2b79f5) | 0;
-      let t = Math.imul(a ^ (a >>> 15), 1 | a);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-  };
-
   // ---------- parser ----------
   function parse(src) {
     let i = 0,
@@ -237,7 +135,7 @@ export const Strum = (() => {
       const w = peek(),
         start = at(/[\w.(!-]/y);
       if (!start || at(/\.\./y) || (w && RESERVED.has(w) && !names.has(w)))
-        fail(`“${word}” needs a number, like “${word} ${SAMPLE[word] ?? 2}”`, p);
+        fail(`“${word}” needs a number, like “${word} ${EXAMPLES[word] ?? 2}”`, p);
       return expr();
     }
     function notation() {
@@ -321,7 +219,7 @@ export const Strum = (() => {
           oct: [...m[3]].reduce((o, c) => o + (c === "'" ? 1 : -1), 0),
         };
       if ((m = /^([A-G])([#b]?)([0-8])$/.exec(s)))
-        return { midi: PC[m[1]] + (m[2] === '#' ? 1 : m[2] ? -1 : 0) + 12 * (+m[3] + 1) };
+        return { midi: PITCH_CLASSES[m[1]] + (m[2] === '#' ? 1 : m[2] ? -1 : 0) + 12 * (+m[3] + 1) };
       if (Object.hasOwn(DRUMS, s)) return { drum: s };
       fail(`I can't read the note “${tok}”`, p);
     }
@@ -393,14 +291,18 @@ export const Strum = (() => {
             mode = two;
           } // such as: melodic minor
           if (!Object.hasOwn(SCALES, mode)) fail(`Unknown scale “${mode}”. Try ${Object.keys(SCALES).join(', ')}`);
-          return N({ pc: (PC[t[0]] + (t[1] === '#' ? 1 : t[1] ? 11 : 0)) % 12, mode, label: t + ' ' + mode });
+          return N({
+            pc: (PITCH_CLASSES[t[0]] + (t[1] === '#' ? 1 : t[1] ? 11 : 0)) % 12,
+            mode,
+            label: t + ' ' + mode,
+          });
         }
         case 'inst': {
           const name = ident('a name');
           need('=', 'after the instrument name');
           const kind = ident('an instrument');
           if (!Object.hasOwn(KINDS, kind)) fail(`Unknown instrument “${kind}”. Try ${Object.keys(KINDS).join(', ')}`);
-          return N({ name, kind, o: opts(INST_OPTS) });
+          return N({ name, kind, o: opts(INSTRUMENT_OPTIONS) });
         }
         case 'riff': {
           const name = ident('a name');
@@ -410,7 +312,7 @@ export const Strum = (() => {
         case 'gen': {
           const name = ident('a name');
           if (!word('on')) fail('Expected “on” and an instrument name');
-          return N({ name, on: ident('an instrument name'), o: opts(GEN_OPTS) });
+          return N({ name, on: ident('an instrument name'), o: opts(MELODY_OPTIONS) });
         }
         case 'section': {
           const name = str('the section name');
@@ -444,7 +346,7 @@ export const Strum = (() => {
                 seg.x = { n: +q.slice(1) };
               } else if (word('x')) seg.x = value('x', i - 1);
               else if (word('rev')) seg.rev = true;
-              else if (PLAY_OPTS.includes(m)) {
+              else if (PLAY_OPTIONS.includes(m)) {
                 const p = i;
                 i += m.length;
                 seg.mods.push([m, value(m, p)]);
@@ -1055,12 +957,6 @@ export const Strum = (() => {
   }
 
   // ---------- chart generator ----------
-  const LEVELS = [
-    { name: 'Easy', lanes: 3, gap: 0.62, weight: 1, chord: Infinity },
-    { name: 'Medium', lanes: 3, gap: 0.29, weight: 0.5, chord: Infinity },
-    { name: 'Hard', lanes: 5, gap: 0.17, weight: 0, chord: 1 },
-    { name: 'Expert', lanes: 5, gap: 0.085, weight: 0, chord: 0.7 },
-  ];
   function chart(song, level) {
     const L = LEVELS[level],
       M = L.lanes,
@@ -1215,112 +1111,6 @@ export const Strum = (() => {
     );
     return gems;
   }
-
-  const GUIDE = [
-    [
-      'Set up the song',
-      [
-        [
-          'strum 1',
-          'The version of the language. It comes first; only comments may stand above it. A song without it is version 1.',
-        ],
-        ['title "Name"   artist "You"', 'Shown on the poster.'],
-        ['bpm 128   beats 4   swing 0.3', 'Speed, beats per bar, shuffle (0 to 0.5).'],
-        [
-          'key E minor',
-          'Seven-note scales: major (or ionian), minor (natural minor, or aeolian), harmonic minor, melodic minor, dorian, phrygian, lydian, mixolydian, locrian. Shorter ones: minor pentatonic, major pentatonic (5 notes, so 6 is the next 1 up) and blues (6 notes). bpm and key can change between sections.',
-        ],
-        ['color "#a3122f"   seed 7', 'Poster and stage colour. The seed fixes every random choice.'],
-        [
-          'inst gtr = guitar drive 0.7',
-          'Kinds: guitar, clean, bass, saw, square, pad, organ, bell, drums. Options: vol, pan, drive, tone, verb (0 to 1; pan -1 to 1).',
-        ],
-      ],
-    ],
-    [
-      'Write riffs',
-      [
-        [
-          'riff main on gtr { 1 . 3 4 | 5 ~ ~ . }',
-          'Each bar is split evenly between its steps. A | or a new line starts the next bar, so keep a bar on one line. Numbers are notes of the key.',
-        ],
-        [
-          '.   ~   [1 3]   1*4',
-          'Rest, hold the last note, squeeze several notes into one step (played in turn, not as a chord), repeat a step.',
-        ],
-        ["1'   1,   #4   b7   E2", 'Octave up, octave down, sharp, flat, exact pitch.'],
-        ['1p   1c   1m   1!   1+5', 'Power chord, full chord, palm mute, accent, notes together. They combine: 1pm!'],
-        [
-          '1+3+4   1+2+4   1+2+5',
-          'Chords in short scales: 1c only makes an ordinary chord in seven-note scales. Spell it out instead: 1+3+4 in major pentatonic, 1+2+4 in minor pentatonic, 1+2+5 in blues.',
-        ],
-        [
-          '1+5',
-          'Power chords in locrian: 1p always adds a perfect fifth, which clashes with the flat fifth of the scale. 1+5 stays in the scale.',
-        ],
-        ['1?   1/3/5', 'Play it half of the time. Pick one at random.'],
-        [
-          'riff beat on kit { k h s h  k+h h s o }',
-          'Drums: k kick, s snare, h hat, o open hat, x crash, r ride, t tom, f floor tom.',
-        ],
-        [
-          'gen solo on gtr bars 4 steps 16 density 0.7 low 5 high 14',
-          'Writes a riff for you. Also: leap (biggest jump), hold (0 to 1), seed.',
-        ],
-      ],
-    ],
-    [
-      'Arrange',
-      [
-        [
-          'section "Verse" x2 { play main  play beat }',
-          'Everything in a section plays together. Short parts loop to fill it. Set a length with: section "Verse" bars 8',
-        ],
-        [
-          'bpm 84   section "Rise" bars 4 to 170 { }',
-          'Glides the tempo from 84 to 170 across the section, so a fast part does not start out of nowhere. The song stays at 170 after it. Works for slowing down too.',
-        ],
-        [
-          'play main, main up 3, main x2 oct 1',
-          'Commas play parts in turn. Also: vol 0.6, fast 2, slow 2, rev. Play takes riff names, not instrument names.',
-        ],
-      ],
-    ],
-    [
-      'Make it playable',
-      [
-        [
-          'chart gtr density 0.8',
-          'Builds the note chart from an instrument. Leave it out to follow the lead part. "chart none" gives the player a break.',
-        ],
-        [
-          'chart { 1 . 2 . | 1+3 ~ ~ . }',
-          'Write the chart yourself. The numbers are lanes here, 1 to 5. Easy and Medium fold them into three.',
-        ],
-        [
-          'ease in 2   ease out 2',
-          'Builds the note chart up over the first 2 bars of the section, or winds it down over the last 2. The music does not change. Handy where a calm part meets a busy one.',
-        ],
-        ['star 3..4', 'Makes bars 3 to 4 of the section a star phrase.'],
-      ],
-    ],
-    [
-      'Program it',
-      [
-        ['let n = 3   repeat 4 { }   for i in 1..4 { }', 'Variables and loops.'],
-        ['if i % 2 == 0 { } else { }', 'Choices. Operators: + - * / % == != < > <= >= && || !'],
-        ['def drop(n) { section "Drop" { play main up n } }', 'Define a block, then run it with drop(2).'],
-        ['rand(1, 5)   pick(1, 4, 5)', 'Seeded random numbers. Also: min, max, abs, floor.'],
-        ['// a comment', 'Ignored.'],
-      ],
-    ],
-  ];
-  const guideText = (example) =>
-    '# Strum Lang, a song language\n\nA Strum Lang file (.strum) describes a song and its rhythm game chart. Easy and Medium use three lanes, Hard and Expert use five. For a busy Expert part, use 16th notes such as [5 6] and a wide range of pitches.\n' +
-    GUIDE.map(([h, rows]) => `\n## ${h}\n` + rows.map(([c, d]) => `- \`${c}\`: ${d}`).join('\n')).join('\n') +
-    '\n\n## Example\n\n```\n' +
-    example.trim() +
-    '\n```\n';
 
   return { compile, chart, LEVELS, GUIDE, guideText, StrumError, rng, SCALES, KINDS };
 })();

@@ -85,7 +85,7 @@
   },
   "src/strum/strum.js": {
     "@stylistic/max-len": {
-      "count": 19
+      "count": 5
     },
     "complexity": {
       "count": 10

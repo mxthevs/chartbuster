@@ -34,7 +34,11 @@ export default [
     languageOptions: { globals: Object.fromEntries(Object.keys(globals.browser).map((name) => [name, 'off'])) },
   },
   { files: ['eslint.config.js', 'scripts/**', 'tests/**'], languageOptions: { globals: globals.node } },
-  // The text of a song is never broken up to fit
+  // Neither the guide nor a song is broken up to fit
+  {
+    files: ['src/strum/guide.js'],
+    rules: { '@stylistic/max-len': ['error', { code: 120, ignoreStrings: true }] },
+  },
   {
     files: ['src/songs/**', 'tests/**'],
     rules: { '@stylistic/max-len': ['error', { code: 120, ignoreTemplateLiterals: true }] },
