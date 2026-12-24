@@ -100,15 +100,36 @@ test('errors after many kinds of line still name the right one', () => {
   fails('\nwrong\n', 2, /wrong/);
 });
 
+test('nested repeats are refused before they are expanded', () => {
+  const started = performance.now();
+  assert.throws(() => song('[[[[1]*99]*99]*99]*9'));
+  assert.ok(performance.now() - started < 100, `took ${Math.round(performance.now() - started)} ms`);
+});
+
+test('rests, holds, stacked notes and long sums count towards the limits', () => {
+  const quick = (source, line, pattern) => {
+    const started = performance.now();
+    fails(source, line, pattern);
+    assert.ok(performance.now() - started < 1000, `took ${Math.round(performance.now() - started)} ms`);
+  };
+  const play = 'section "s" { play a }', often = body => `repeat 100 { repeat 100 { ${body} } }`;
+  for (const cell of ['.', '~']) quick(`${HEAD}riff a on g { 1 [[[[[${cell}]*64]*64]*64]*64]*64 }\n${play}`, 4, /too many notes and rests/);
+  quick(`${HEAD}riff a on g { 1 [[.]*64]*64 }\nsection "s" { ${often('play a')} }`, 4, /too many notes and rests/);
+  quick(`${HEAD}riff a on k { [[${'k+'.repeat(400)}k]*64]*64 }\n${play}`, 4, /too many notes and rests/);
+  quick(`${HEAD}riff a on g { 1 }\nsection "s" {\nplay a\nchart { [[[[[.]*64]*64]*64]*64]*64 } }`, 6, /too many notes and rests/);
+  quick(`${HEAD}riff a on g { ${'1+'.repeat(1000)}1 }\n${play}`, 3, /too long/);
+  quick(`${HEAD}${often(`let z = max(${'1,'.repeat(5000)}1)`)}\nriff a on g { 1 }\n${play}`, 3, /too much to work out/);
+});
+
+test('min and max take any number of values', () => {
+  const up = f => song('1', `${HEAD}let n = ${f}\n`, 'up n').events[0].notes[0] - song('1').events[0].notes[0];
+  assert.equal(up(`min(${'9,'.repeat(200000)}7)`), 12);
+  assert.equal(up(`max(${'2,'.repeat(200000)}7)`), 12);
+});
+
 // ---- Known problems. `todo` tests are allowed to fail: remove the flag with the fix. ----
 const nested = n => `${HEAD}riff a on g { ${'['.repeat(n)}1${']'.repeat(n)} }\nsection "s" { play a }`;
 
 test('very deep brackets give a StrumError, not a crash', { todo: 'RangeError today' }, () => {
   fails(nested(20000), null, /./);
-});
-
-test('nested repeats are refused before they are expanded', { todo: 'expands first, then counts' }, () => {
-  const started = performance.now();
-  assert.throws(() => song('[[[[1]*99]*99]*99]*9'));
-  assert.ok(performance.now() - started < 100, `took ${Math.round(performance.now() - started)} ms`);
 });

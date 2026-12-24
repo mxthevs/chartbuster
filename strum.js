@@ -17,7 +17,10 @@ const Strum = (() => {
   const PLAY_OPTS = ['up','oct','vol','fast','slow'];
   const SAMPLE = { bpm:120, beats:4, seed:7, swing:0.3, vol:0.8, pan:-0.3, drive:0.7, tone:0.5, verb:0.4, bars:4, steps:16, density:0.7, low:1, high:8, hold:0.4, up:2, oct:1, to:170 };
   const RESERVED = new Set(['title','artist','color','bpm','seed','beats','swing','key','inst','riff','gen','section','play','chart','star','ease','to','let','repeat','for','if','else','def','x','rev','on','in', ...INST_OPTS, ...GEN_OPTS, ...PLAY_OPTS]);
-  const LIMITS = { steps: 20000, events: 20000, seconds: 900 };
+  const LIMITS = { steps: 20000, events: 20000, seconds: 900,
+    cells: 400000, // steps read out of riffs, rests and holds included, plus the notes stacked in them
+    math: 1000000, // parts of expressions worked out
+    token: 1000 }; // characters in one step of a riff
 
   class StrumError extends Error { constructor(msg, line) { super(msg); this.line = line; } }
   const rng = seed => { let a = (seed * 2654435761) >>> 0 || 1; return () => {
@@ -81,6 +84,7 @@ const Strum = (() => {
       const bars = [[]], stack = [bars[0]];
       for (const m of text.matchAll(/\n|\||\[|\]|[^\s\[\]|]+/g)) {
         const tok = m[0], p = start + m.index, cur = stack[stack.length - 1];
+        if (tok.length > LIMITS.token) fail('This note is too long', p);
         if (tok === '\n') { if (stack.length === 1 && cur.length) { bars.push([]); stack[0] = bars[bars.length - 1]; } }
         else if (tok === '|') { if (stack.length > 1) fail('Close “]” before the bar line', p); bars.push([]); stack[0] = bars[bars.length - 1]; }
         else if (tok === '[') { const g = { group:[] }; cur.push(g); stack.push(g.group); }
@@ -164,16 +168,17 @@ const Strum = (() => {
     const ast = parse(src);
     const song = { title:'Untitled', artist:'You', color:'#a3122f', key:'E minor', bpm:120, events:[], sections:[], beats:[], insts:{}, hand:[], stars:[], length:0 };
     const S = { bpm:120, pc:4, mode:'minor', beats:4, swing:0, t:0, sec:null }, pats = {}, defs = {};
-    let rand = rng(1), budget = LIMITS.steps, bpmSet = false, autoStar = true;
+    let rand = rng(1), budget = LIMITS.steps, cells = LIMITS.cells, math = LIMITS.math, line = 1, bpmSet = false, autoStar = true;
     const bad = (m, l) => { throw new StrumError(m, l); };
 
     const ev = (e, env) => {
+      if (--math < 0) bad('This song has too much to work out. Is a loop too long?', line);
       if (!e) return undefined;
       if ('n' in e) return e.n;
       if (e.v) { for (let s = env; s; s = s.up) if (e.v in s.vars) return s.vars[e.v]; bad(`Unknown variable “${e.v}”`, e.line); }
       if (e.fn) { const a = e.args.map(x => ev(x, env));
         const F = { rand:() => { const lo = a.length > 1 ? a[0] : 0, hi = a.length > 1 ? a[1] : a[0] ?? 1; return lo + Math.floor(rand() * (hi - lo + 1)); },
-          pick:() => a[Math.floor(rand() * a.length)] ?? 0, min:() => Math.min(...a), max:() => Math.max(...a), abs:() => Math.abs(a[0]), floor:() => Math.floor(a[0]) };
+          pick:() => a[Math.floor(rand() * a.length)] ?? 0, min:() => a.reduce((x, y) => Math.min(x, y), Infinity), max:() => a.reduce((x, y) => Math.max(x, y), -Infinity), abs:() => Math.abs(a[0]), floor:() => Math.floor(a[0]) };
         if (!Object.hasOwn(F, e.fn)) bad(`Unknown function “${e.fn}”. Try ${Object.keys(F).join(', ')}`, e.line); return F[e.fn](); }
       const a = ev(e.a, env); if (e.op === '!') return +!a;
       if (e.op === '&&') return a ? ev(e.b, env) : a; if (e.op === '||') return a || ev(e.b, env);
@@ -188,13 +193,13 @@ const Strum = (() => {
     const baseOf = kind => { const lo = KINDS[kind]; return lo + ((S.pc - lo) % 12 + 12) % 12; };
 
     // steps -> flat notes in beats: {b, d, atoms, ...}
-    function flatten(bars, bpb) {
-      const out = []; let last = null;
-      const walk = (steps, b, d) => { const w = d / steps.length; steps.forEach((s, n) => { const at = b + n * w;
+    function flatten(bars, bpb, line) {
+      const out = [], crowded = () => bad('This song has too many notes and rests', line); let last = null;
+      const walk = (steps, b, d) => { const w = d / steps.length; steps.forEach((s, n) => { const at = b + n * w; if (--cells < 0) crowded();
         if (s.tie) { if (last) last.d += w; return; }
         if (s.rest || (s.maybe && rand() < .5)) { last = null; return; }
         if (s.group) return walk(s.group, at, w);
-        last = { b:at, d:w, s, atoms:s.alts[Math.floor(rand() * s.alts.length)] }; out.push(last); }); };
+        last = { b:at, d:w, s, atoms:s.alts[Math.floor(rand() * s.alts.length)] }; out.push(last); cells -= last.atoms.length; }); };
       bars.forEach((bar, n) => walk(bar, n * bpb, bpb)); return out;
     }
 
@@ -222,6 +227,7 @@ const Strum = (() => {
 
     function run(list, env) {
       for (const s of list) {
+        line = s.line;
         if (--budget < 0) bad('This song runs too many steps. Is a loop too long?', s.line);
         if (S.sec && ['section','title','artist','color','bpm','key','beats','swing','inst','riff','gen','def'].includes(s.k)) bad(`“${s.k}” belongs outside a section`, s.line);
         if (!S.sec && ['play','chart','star','ease'].includes(s.k)) bad(`“${s.k}” belongs inside a section`, s.line);
@@ -277,7 +283,7 @@ const Strum = (() => {
         const len = g.P.bars.length * bpb, inst = song.insts[g.P.on], base = baseOf(inst.kind);
         for (let k = 0; k < g.x; k++, pos += len / g.speed) {
           if (pos >= total - 1e-6) continue;
-          for (const n of flatten(g.P.bars, bpb)) {
+          for (const n of flatten(g.P.bars, bpb, g.line)) {
             const b = pos + (g.rev ? len - n.b - n.d : n.b) / g.speed; if (b >= total - 1e-6) continue;
             const d = Math.min(n.d / g.speed, total - b), e = { b, d, t:T(b), dur:Math.max(.03, T(b + d) - T(b)), inst:g.P.on, sec:idx, vel:g.vol * (n.s.accent ? 1.2 : 1), palm:n.s.palm, accent:n.s.accent, bpb };
             if (inst.kind === 'drums') { e.drums = n.atoms.map(a => a.drum || bad(`“${a.deg ?? 'That'}” is a note, but “${g.P.on}” is a drum kit. Use ${Object.keys(DRUMS).join(' ')}`, n.s.line)); }
@@ -289,7 +295,7 @@ const Strum = (() => {
             song.events.push(e); counts[g.P.on] = (counts[g.P.on] || 0) + 1;
             if (song.events.length > LIMITS.events) bad('This song has too many notes', s.line);
           } } }
-      if (sec.hand) for (let pos = 0; pos < total - 1e-6; pos += sec.hand.bars.length * bpb) for (const n of flatten(sec.hand.bars, bpb)) {
+      if (sec.hand) for (let pos = 0; pos < total - 1e-6; pos += sec.hand.bars.length * bpb) for (const n of flatten(sec.hand.bars, bpb, sec.hand.line)) {
         const b = pos + n.b; if (b >= total - 1e-6) continue; const d = Math.min(n.d, total - b);
         const lanes = [...new Set(n.atoms.map(a => a.deg >= 1 && a.deg <= 5 && !a.acc ? a.deg - 1 : bad('A chart uses lanes 1 to 5', n.s.line)))];
         song.hand.push({ b, d, t:T(b), dur:T(b + d) - T(b), lanes, sec:idx, bpb }); }
