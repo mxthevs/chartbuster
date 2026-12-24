@@ -257,7 +257,7 @@ const Strum = (() => {
           case 'let': { const v = ev(s.e, env); let t = env; for (let q = env; q; q = q.up) if (s.name in q.vars) { t = q; break; } t.vars[s.name] = v; break; }
           case 'repeat': { const n = range(ev(s.e, env), 0, 500, 'repeat', s.line); for (let k = 0; k < n; k++) run(s.body, { vars:Object.create(null), up:env }); break; }
           case 'for': { const a = ev(s.a, env), b = ev(s.b, env), d = a <= b ? 1 : -1; if (Math.abs(b - a) > 500) bad('This loop is too long', s.line);
-            for (let v = a; d > 0 ? v <= b : v >= b; v += d) { const vars = Object.create(null); vars[s.name] = v; run(s.body, { vars, up:env }); } break; }
+            for (let v = a; d > 0 ? v <= b : v >= b; v += d) { if (v + d === v) bad('The numbers of this loop are too big to count with', s.line); const vars = Object.create(null); vars[s.name] = v; run(s.body, { vars, up:env }); } break; }
           case 'if': if (ev(s.e, env)) run(s.body, env); else if (s.other) run(s.other, env); break;
           case 'def': defs[s.name] = s; break;
           case 'call': { const d = Object.hasOwn(defs, s.name) && defs[s.name]; if (!d) bad(`Nothing called “${s.name}” is defined`, s.line);

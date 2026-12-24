@@ -77,6 +77,12 @@ test('runaway programs are stopped with an error', () => {
   fails(HEAD + 'riff a on g {1}\nsection "s" x99999 { play a }', 4, /from 1 to 64/);
 });
 
+test('a loop that cannot reach its end is an error, even with nothing in it', () => {
+  const end = '\nriff a on g {1}\nsection "s" { play a }', big = '1' + '0'.repeat(17), edge = 2 ** 53;
+  for (const range of ['min()..min()', 'max()..max()', `${big}..${big}`, `${big}..${big} + 100`, `${edge - 2}..${edge + 100}`]) fails(`${HEAD}for i in ${range} { }${end}`, 3, /too big to count/);
+  assert.equal(Strum.compile(`${HEAD}for i in 3..1 { }\nfor i in 0..500 { }\nfor i in 0.5..2 { }${end}`).events.length, 1);
+});
+
 test('names from JavaScript are ordinary names', () => {
   const s = Strum.compile('inst constructor = guitar\nriff toString on constructor {1}\nsection "x" { play toString }');
   assert.equal(s.events.length, 1);

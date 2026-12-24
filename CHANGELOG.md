@@ -18,6 +18,7 @@ The first open source version. The game itself already existed, so this lists wh
 ### Fixed
 
 - Songs with nested repeats, very long riffs or very deep brackets can no longer freeze or crash the game. They get an error with a line number.
+- A loop over numbers that are too big to count with can no longer freeze the game.
 - A drum riff no longer accepts words such as `constructor` as a drum hit.
 
 ### Known limits
