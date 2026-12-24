@@ -5,25 +5,44 @@ const { open, close } = require('./open.js');
 after(close);
 
 test('taps on a phone-sized screen hit every note', async () => {
-  const page = await open({ viewport: { width: 390, height: 780 }, hasTouch: true, isMobile: true, saved: { level: 3 } });
+  const page = await open({
+    viewport: { width: 390, height: 780 },
+    hasTouch: true,
+    isMobile: true,
+    saved: { level: 3 },
+  });
   await page.tap('#go');
-  const result = await page.evaluate(() => new Promise(done => {
-    const s = __t.stage, seen = new Set();
-    let id = 10;
-    const frame = () => {
-      const t = s.time();
-      s.notes.forEach((n, i) => {
-        if (seen.has(i) || n.t > t + .008) return;
-        seen.add(i);
-        const at = { pointerId: id++, pointerType: 'touch', clientX: s.X(n.lane, 1), clientY: s.h * .9, bubbles: true, cancelable: true };
-        s.cv.dispatchEvent(new PointerEvent('pointerdown', at));
-        setTimeout(() => s.cv.dispatchEvent(new PointerEvent('pointerup', at)), Math.max(50, n.len * 1000));
-      });
-      if (t < 12) return requestAnimationFrame(frame);
-      done({ due: s.notes.filter(n => n.t < s.time() - .11).length, missed: s.notes.filter(n => n.done === 2).length });
-    };
-    frame();
-  }));
+  const result = await page.evaluate(
+    () =>
+      new Promise((done) => {
+        const s = __t.stage,
+          seen = new Set();
+        let id = 10;
+        const frame = () => {
+          const t = s.time();
+          s.notes.forEach((n, i) => {
+            if (seen.has(i) || n.t > t + 0.008) return;
+            seen.add(i);
+            const at = {
+              pointerId: id++,
+              pointerType: 'touch',
+              clientX: s.X(n.lane, 1),
+              clientY: s.h * 0.9,
+              bubbles: true,
+              cancelable: true,
+            };
+            s.cv.dispatchEvent(new PointerEvent('pointerdown', at));
+            setTimeout(() => s.cv.dispatchEvent(new PointerEvent('pointerup', at)), Math.max(50, n.len * 1000));
+          });
+          if (t < 12) return requestAnimationFrame(frame);
+          done({
+            due: s.notes.filter((n) => n.t < s.time() - 0.11).length,
+            missed: s.notes.filter((n) => n.done === 2).length,
+          });
+        };
+        frame();
+      }),
+  );
   assert.ok(result.due > 20, `only ${result.due} notes were due`);
   assert.equal(result.missed, 0);
   assert.deepEqual(page.errors, []);
@@ -32,29 +51,57 @@ test('taps on a phone-sized screen hit every note', async () => {
 test('the rules for early, late, stray and double taps', async () => {
   const page = await open();
   const r = await page.evaluate(() => {
-    const s = __t.stage, out = {};
+    const s = __t.stage,
+      out = {};
     document.getElementById('go').click();
     cancelAnimationFrame(s.raf);
-    let now = 0, scratches = 0;
+    let now = 0,
+      scratches = 0;
     s.time = () => now;
     s.band.clank = () => scratches++;
-    const tap = (t, lane) => { now = t; s.step(t, 0); s.tap(lane, 0); };
+    const tap = (t, lane) => {
+      now = t;
+      s.step(t, 0);
+      s.tap(lane, 0);
+    };
     const state = () => ({ hits: s.hits, extra: { ...s.extra }, scratches, says: s.pops.at(-1)?.text });
-    s.notes = [[2, 0, 0], [4, 1, 0], [6, 2, 1.5], [9, 0, 0], [9.176, 0, 0]].map(([t, lane, len]) => ({ t, b: 0, lane, len, beats: 0, sec: 0, star: -1 }));
+    s.notes = [
+      [2, 0, 0],
+      [4, 1, 0],
+      [6, 2, 1.5],
+      [9, 0, 0],
+      [9.176, 0, 0],
+    ].map(([t, lane, len]) => ({ t, b: 0, lane, len, beats: 0, sec: 0, star: -1 }));
     s.head = 0;
-    tap(1.85, 0); out.early = state();
-    tap(2, 0); tap(2.035, 0); out.doublePress = state();
-    tap(4.15, 1); out.late = state();
-    tap(5, 2); out.none = state();
-    for (let i = 1; i < 6; i++) tap(5 + i * .1, 2);
+    tap(1.85, 0);
+    out.early = state();
+    tap(2, 0);
+    tap(2.035, 0);
+    out.doublePress = state();
+    tap(4.15, 1);
+    out.late = state();
+    tap(5, 2);
+    out.none = state();
+    for (let i = 1; i < 6; i++) tap(5 + i * 0.1, 2);
     out.flurry = state();
-    tap(6, 2); now = 6.02; s.lift(2); tap(6.035, 2); out.holdKept = !s.holds[2].idle;
-    const before = s.hits; tap(9, 0); tap(9.176, 0); out.fastRepeat = s.hits - before;
+    tap(6, 2);
+    now = 6.02;
+    s.lift(2);
+    tap(6.035, 2);
+    out.holdKept = !s.holds[2].idle;
+    const before = s.hits;
+    tap(9, 0);
+    tap(9.176, 0);
+    out.fastRepeat = s.hits - before;
     return out;
   });
   assert.match(r.early.says, /early/i);
   assert.deepEqual([r.early.hits, r.early.extra.early], [0, 1]);
-  assert.deepEqual([r.doublePress.hits, r.doublePress.scratches], [1, r.early.scratches], 'a double press costs nothing');
+  assert.deepEqual(
+    [r.doublePress.hits, r.doublePress.scratches],
+    [1, r.early.scratches],
+    'a double press costs nothing',
+  );
   assert.match(r.late.says, /late/i);
   assert.match(r.none.says, /no note/i);
   assert.equal(r.flurry.extra.none, 6);
@@ -68,37 +115,63 @@ test('leaving from pause is silent at once', async () => {
   await page.evaluate(() => {
     const connect = AudioNode.prototype.connect;
     AudioNode.prototype.connect = function (to, ...rest) {
-      if (to === this.context.destination) { window.__ear ||= this.context.createAnalyser(); connect.call(this, window.__ear); }
+      if (to === this.context.destination) {
+        window.__ear ||= this.context.createAnalyser();
+        connect.call(this, window.__ear);
+      }
       return connect.call(this, to, ...rest);
     };
-    window.__loud = () => { const d = new Float32Array(__ear.fftSize); __ear.getFloatTimeDomainData(d); return Math.max(...d.map(Math.abs)); };
+    window.__loud = () => {
+      const d = new Float32Array(__ear.fftSize);
+      __ear.getFloatTimeDomainData(d);
+      return Math.max(...d.map(Math.abs));
+    };
   });
   await page.click('#go');
-  await page.waitForFunction(() => window.__ear && __loud() > .02, null, { timeout: 15000 });
+  await page.waitForFunction(() => window.__ear && __loud() > 0.02, null, { timeout: 15000 });
   await page.keyboard.press('Escape');
   await page.waitForTimeout(300);
   await page.click('#quit');
   await page.waitForTimeout(100);
-  const loudest = await page.evaluate(async () => { let m = 0; for (let i = 0; i < 25; i++) { m = Math.max(m, __loud()); await new Promise(r => setTimeout(r, 15)); } return m; });
-  assert.ok(loudest < .001, `peak ${loudest}`);
+  const loudest = await page.evaluate(async () => {
+    let m = 0;
+    for (let i = 0; i < 25; i++) {
+      m = Math.max(m, __loud());
+      await new Promise((r) => setTimeout(r, 15));
+    }
+    return m;
+  });
+  assert.ok(loudest < 0.001, `peak ${loudest}`);
 });
 
 test('thunder: a crack for a finished star phrase, a long roll for star power', async () => {
   const page = await open();
   const r = await page.evaluate(() => {
-    const s = __t.stage, heard = [];
+    const s = __t.stage,
+      heard = [];
     document.getElementById('go').click();
     cancelAnimationFrame(s.raf);
     let now = 0;
     s.time = () => now;
     const thunder = s.band.thunder;
-    s.band.thunder = function (big) { heard.push(big); return thunder.call(this, big); };
+    s.band.thunder = function (big) {
+      heard.push(big);
+      return thunder.call(this, big);
+    };
     s.notes = [2, 3, 4, 5].map((t, i) => ({ t, b: 0, lane: 0, len: 0, beats: 0, sec: 0, star: i >> 1 }));
-    s.phr = [{ n: 2, hit: 0 }, { n: 2, hit: 0 }];
+    s.phr = [
+      { n: 2, hit: 0 },
+      { n: 2, hit: 0 },
+    ];
     s.head = 0;
-    for (const t of [2, 3, 4, 5]) { now = t; s.step(t, 0); s.tap(0, 0); }
+    for (const t of [2, 3, 4, 5]) {
+      now = t;
+      s.step(t, 0);
+      s.tap(0, 0);
+    }
     const phrases = heard.splice(0);
-    s.power(); s.power();
+    s.power();
+    s.power();
     return { phrases, power: heard };
   });
   assert.deepEqual(r, { phrases: [false, false], power: [true] });

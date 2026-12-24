@@ -5,6 +5,8 @@ const assert = require('node:assert/strict');
 const { rolled, language } = require('../fingerprint.js');
 const saved = require('./fingerprint.snapshot.json');
 
-test('1,500 rolled songs are written, play and chart exactly as before', () => assert.deepEqual(rolled(), saved.rolled));
+test('1,500 rolled songs are written, play and chart exactly as before', () =>
+  assert.deepEqual(rolled(), saved.rolled));
 
-test('songs that use the rest of the language play and chart exactly as before', () => assert.deepEqual(language(), saved.language));
+test('songs that use the rest of the language play and chart exactly as before', () =>
+  assert.deepEqual(language(), saved.language));

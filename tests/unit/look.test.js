@@ -3,11 +3,15 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { Look, Keys } = require('../game.js');
 
-const fails = (source, line, pattern) => assert.throws(() => Look.parse(source), e => {
-  assert.equal(e.line, line, e.message);
-  assert.match(e.message, pattern);
-  return true;
-});
+const fails = (source, line, pattern) =>
+  assert.throws(
+    () => Look.parse(source),
+    (e) => {
+      assert.equal(e.line, line, e.message);
+      assert.match(e.message, pattern);
+      return true;
+    },
+  );
 
 test('every ready-made look survives being written and read back', () => {
   for (const preset of Look.PRESETS) {
@@ -21,7 +25,8 @@ test('every ready-made look survives being written and read back', () => {
 });
 
 test('the spec and the schema mention every field', () => {
-  const spec = Look.spec(), schema = JSON.parse(Look.schema());
+  const spec = Look.spec(),
+    schema = JSON.parse(Look.schema());
   for (const f of Look.FIELDS) {
     const [group, name] = f.p.split('.');
     assert.ok(spec.includes(`look.${f.p}`), `spec: ${f.p}`);
@@ -39,7 +44,11 @@ test('mistakes name the line', () => {
   fails('{}', 1, /chartbuster/);
   fails('{\n"chartbuster": 99\n}', 2, /newer version/);
   fails('{\n"chartbuster": 1,\n"look": {\n"notes": {\n"size": 7\n}}}', 5, /from 0.6 to 1.25/);
-  fails('{\n"chartbuster": 1,\n"keys": { "three": ["a","a","b"], "five": ["a","s","d","j","k"], "star": "Space" }\n}', 3, /two lanes/);
+  fails(
+    '{\n"chartbuster": 1,\n"keys": { "three": ["a","a","b"], "five": ["a","s","d","j","k"], "star": "Space" }\n}',
+    3,
+    /two lanes/,
+  );
 });
 
 test('a key that is already in use swaps places', () => {
@@ -50,10 +59,14 @@ test('a key that is already in use swaps places', () => {
 });
 
 test('keys saved by the first version still load', () => {
-  assert.deepEqual(Keys.clean(['q', 'w', 'e', 'Space']), { 3: ['q', 'w', 'e'], 5: ['a', 's', 'd', 'j', 'k'], star: 'Space' });
+  assert.deepEqual(Keys.clean(['q', 'w', 'e', 'Space']), {
+    3: ['q', 'w', 'e'],
+    5: ['a', 's', 'd', 'j', 'k'],
+    star: 'Space',
+  });
 });
 
-test('configs made under the game\'s earlier names still open', () => {
+test("configs made under the game's earlier names still open", () => {
   let c;
   for (const name of ['threefret', 'powerchord']) {
     c = Look.parse(`{"${name}": 1, "name": "Old", "look": {"notes": {"shape": "bar"}}}`);

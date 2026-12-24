@@ -1,7 +1,10 @@
 // The songs in SETLIST are licensed under CC BY 4.0, with credits in SONGS.md. The rest of this file is code, under the MIT license.
 // Built-in setlist (written in Strum) and the "roll a song" writer, which also outputs Strum.
 const SETLIST = [
-{ id:'gravel-crown', art:0, src:`strum 1
+  {
+    id: 'gravel-crown',
+    art: 0,
+    src: `strum 1
 title  "Gravel Crown"
 artist "The Loading Docks"
 bpm    122
@@ -100,9 +103,13 @@ section "Ring out" {
   play lastlow
   play crash
 }
-` },
+`,
+  },
 
-{ id:'last-tram-shuffle', art:1, src:`strum 1
+  {
+    id: 'last-tram-shuffle',
+    art: 1,
+    src: `strum 1
 title  "Last Tram Shuffle"
 artist "Marguerite & the Fares"
 bpm    116
@@ -181,9 +188,13 @@ section "Home" {
   play homelow
   play homekit
 }
-` },
+`,
+  },
 
-{ id:'paper-comet', art:2, src:`strum 1
+  {
+    id: 'paper-comet',
+    art: 2,
+    src: `strum 1
 title  "Paper Comet"
 artist "Second Hand Summer"
 bpm    164
@@ -282,9 +293,13 @@ section "Landing" {
   play endlow
   play endkit
 }
-` },
+`,
+  },
 
-{ id:'iron-weather', art:0, src:`strum 1
+  {
+    id: 'iron-weather',
+    art: 0,
+    src: `strum 1
 // This one is mostly generated. Change the seed and
 // every riff, solo and fill comes out different.
 title  "Iron Weather"
@@ -363,9 +378,13 @@ section "After" {
   play afterlow
   play afterkit
 }
-` },
+`,
+  },
 
-{ id:'layali-al-qamar', art:3, src:`strum 1
+  {
+    id: 'layali-al-qamar',
+    art: 3,
+    src: `strum 1
 title "Layali Al Qamar"
 artist "The Desert Roses"
 
@@ -542,9 +561,13 @@ section "Eternal Night" {
   play stringsbed
   chart none
 }
-` },
+`,
+  },
 
-{ id:'ode-to-joy', art:1, src:`strum 1
+  {
+    id: 'ode-to-joy',
+    art: 1,
+    src: `strum 1
 // Music: Ludwig van Beethoven, from the Ninth Symphony, 1824 (public domain).
 // This punk arrangement was written for Chartbuster.
 title  "Ode to Joy"
@@ -707,9 +730,13 @@ section "Amen" {
   play endkit
   chart gtr
 }
-` },
+`,
+  },
 
-{ id:'mountain-king', art:2, src:`strum 1
+  {
+    id: 'mountain-king',
+    art: 2,
+    src: `strum 1
 // Music: Edvard Grieg, from Peer Gynt, 1875 (public domain).
 // This metal arrangement was written for Chartbuster. The plan is Grieg's: one tune, three times over,
 // faster and louder until the mountain comes down. The crashes at the end are arranged freely.
@@ -925,10 +952,15 @@ section "Dawn" {
   play lastsky
   chart gtr
 }
-` },
+`,
+  },
 
-// the final boss
-{ id:'ember-and-crown', art:4, boss:true, src:`strum 1
+  // the final boss
+  {
+    id: 'ember-and-crown',
+    art: 4,
+    boss: true,
+    src: `strum 1
 // A hero's journey in twenty-eight scenes. One melody, the oath, runs through all of it:
 // a far-off horn, then a chorus, then a duel, then a crown.
 title  "The Ember and the Crown"
@@ -1476,20 +1508,77 @@ section "The Fire Still Burns" {
   play hit x2
   chart lead
 }
-` }
+`,
+  },
 ];
 
 function rollSong(seed) {
-  const r = Strum.rng(seed), pick = a => a[Math.floor(r() * a.length)], n = (a, b) => a + Math.floor(r() * (b - a + 1));
+  const r = Strum.rng(seed),
+    pick = (a) => a[Math.floor(r() * a.length)],
+    n = (a, b) => a + Math.floor(r() * (b - a + 1));
   const style = pick([
-    { mode:['minor','dorian'], bpm:[104,136], gtr:'guitar drive 0.7', beat:'k+h h s+h h  k+h k+h s+h h', big:'k+x o s+o o  k+o k+o s+o o', steps:8, lead:'guitar drive 0.85 vol 0.8 verb 0.4' },
-    { mode:['phrygian','minor'], bpm:[138,164], gtr:'guitar drive 0.95 tone 0.45', beat:'k+h k h k  s+h k h k', big:'k+x . o k  s+o . k o', steps:16, lead:'guitar drive 0.9 vol 0.75 verb 0.5' },
-    { mode:['major','mixolydian'], bpm:[148,176], gtr:'guitar drive 0.55', beat:'k+h s+h k+h s+h  k+h [k s+h] k+h s+h', big:'k+x o . o  s+o o k o', steps:8, lead:'square vol 0.5 verb 0.4' },
-    { mode:['dorian','minor'], bpm:[98,118], gtr:'clean drive 0.4', beat:'k+h h k+h h  s+h h h k', big:'k+x h k+h o  s+h h k+h o', steps:8, lead:'saw vol 0.5 verb 0.5' }]);
-  const key = pick(['E','F','G','A','B','C','D']), mode = pick(style.mode);
-  const prog = pick(mode === 'major' || mode === 'mixolydian' ? [['1','5,','6,','4,'],['1','4','5','4'],['6,','4,','1','5,']] : mode === 'phrygian' ? [['1','2','1','4'],['1','1','3','2']] : [['1','6,','3','7,'],['1','4','6,','7,'],['1','7,','6,','7,']]);
-  const title = pick(['Copper','Velvet','Broken','Paper','Midnight','Sugar','Hollow','Electric','Borrowed','Winter']) + ' ' + pick(['Highway','Antenna','Lions','Machine','Orchard','Riot','Telegram','Harbour','Parade','Engine']);
-  const hit = pick(['p! ~ ~ ~  . . Dp Dp','p! ~ ~ .  Dp . Dp .','p! ~ . Dp  ~ . Dp ~']);
+    {
+      mode: ['minor', 'dorian'],
+      bpm: [104, 136],
+      gtr: 'guitar drive 0.7',
+      beat: 'k+h h s+h h  k+h k+h s+h h',
+      big: 'k+x o s+o o  k+o k+o s+o o',
+      steps: 8,
+      lead: 'guitar drive 0.85 vol 0.8 verb 0.4',
+    },
+    {
+      mode: ['phrygian', 'minor'],
+      bpm: [138, 164],
+      gtr: 'guitar drive 0.95 tone 0.45',
+      beat: 'k+h k h k  s+h k h k',
+      big: 'k+x . o k  s+o . k o',
+      steps: 16,
+      lead: 'guitar drive 0.9 vol 0.75 verb 0.5',
+    },
+    {
+      mode: ['major', 'mixolydian'],
+      bpm: [148, 176],
+      gtr: 'guitar drive 0.55',
+      beat: 'k+h s+h k+h s+h  k+h [k s+h] k+h s+h',
+      big: 'k+x o . o  s+o o k o',
+      steps: 8,
+      lead: 'square vol 0.5 verb 0.4',
+    },
+    {
+      mode: ['dorian', 'minor'],
+      bpm: [98, 118],
+      gtr: 'clean drive 0.4',
+      beat: 'k+h h k+h h  s+h h h k',
+      big: 'k+x h k+h o  s+h h k+h o',
+      steps: 8,
+      lead: 'saw vol 0.5 verb 0.5',
+    },
+  ]);
+  const key = pick(['E', 'F', 'G', 'A', 'B', 'C', 'D']),
+    mode = pick(style.mode);
+  const prog = pick(
+    mode === 'major' || mode === 'mixolydian'
+      ? [
+          ['1', '5,', '6,', '4,'],
+          ['1', '4', '5', '4'],
+          ['6,', '4,', '1', '5,'],
+        ]
+      : mode === 'phrygian'
+        ? [
+            ['1', '2', '1', '4'],
+            ['1', '1', '3', '2'],
+          ]
+        : [
+            ['1', '6,', '3', '7,'],
+            ['1', '4', '6,', '7,'],
+            ['1', '7,', '6,', '7,'],
+          ],
+  );
+  const title =
+    pick(['Copper', 'Velvet', 'Broken', 'Paper', 'Midnight', 'Sugar', 'Hollow', 'Electric', 'Borrowed', 'Winter']) +
+    ' ' +
+    pick(['Highway', 'Antenna', 'Lions', 'Machine', 'Orchard', 'Riot', 'Telegram', 'Harbour', 'Parade', 'Engine']);
+  const hit = pick(['p! ~ ~ ~  . . Dp Dp', 'p! ~ ~ .  Dp . Dp .', 'p! ~ . Dp  ~ . Dp ~']);
   return `strum 1
 // Rolled with seed ${seed}. Edit anything.
 title  "${title}"
@@ -1497,19 +1586,19 @@ artist "Seed ${seed}"
 seed   ${seed}
 bpm    ${n(...style.bpm)}
 key    ${key} ${mode}
-color  "${pick(['#a3122f','#0f5c8a','#b8430b','#1d5b4f','#7a1f5c','#7a5200'])}"
+color  "${pick(['#a3122f', '#0f5c8a', '#b8430b', '#1d5b4f', '#7a1f5c', '#7a5200'])}"
 
 inst gtr  = ${style.gtr}
 inst lead = ${style.lead}
 inst low  = bass
 inst kit  = drums
 
-gen  main on gtr bars 4 steps ${style.steps} density 0.${n(55,75)} low 1 high ${n(4,6)} hold 0.2
-gen  solo on lead bars 4 steps ${pick([8,16])} density 0.7 low 5 high 13 leap ${n(2,4)}
+gen  main on gtr bars 4 steps ${style.steps} density 0.${n(55, 75)} low 1 high ${n(4, 6)} hold 0.2
+gen  solo on lead bars 4 steps ${pick([8, 16])} density 0.7 low 5 high 13 leap ${n(2, 4)}
 gen  tune on lead bars 4 steps 8 density 0.55 low 3 high 10 hold 0.8
 riff root on low { 1*8 }
-riff wall on gtr { ${prog.map(d => d + hit.replaceAll('D', d)).join(' | ')} }
-riff deep on low { ${prog.map(d => d + '*8').join(' | ')} }
+riff wall on gtr { ${prog.map((d) => d + hit.replaceAll('D', d)).join(' | ')} }
+riff deep on low { ${prog.map((d) => d + '*8').join(' | ')} }
 riff beat on kit { ${style.beat} }
 riff loud on kit { ${style.big} }
 riff fill on kit { k+h h s+h h  [s s] [t t] [t f] [f f] }

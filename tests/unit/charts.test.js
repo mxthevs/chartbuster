@@ -4,7 +4,10 @@ const assert = require('node:assert/strict');
 const { Strum, SETLIST, rollSong } = require('../game.js');
 const { fingerprints } = require('../songs.js');
 
-const sources = [...SETLIST.map(s => [s.id, s.src]), ...Array.from({ length: 100 }, (_, i) => [`roll ${i + 1}`, rollSong(i + 1)])];
+const sources = [
+  ...SETLIST.map((s) => [s.id, s.src]),
+  ...Array.from({ length: 100 }, (_, i) => [`roll ${i + 1}`, rollSong(i + 1)]),
+];
 
 test('built-in songs play and chart exactly as before', () => {
   // If this fails on purpose, run "pnpm snapshot" and review the diff.
@@ -12,7 +15,10 @@ test('built-in songs play and chart exactly as before', () => {
 });
 
 test('Easy and Medium use three lanes, Hard and Expert five', () => {
-  assert.deepEqual(Strum.LEVELS.map(l => l.lanes), [3, 3, 5, 5]);
+  assert.deepEqual(
+    Strum.LEVELS.map((l) => l.lanes),
+    [3, 3, 5, 5],
+  );
   for (const [id, src] of sources) {
     const song = Strum.compile(src);
     Strum.LEVELS.forEach((level, i) => {
@@ -43,7 +49,7 @@ test('no lane holds two notes at once', () => {
 
 test('hand-written charts fold five lanes into three', () => {
   const src = 'inst g = guitar\nriff a on g { 1 }\nsection "s" { play a chart { 1 2 3 4 5 } }';
-  const lanes = i => new Set(Strum.chart(Strum.compile(src), i).map(g => g.lane));
+  const lanes = (i) => new Set(Strum.chart(Strum.compile(src), i).map((g) => g.lane));
   assert.deepEqual([...lanes(3)].sort(), [0, 1, 2, 3, 4]);
   assert.ok(Math.max(...lanes(0)) <= 2);
 });
@@ -51,12 +57,19 @@ test('hand-written charts fold five lanes into three', () => {
 test('the classical tunes have the right notes', () => {
   const NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
   const opening = (id, inst, section, count) => {
-    const song = Strum.compile(SETLIST.find(s => s.id === id).src);
-    const sec = song.sections.findIndex(s => s.name === section);
-    return song.events.filter(e => e.inst === inst && e.sec === sec).slice(0, count).map(e => NAMES[e.notes[0] % 12]).join(' ');
+    const song = Strum.compile(SETLIST.find((s) => s.id === id).src);
+    const sec = song.sections.findIndex((s) => s.name === section);
+    return song.events
+      .filter((e) => e.inst === inst && e.sec === sec)
+      .slice(0, count)
+      .map((e) => NAMES[e.notes[0] % 12])
+      .join(' ');
   };
   assert.equal(opening('ode-to-joy', 'organ', 'A Quiet Hymn', 15), 'F# F# G A A G F# E D D E F# F# E E');
   assert.equal(opening('ode-to-joy', 'lead', 'Spark', 14), 'E E F# D E F# G F# D E F# G F# E');
-  assert.equal(opening('mountain-king', 'pluck', 'The Gate', 26), 'B C# D E F# D F# F C# F E C E B C# D E F# D F# B A F# D F# A');
+  assert.equal(
+    opening('mountain-king', 'pluck', 'The Gate', 26),
+    'B C# D E F# D F# F C# F E C E B C# D E F# D F# B A F# D F# A',
+  );
   assert.equal(opening('mountain-king', 'pluck', 'Something Moves', 13), 'F# G# A# B C# A# C# D A# D C# A# C#');
 });

@@ -3,9 +3,11 @@ const { createHash } = require('node:crypto');
 const { Strum, SETLIST } = require('./game.js');
 
 // Round first, so a different processor's last decimal place is not reported as a change.
-const hash = value => createHash('sha256')
-  .update(JSON.stringify(value, (key, v) => (typeof v === 'number' ? Math.round(v * 1e4) / 1e4 : v)))
-  .digest('hex').slice(0, 16);
+const hash = (value) =>
+  createHash('sha256')
+    .update(JSON.stringify(value, (key, v) => (typeof v === 'number' ? Math.round(v * 1e4) / 1e4 : v)))
+    .digest('hex')
+    .slice(0, 16);
 
 function fingerprint(source) {
   const song = Strum.compile(source);
@@ -16,5 +18,5 @@ function fingerprint(source) {
   return { seconds: Math.round(song.length), events: song.events.length, music: hash(song.events), charts };
 }
 
-const fingerprints = () => Object.fromEntries(SETLIST.map(s => [s.id, fingerprint(s.src)]));
+const fingerprints = () => Object.fromEntries(SETLIST.map((s) => [s.id, fingerprint(s.src)]));
 module.exports = { fingerprints };

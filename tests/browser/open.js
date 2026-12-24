@@ -10,21 +10,34 @@ let browser;
 async function open({ saved, savedAs = 'chartbuster', ...context } = {}) {
   browser ||= await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   const ctx = await browser.newContext({ viewport: { width: 1180, height: 820 }, ...context });
-  await ctx.route('**/app.js', route => {
+  await ctx.route('**/app.js', (route) => {
     const source = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
     if (!source.includes(MARK)) throw new Error('tests/browser/open.js can no longer find its place in app.js');
-    return route.fulfill({ contentType: 'text/javascript', body: source.replace(MARK, `  window.__t = { stage, DB, settings, calib, results };\n${MARK}`) });
+    return route.fulfill({
+      contentType: 'text/javascript',
+      body: source.replace(MARK, `  window.__t = { stage, DB, settings, calib, results };\n${MARK}`),
+    });
   });
   const outside = []; // the game must work without a network: anything it asks for is refused, and listed here
-  await ctx.route(/^https?:/, route => { outside.push(route.request().url()); return route.abort(); });
+  await ctx.route(/^https?:/, (route) => {
+    outside.push(route.request().url());
+    return route.abort();
+  });
   const page = await ctx.newPage();
   page.errors = [];
   page.outside = outside;
-  page.on('pageerror', e => page.errors.push(e.message));
+  page.on('pageerror', (e) => page.errors.push(e.message));
   await page.goto(pathToFileURL(path.join(root, 'index.html')).href);
   await page.waitForFunction(() => window.__t);
-  if (saved) { // a second visit. Not an init script: touching storage that early can hide what a reload should find
-    await page.evaluate(([key, value]) => { localStorage.clear(); localStorage[key] = value; }, [savedAs, JSON.stringify(saved)]);
+  if (saved) {
+    // a second visit. Not an init script: touching storage that early can hide what a reload should find
+    await page.evaluate(
+      ([key, value]) => {
+        localStorage.clear();
+        localStorage[key] = value;
+      },
+      [savedAs, JSON.stringify(saved)],
+    );
     await page.reload();
     await page.waitForFunction(() => window.__t);
   }

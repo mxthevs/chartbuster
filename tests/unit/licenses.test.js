@@ -7,6 +7,14 @@ const { Strum, SETLIST } = require('../game.js');
 
 test('every built-in song is credited in SONGS.md', () => {
   const credits = fs.readFileSync(path.join(__dirname, '..', '..', 'SONGS.md'), 'utf8');
-  const rows = [...credits.matchAll(/^\| (.+?) \| (.+?) \|$/gm)].slice(1).map(m => [m[1], m[2].replace(', arranged for Chartbuster', '')]);
-  assert.deepEqual(rows, SETLIST.map(s => { const { title, artist } = Strum.compile(s.src); return [title, artist]; }));
+  const rows = [...credits.matchAll(/^\| (.+?) \| (.+?) \|$/gm)]
+    .slice(1)
+    .map((m) => [m[1], m[2].replace(', arranged for Chartbuster', '')]);
+  assert.deepEqual(
+    rows,
+    SETLIST.map((s) => {
+      const { title, artist } = Strum.compile(s.src);
+      return [title, artist];
+    }),
+  );
 });
