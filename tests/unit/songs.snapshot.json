@@ -1,0 +1,218 @@
+{
+  "gravel-crown": {
+    "seconds": 89,
+    "events": 1176,
+    "music": "448649be57d16e4e",
+    "charts": [
+      {
+        "level": "Easy",
+        "notes": 87,
+        "hash": "e24caab0aef65e99"
+      },
+      {
+        "level": "Medium",
+        "notes": 147,
+        "hash": "5bf00d538c8af2ea"
+      },
+      {
+        "level": "Hard",
+        "notes": 274,
+        "hash": "80f9fc6e63e116c5"
+      },
+      {
+        "level": "Expert",
+        "notes": 379,
+        "hash": "fb27d943da4c2855"
+      }
+    ]
+  },
+  "last-tram-shuffle": {
+    "seconds": 97,
+    "events": 1180,
+    "music": "f04f487f40dd5957",
+    "charts": [
+      {
+        "level": "Easy",
+        "notes": 93,
+        "hash": "374367d4e56bc154"
+      },
+      {
+        "level": "Medium",
+        "notes": 177,
+        "hash": "9b28a2689e9a8c86"
+      },
+      {
+        "level": "Hard",
+        "notes": 323,
+        "hash": "32940defc15a6c80"
+      },
+      {
+        "level": "Expert",
+        "notes": 408,
+        "hash": "09e31df7e1a45e8c"
+      }
+    ]
+  },
+  "paper-comet": {
+    "seconds": 66,
+    "events": 1245,
+    "music": "4471313ad55afd25",
+    "charts": [
+      {
+        "level": "Easy",
+        "notes": 88,
+        "hash": "ed1df11df709bbc3"
+      },
+      {
+        "level": "Medium",
+        "notes": 158,
+        "hash": "64c34aa5f4af1dce"
+      },
+      {
+        "level": "Hard",
+        "notes": 287,
+        "hash": "d04b30af78582d1e"
+      },
+      {
+        "level": "Expert",
+        "notes": 329,
+        "hash": "d996ae79aa52f12d"
+      }
+    ]
+  },
+  "iron-weather": {
+    "seconds": 86,
+    "events": 1767,
+    "music": "76e6a811003eab77",
+    "charts": [
+      {
+        "level": "Easy",
+        "notes": 96,
+        "hash": "d021c643240f8a94"
+      },
+      {
+        "level": "Medium",
+        "notes": 193,
+        "hash": "4ad42dd0b0fd5fe5"
+      },
+      {
+        "level": "Hard",
+        "notes": 374,
+        "hash": "147eaf40dc0225e0"
+      },
+      {
+        "level": "Expert",
+        "notes": 488,
+        "hash": "dd9900231d89fe3a"
+      }
+    ]
+  },
+  "layali-al-qamar": {
+    "seconds": 209,
+    "events": 2488,
+    "music": "5e496770b02f1602",
+    "charts": [
+      {
+        "level": "Easy",
+        "notes": 160,
+        "hash": "51b4dc13a5c44520"
+      },
+      {
+        "level": "Medium",
+        "notes": 305,
+        "hash": "6d125eaa02537593"
+      },
+      {
+        "level": "Hard",
+        "notes": 465,
+        "hash": "a6da591eb20260f5"
+      },
+      {
+        "level": "Expert",
+        "notes": 561,
+        "hash": "8e90e1e7cd775f20"
+      }
+    ]
+  },
+  "ode-to-joy": {
+    "seconds": 140,
+    "events": 2500,
+    "music": "988df9187311cb59",
+    "charts": [
+      {
+        "level": "Easy",
+        "notes": 187,
+        "hash": "56f34ce619584e04"
+      },
+      {
+        "level": "Medium",
+        "notes": 333,
+        "hash": "5b6f586c07d054d1"
+      },
+      {
+        "level": "Hard",
+        "notes": 521,
+        "hash": "85e91b26acf09995"
+      },
+      {
+        "level": "Expert",
+        "notes": 547,
+        "hash": "cfbaa6c7627a3b40"
+      }
+    ]
+  },
+  "mountain-king": {
+    "seconds": 139,
+    "events": 2188,
+    "music": "1d6c7198d4bcd4a0",
+    "charts": [
+      {
+        "level": "Easy",
+        "notes": 163,
+        "hash": "c0334918fed6510f"
+      },
+      {
+        "level": "Medium",
+        "notes": 312,
+        "hash": "a11399111eeb1658"
+      },
+      {
+        "level": "Hard",
+        "notes": 579,
+        "hash": "5d6b633c568f7b31"
+      },
+      {
+        "level": "Expert",
+        "notes": 635,
+        "hash": "4843d25021f876eb"
+      }
+    ]
+  },
+  "ember-and-crown": {
+    "seconds": 407,
+    "events": 9151,
+    "music": "a764128a16660b38",
+    "charts": [
+      {
+        "level": "Easy",
+        "notes": 529,
+        "hash": "646dac69ea262d94"
+      },
+      {
+        "level": "Medium",
+        "notes": 988,
+        "hash": "25a90d724becf14f"
+      },
+      {
+        "level": "Hard",
+        "notes": 1577,
+        "hash": "1e0eff32aea37a9f"
+      },
+      {
+        "level": "Expert",
+        "notes": 2533,
+        "hash": "0e466529d31bc72c"
+      }
+    ]
+  }
+}

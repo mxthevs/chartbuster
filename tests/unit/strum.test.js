@@ -1,0 +1,102 @@
+// The language: what compiles, what it means, and what the errors say.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { Strum, SETLIST, BLANK, rollSong } = require('../game.js');
+
+const HEAD = 'inst g = guitar\ninst k = drums\n';
+const song = (riff, head = HEAD, more = '') => Strum.compile(`${head}riff a on g { ${riff} }\nsection "s" { play a ${more} }`);
+const fails = (source, line, pattern) => assert.throws(() => Strum.compile(source), e => {
+  assert.equal(e.constructor.name, 'StrumError', `${e.name}: ${e.message}`);
+  if (line) assert.equal(e.line, line, e.message);
+  assert.match(e.message, pattern);
+  return true;
+});
+const pitches = s => s.events.map(e => e.notes.map(n => n % 12).sort((a, b) => a - b).join('+'));
+
+test('built-in songs and the blank song compile', () => {
+  for (const s of [...SETLIST, { src: BLANK }]) assert.ok(Strum.compile(s.src).events.length > 0);
+});
+
+test('the same source always gives the same song', () => {
+  for (const s of SETLIST) assert.deepEqual(Strum.compile(s.src).events, Strum.compile(s.src).events);
+  assert.equal(rollSong(5), rollSong(5));
+});
+
+test('300 rolled songs compile and chart', () => {
+  for (let seed = 1; seed <= 300; seed++) Strum.chart(Strum.compile(rollSong(seed)), 3);
+});
+
+test('a line break ends the bar, with or without a bar line', () => {
+  const times = r => song(r).events.map(e => e.t);
+  assert.deepEqual(times('1 2 3 4\n5 6 7 1'), times('1 2 3 4 |\n5 6 7 1'));
+});
+
+test('a hold carries over a line break', () => {
+  const s = song('1 . . 2\n~ ~ ~ ~');
+  assert.equal(s.events.length, 2);
+  assert.equal(s.events[1].d, 5);
+});
+
+test('scales have the right notes in C', () => {
+  const scales = {
+    major: [0, 2, 4, 5, 7, 9, 11], ionian: [0, 2, 4, 5, 7, 9, 11], dorian: [0, 2, 3, 5, 7, 9, 10],
+    phrygian: [0, 1, 3, 5, 7, 8, 10], lydian: [0, 2, 4, 6, 7, 9, 11], mixolydian: [0, 2, 4, 5, 7, 9, 10],
+    minor: [0, 2, 3, 5, 7, 8, 10], aeolian: [0, 2, 3, 5, 7, 8, 10], 'natural minor': [0, 2, 3, 5, 7, 8, 10],
+    locrian: [0, 1, 3, 5, 6, 8, 10], harmonic: [0, 2, 3, 5, 7, 8, 11], 'harmonic minor': [0, 2, 3, 5, 7, 8, 11],
+    'melodic minor': [0, 2, 3, 5, 7, 9, 11], pentatonic: [0, 3, 5, 7, 10], 'minor pentatonic': [0, 3, 5, 7, 10],
+    'major pentatonic': [0, 2, 4, 7, 9], blues: [0, 3, 5, 6, 7, 10],
+  };
+  for (const [name, want] of Object.entries(scales)) {
+    const s = song(want.map((_, i) => i + 1).join(' '), `key C ${name}\n${HEAD}`);
+    assert.deepEqual(s.events.map(e => e.notes[0] % 12), want, name);
+  }
+});
+
+test('the chord tips in the guide are true', () => {
+  const chord = (key, c) => pitches(song(c, `key C ${key}\n${HEAD}`))[0];
+  assert.equal(chord('major pentatonic', '1+3+4'), '0+4+7');
+  assert.equal(chord('minor pentatonic', '1+2+4'), '0+3+7');
+  assert.equal(chord('blues', '1+2+5'), '0+3+7');
+  assert.equal(chord('locrian', '1+5'), '0+6');
+});
+
+test('errors name the mistake and its line', () => {
+  fails('riff a on x {1}', 1, /x/);
+  fails(HEAD + 'riff a on g {1}\nsection "s" { play b }', 4, /b/);
+  fails(HEAD + 'riff a on g {1}\nsection "s" {\n play a slow\n play a\n}', 5, /slow.*needs a number/);
+  fails(HEAD + 'riff a on g {1}\nsection "s" { play g }', 4, /is an instrument, not a riff/);
+  fails(HEAD + 'riff a on g { 1 q }', 3, /q/);
+  fails(HEAD + 'riff a on g { 1 2', null, /./);
+  fails('', null, /./);
+});
+
+test('runaway programs are stopped with an error', () => {
+  const end = 'riff a on g {1}\nsection "s" { play a }';
+  fails(HEAD + 'repeat 400 { repeat 400 { let z = 1 } }\n' + end, null, /too long/);
+  fails(HEAD + 'def f(x) { f(x) f(x) }\nf(1)\n' + end, null, /keeps calling itself/);
+  fails(HEAD + 'riff a on g {1}\nsection "s" x99999 { play a }', 4, /from 1 to 64/);
+});
+
+test('names from JavaScript are ordinary names', () => {
+  const s = Strum.compile('inst constructor = guitar\nriff toString on constructor {1}\nsection "x" { play toString }');
+  assert.equal(s.events.length, 1);
+});
+
+// ---- Known problems. `todo` tests are allowed to fail: remove the flag with the fix. ----
+const nested = n => `${HEAD}riff a on g { ${'['.repeat(n)}1${']'.repeat(n)} }\nsection "s" { play a }`;
+
+test('very deep brackets give a StrumError, not a crash', { todo: 'RangeError today' }, () => {
+  fails(nested(20000), null, /./);
+});
+
+test('nested repeats are refused before they are expanded', { todo: 'expands first, then counts' }, () => {
+  const started = performance.now();
+  assert.throws(() => song('[[[[1]*99]*99]*99]*9'));
+  assert.ok(performance.now() - started < 100, `took ${Math.round(performance.now() - started)} ms`);
+});
+
+test('a riff that is far too long is refused quickly', { todo: 'time grows with the square of the length' }, () => {
+  const started = performance.now();
+  assert.throws(() => song('1 '.repeat(40000)));
+  assert.ok(performance.now() - started < 200, `took ${Math.round(performance.now() - started)} ms`);
+});

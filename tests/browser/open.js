@@ -1,0 +1,32 @@
+// Opens the real game in Chromium. window.__t exposes the page's own objects, for tests only.
+const { chromium } = require('playwright');
+const fs = require('node:fs');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+const root = path.join(__dirname, '..', '..');
+const MARK = '  // keep the place across';
+
+let browser;
+async function open({ saved, savedAs = 'chartbuster', ...context } = {}) {
+  browser ||= await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
+  const ctx = await browser.newContext({ viewport: { width: 1180, height: 820 }, ...context });
+  await ctx.route('**/app.js', route => {
+    const source = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+    if (!source.includes(MARK)) throw new Error('tests/browser/open.js can no longer find its place in app.js');
+    return route.fulfill({ contentType: 'text/javascript', body: source.replace(MARK, `  window.__t = { stage, DB, settings, calib, results };\n${MARK}`) });
+  });
+  await ctx.route(/^https?:/, route => route.abort()); // web fonts: not needed, and no network in tests
+  const page = await ctx.newPage();
+  page.errors = [];
+  page.on('pageerror', e => page.errors.push(e.message));
+  await page.goto(pathToFileURL(path.join(root, 'index.html')).href);
+  await page.waitForFunction(() => window.__t);
+  if (saved) { // a second visit. Not an init script: touching storage that early can hide what a reload should find
+    await page.evaluate(([key, value]) => { localStorage.clear(); localStorage[key] = value; }, [savedAs, JSON.stringify(saved)]);
+    await page.reload();
+    await page.waitForFunction(() => window.__t);
+  }
+  return page;
+}
+const close = () => browser?.close();
+module.exports = { open, close };

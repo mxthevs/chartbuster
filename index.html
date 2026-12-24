@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chartbuster rhythm game</title>
+<meta name="claude:search" content="A guitar rhythm game for phones and computers, in the style of Guitar Hero, Clone Hero and YARG. Notes ride down a fretboard and the player taps three pads, or five on Hard and Expert, at the bottom or uses keyboard keys they can change. Every song is written in Strum Lang, a small song language with a built-in editor, live chart preview, language guide and random song writer. Players can change lane colours, note shapes, the neck and the background, and share the look as a config file. Looks like a stack of bold rock gig posters.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Bowlby+One&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="menu" class="screen">
+  <header class="col"><h1>Chartbuster</h1><button id="openset">Settings</button></header>
+  <div id="deck" tabindex="0" aria-label="Setlist"></div>
+  <footer><div class="col">
+    <div class="row"><button class="arrow" id="prev" aria-label="Previous song">&#8249;</button><div id="best" class="grow"></div><button class="arrow" id="next" aria-label="Next song">&#8250;</button></div>
+    <div class="seg" id="level"></div>
+    <button class="main" id="go">Play</button>
+    <div class="row"><button class="grow" id="toedit">Open the code</button><button class="grow" id="roll">Roll a new song</button></div>
+    <p id="hint"></p>
+  </div></footer>
+</main>
+
+<section id="play" class="screen" hidden>
+  <canvas id="stage" aria-label="Note highway"></canvas>
+  <div id="prog"><i></i></div>
+  <div id="hud" class="col"><div><div id="score">0</div><div id="streak"></div></div><button id="pause" aria-label="Pause"><svg width="18" height="18" viewBox="0 0 18 18" fill="#fff"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg></button></div>
+  <div id="banner"></div><div id="count"></div>
+  <div class="sheet" id="paused" hidden><div class="col"><h2>Paused</h2><button class="main" id="resume">Keep playing</button><button id="restart">Start again</button><button id="quit">Leave the stage</button></div></div>
+</section>
+
+<section id="result" class="screen" hidden><div class="col">
+  <div id="stars"></div><div><h2 id="rtitle"></h2><p id="rsub"></p></div><div id="points"></div>
+  <dl id="rstats"></dl><div class="bars" id="rbars"></div><p id="rextra"></p><p id="rtip"></p><button id="recal" hidden>Calibrate the timing</button>
+  <button class="main" id="again">Play again</button><button id="back">Back</button>
+</div></section>
+
+<section id="calib" class="screen" hidden></section>
+<section id="settings" class="screen" hidden></section>
+
+<section id="edit" class="screen" hidden>
+  <header><div class="col"><button id="leave">Back</button><h2 id="etitle"></h2><button id="menu2">Song</button><button id="guide">Guide</button></div></header>
+  <div class="col"><canvas id="map" aria-label="Chart preview. Tap to listen from there."></canvas></div>
+  <div id="code"><pre aria-hidden="true"></pre><textarea id="src" aria-label="Song code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div>
+  <div class="col"><div id="msg" role="status"></div><div id="keys"></div><div id="tools"><button id="listen">Listen</button><button class="main" id="try">Play it</button></div></div>
+</section>
+
+<dialog id="dguide"><div class="row"><h2>Strum Lang guide</h2><button id="cguide">Done</button></div><p style="margin-top:10px">Strum describes the music and the note chart in one file. To have an AI write songs for you, copy this guide into a chat and ask for one.</p><button id="copyguide" style="margin-top:12px">Copy the guide</button><div id="ref"></div></dialog>
+<dialog id="dsong"><div class="row"><h2>This song</h2><button id="csong">Done</button></div><div style="display:grid;gap:8px;margin-top:16px"><button id="copysrc">Copy the code</button><button id="newsong">New blank song</button><button id="rollin">Roll a new song</button><button id="dup">Duplicate</button><button id="del" class="quiet">Delete</button></div></dialog>
+
+<script src="strum.js"></script><script src="songs.js"></script><script src="audio.js"></script><script src="keys.js"></script><script src="look.js"></script><script src="stage.js"></script><script src="calib.js"></script><script src="picker.js"></script><script src="settings.js"></script><script src="app.js"></script>
+</body>
+</html>
