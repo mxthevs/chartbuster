@@ -12,7 +12,9 @@ Tests on Firefox, Safari, phones and Bluetooth headphones help most, because so 
 
 The [README](README.md#test) says how to set up and run the tests. The game is plain HTML, CSS and JavaScript with no build step: edit a file and reload `index.html`.
 
-- Run `pnpm test` and `pnpm test:browser` before you send a change. Both must pass.
+- Run `pnpm check` before you send a change. It checks the formatting, runs the linter and runs all the tests.
+- `pnpm format` lays out the code for you, 120 columns wide, with docblocks of 80.
+- A function has at most 60 lines and a complexity of 10. Older code that breaks these rules is listed in `eslint-suppressions.json`. Never add to that list. If your change makes an entry unnecessary, `pnpm lint --prune-suppressions` removes it.
 - Fix one thing at a time. Keep clean-ups apart from fixes.
 - Add a test for a bug you fix, and check that it fails without the fix.
 - A change to the sound needs ears. Say what to listen for, because the tests cannot tell whether a song sounds good.

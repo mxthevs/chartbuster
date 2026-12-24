@@ -6,6 +6,7 @@ Needs Node 26, version 26.15.0 or newer, for its security fixes. `pnpm install` 
 |---|---|---|---|
 | `pnpm test` | Language, charts, config files, key bindings | Nothing to install | About 6 seconds |
 | `pnpm test:browser` | Taps, scoring, sound, settings, calibrator, and hostile songs and configs, fonts, in Chromium | `pnpm install`, then `pnpm exec playwright install chromium` | About 35 seconds |
+| `pnpm check` | The formatting, the linter and both suites. Run it before every push | The same as `pnpm test:browser` | About 40 seconds |
 | `pnpm screenshots` | That every screen looks as it did in the last commit, on a phone and on a desktop | The same as `pnpm test:browser` | About 45 seconds |
 | `pnpm snapshot` | Nothing: it records how the built-in songs play now | Nothing to install | A few seconds |
 | `pnpm snapshot:others` | Nothing: the same for 1,500 rolled songs and the small songs in `language-songs.js` | Nothing to install | About 6 seconds |

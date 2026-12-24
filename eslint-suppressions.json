@@ -1,0 +1,96 @@
+{
+  "app.js": {
+    "@stylistic/max-len": {
+      "count": 26
+    },
+    "complexity": {
+      "count": 2
+    }
+  },
+  "audio.js": {
+    "@stylistic/max-len": {
+      "count": 1
+    },
+    "complexity": {
+      "count": 3
+    },
+    "max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "calib.js": {
+    "@stylistic/max-len": {
+      "count": 6
+    },
+    "complexity": {
+      "count": 3
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "keys.js": {
+    "@stylistic/max-len": {
+      "count": 1
+    }
+  },
+  "look.js": {
+    "@stylistic/max-len": {
+      "count": 3
+    },
+    "complexity": {
+      "count": 3
+    },
+    "max-lines-per-function": {
+      "count": 3
+    }
+  },
+  "picker.js": {
+    "@stylistic/max-len": {
+      "count": 3
+    },
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "settings.js": {
+    "@stylistic/max-len": {
+      "count": 20
+    },
+    "complexity": {
+      "count": 4
+    },
+    "max-lines-per-function": {
+      "count": 3
+    }
+  },
+  "songs.js": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "stage.js": {
+    "complexity": {
+      "count": 6
+    },
+    "max-lines-per-function": {
+      "count": 3
+    }
+  },
+  "strum.js": {
+    "@stylistic/max-len": {
+      "count": 19
+    },
+    "complexity": {
+      "count": 10
+    },
+    "max-lines-per-function": {
+      "count": 7
+    }
+  },
+  "tests/browser/play.test.js": {
+    "max-lines-per-function": {
+      "count": 1
+    }
+  }
+}
