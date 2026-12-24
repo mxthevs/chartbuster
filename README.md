@@ -1,6 +1,67 @@
 # Chartbuster
 
-A rhythm game for phones and computers. Its songs are written in Strum Lang, a small language that describes the music and the notes to play in one file.
+A free rhythm game for phones and computers. Its songs are written in Strum Lang, a small language that describes the music and the notes to play in one file.
+
+![Five coloured lanes run towards the player, with notes about to reach the pads](docs/screenshot.png)
+
+- Eight built-in songs, and a button that writes new ones.
+- Four levels: three lanes on Easy and Medium, five on Hard and Expert.
+- A song editor with a live preview of the notes.
+- Colours, note shapes and keys you can change, and share as a config file.
+
+## Play
+
+Download this repository and open `index.html` in a browser. There is nothing to install or build, and it works offline.
+
+| | Keys |
+|---|---|
+| Easy and Medium | `A` `S` `J` |
+| Hard and Expert | `A` `S` `D` `J` `K` |
+| Star power | `Space` |
+| Pause | `Esc` |
+
+On a touch screen, tap the pads. If your taps feel early or late, use **Settings > Timing** to calibrate, especially with Bluetooth headphones.
+
+So far the game has been tested only in Chromium. Firefox, Safari and real phones still need testing.
+
+## Write a song
+
+In the game, choose **Open the code**, then **Song > New blank song**, and replace the code with this:
+
+```
+strum 1
+title  "First Light"
+artist "You"
+bpm    120
+key    E minor
+
+inst gtr = guitar drive 0.7
+inst low = bass
+inst kit = drums
+
+// Numbers are notes of the key, . is a rest and ~ holds the last note
+riff main on gtr { 1p! . 1 3  4 . 3 . | 1p! . 1 3  5 ~ ~ . }
+riff root on low { 1*8 }
+riff beat on kit { k h s h  k+h k s h }
+
+section "Verse" x2 { play main  play root  play beat }
+section "Lift" x2  { play main up 2  play root up 2  play beat  star 1..2 }
+```
+
+**Listen** plays it, and **Play it** starts the game. **Guide** explains the whole language. Songs start with their language version, and [the rules for versions](docs/strum-versions.md) say what will never change.
+
+## Test
+
+You need [Node](https://nodejs.org) 26.15.0 or newer within version 26, and [pnpm](https://pnpm.io).
+
+```bash
+pnpm install
+pnpm exec playwright install chromium
+pnpm test
+pnpm test:browser
+```
+
+[tests/README.md](tests/README.md) says what each suite checks. If Chromium does not start on Linux, `pnpm exec playwright install-deps chromium` installs the system libraries it needs.
 
 ## License
 
