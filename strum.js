@@ -1,7 +1,7 @@
 // Strum: a small language that describes a song AND its note chart (3 lanes on Easy and Medium, 5 on Hard and Expert).
 // Strum.compile(source, {rate}) -> song.  Strum.chart(song, level) -> gems.
 // Pipeline: source text -> parse() -> AST -> run() -> timed events -> chart() -> gems.
-const Strum = (() => {
+export const Strum = (() => {
   const SCALES = {
     major: [0, 2, 4, 5, 7, 9, 11],
     minor: [0, 2, 3, 5, 7, 8, 10],
@@ -1324,4 +1324,3 @@ const Strum = (() => {
 
   return { compile, chart, LEVELS, GUIDE, guideText, StrumError, rng, SCALES, KINDS };
 })();
-if (typeof module !== 'undefined') module.exports = Strum;

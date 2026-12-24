@@ -2,6 +2,7 @@
   "name": "chartbuster",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "license": "MIT AND CC-BY-4.0 AND OFL-1.1",
   "description": "A rhythm game whose songs are written in code",
   "engines": {

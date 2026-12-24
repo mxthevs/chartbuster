@@ -1,4 +1,13 @@
 // Screens: setlist, stage, results, editor, settings.
+import { Sound } from './audio.js';
+import { Calibrator } from './calib.js';
+import { Keys } from './keys.js';
+import { Look } from './look.js';
+import { Settings } from './settings.js';
+import { BLANK, SETLIST, rollSong } from './songs.js';
+import { LANES, Stage, shade } from './stage.js';
+import { Strum } from './strum.js';
+
 {
   const $ = (id) => document.getElementById(id),
     esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');

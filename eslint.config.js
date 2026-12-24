@@ -2,18 +2,6 @@ import js from '@eslint/js';
 import stylistic from '@stylistic/eslint-plugin';
 import globals from 'globals';
 
-// Until the source uses modules, these files share what they define through the page.
-const SHARED = {
-  'strum.js': ['Strum'],
-  'songs.js': ['SETLIST', 'rollSong', 'BLANK'],
-  'audio.js': ['Sound'],
-  'keys.js': ['Keys'],
-  'look.js': ['Look'],
-  'stage.js': ['LANES', 'RULES', 'shade', 'outline', 'starPath', 'Stage'],
-  'calib.js': ['Calibrator'],
-  'picker.js': ['Picker'],
-  'settings.js': ['Settings'],
-};
 const readonly = (names) => Object.fromEntries(names.map((name) => [name, 'readonly']));
 
 // Existing code that breaks a rule is listed in eslint-suppressions.json. New code must follow them all.
@@ -23,7 +11,7 @@ export default [
   js.configs.recommended,
   {
     plugins: { '@stylistic': stylistic },
-    languageOptions: { globals: globals.node },
+    languageOptions: { sourceType: 'module' },
     rules: {
       complexity: ['error', 10],
       'max-lines-per-function': ['error', { max: 60, skipBlankLines: true, skipComments: true }],
@@ -33,20 +21,8 @@ export default [
       'prefer-const': 'error',
     },
   },
-  {
-    files: ['*.js'],
-    ignores: ['eslint.config.js'],
-    languageOptions: {
-      sourceType: 'script',
-      globals: { ...globals.browser, module: 'readonly', ...readonly(Object.values(SHARED).flat()) },
-    },
-  },
-  // A file may define its own shared names, and does not use them itself
-  ...Object.entries(SHARED).map(([file, names]) => ({
-    files: [file],
-    languageOptions: { globals: Object.fromEntries(names.map((name) => [name, 'off'])) },
-    rules: { 'no-unused-vars': ['error', { varsIgnorePattern: `^(${names.join('|')})$` }] },
-  })),
+  { files: ['*.js'], ignores: ['eslint.config.js'], languageOptions: { globals: globals.browser } },
+  { files: ['eslint.config.js', 'scripts/**', 'tests/**'], languageOptions: { globals: globals.node } },
   // The text of a song is never broken up to fit
   {
     files: ['songs.js', 'tests/**'],
@@ -58,8 +34,8 @@ export default [
     languageOptions: {
       globals: {
         ...globals.browser,
-        ...readonly(Object.values(SHARED).flat()),
-        ...readonly(['__t', '__ear', '__loud', '__render', '__toks']),
+        ...readonly(['Strum', 'SETLIST', 'Sound', 'Look', 'Calibrator']),
+        ...readonly(['__t', '__ready', '__ear', '__loud', '__render', '__toks']),
       },
     },
   },

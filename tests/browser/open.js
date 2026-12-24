@@ -19,6 +19,14 @@ async function open({ saved, savedAs = 'chartbuster', ...context } = {}) {
       body: source.replace(END, '  window.__t = { stage, DB, settings, calib, results };\n}'),
     });
   });
+  // the names that the tests use inside the page. A module that is imported twice is the same one both times
+  await ctx.addInitScript(() => {
+    addEventListener('DOMContentLoaded', async () => {
+      const files = ['strum', 'songs', 'audio', 'look', 'calib'];
+      for (const module of await Promise.all(files.map((file) => import(`/${file}.js`)))) Object.assign(window, module);
+      window.__ready = true;
+    });
+  });
   const outside = []; // the game must work without other websites: anything it asks for is refused, and listed here
   await ctx.route(/^https?:/, (route) => {
     if (route.request().url().startsWith(site.url)) return route.fallback();
@@ -30,7 +38,7 @@ async function open({ saved, savedAs = 'chartbuster', ...context } = {}) {
   page.outside = outside;
   page.on('pageerror', (e) => page.errors.push(e.message));
   await page.goto(site.url);
-  await page.waitForFunction(() => window.__t);
+  await page.waitForFunction(() => window.__t && window.__ready);
   if (saved) {
     // a second visit. Not an init script: touching storage that early can hide what a reload should find
     await page.evaluate(
@@ -41,7 +49,7 @@ async function open({ saved, savedAs = 'chartbuster', ...context } = {}) {
       [savedAs, JSON.stringify(saved)],
     );
     await page.reload();
-    await page.waitForFunction(() => window.__t);
+    await page.waitForFunction(() => window.__t && window.__ready);
   }
   return page;
 }

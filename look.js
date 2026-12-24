@@ -1,6 +1,8 @@
 // Config files: how the game looks, plus keys and play options. FIELDS is the whole spec:
 // the settings page, the checker, the written spec and the JSON Schema are all made from it.
-const Look = (() => {
+import { Keys } from './keys.js';
+
+export const Look = (() => {
   const VERSION = 1,
     HEX = /^#[0-9a-f]{6}$/i;
   // ui: page it is edited on, p: place in the file, n: name, t: type, d: default
@@ -626,4 +628,3 @@ const Look = (() => {
   }
   return { FIELDS, PRESETS, RULES: RULES_, ROWS, fresh, get, put, parse, write, clean, spec, schema };
 })();
-if (typeof module !== 'undefined') module.exports = Look;

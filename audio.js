@@ -1,5 +1,5 @@
 // Everything you hear is synthesised here from the events Strum.compile() returns.
-const Sound = (() => {
+export const Sound = (() => {
   let ctx = null,
     noise = null,
     hall = null;

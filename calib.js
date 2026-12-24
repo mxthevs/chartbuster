@@ -2,7 +2,10 @@
 //   by ear: taps land at  sound delay + input delay    -> audio
 //   by eye: taps land at  picture delay + input delay  -> video
 // The stage judges taps `audio` ms late, and draws `audio - video` ms late, so notes land when you hear them.
-class Calibrator {
+import { Sound } from './audio.js';
+import { LANES, RULES, shade } from './stage.js';
+
+export class Calibrator {
   constructor(root, done) {
     Object.assign(this, { root, done, art: null, col: LANES[0], phase: 'off', BEAT: 0.6, WARM: 4, TAPS: 16, COUNT: 3 });
     root.innerHTML = `<header class="col"><h2>Timing</h2><button id="calx">Cancel</button></header>

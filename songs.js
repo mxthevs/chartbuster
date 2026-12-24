@@ -1,7 +1,9 @@
 // The songs in SETLIST are licensed under CC BY 4.0, with credits in SONGS.md.
 // The rest of this file is code, under the MIT license.
 // Built-in setlist (written in Strum) and the "roll a song" writer, which also outputs Strum.
-const SETLIST = [
+import { Strum } from './strum.js';
+
+export const SETLIST = [
   {
     id: 'gravel-crown',
     art: 0,
@@ -1513,7 +1515,7 @@ section "The Fire Still Burns" {
   },
 ];
 
-function rollSong(seed) {
+export function rollSong(seed) {
   const r = Strum.rng(seed),
     pick = (a) => a[Math.floor(r() * a.length)],
     n = (a, b) => a + Math.floor(r() * (b - a + 1));
@@ -1635,7 +1637,7 @@ for lap in 1..2 {
 section "End" { play end  play boom }
 `;
 }
-const BLANK = `strum 1
+export const BLANK = `strum 1
 title  "Untitled"
 artist "You"
 bpm    120
@@ -1656,4 +1658,3 @@ section "Verse" x4 {
   play beat
 }
 `;
-if (typeof module !== 'undefined') module.exports = { SETLIST, rollSong, BLANK };

@@ -1,6 +1,11 @@
 // The settings page: a list of pages on the left, the chosen page beside it, and a live preview of the stage.
 // `app` gives it DB (what is saved), save(), calibrate() and leave().
-class Settings {
+import { Keys } from './keys.js';
+import { Look } from './look.js';
+import { Picker } from './picker.js';
+import { Stage } from './stage.js';
+
+export class Settings {
   constructor(root, app) {
     Object.assign(this, {
       root,

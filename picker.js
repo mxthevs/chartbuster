@@ -1,6 +1,6 @@
 // Colour picker, the same on every system. It opens inside the page, so the preview stays in sight.
 // new Picker(host, { value, name, swatches, change(hex), close(focus) })
-class Picker {
+export class Picker {
   constructor(host, o) {
     Object.assign(this, { host, o, was: o.value, h: 0, s: 0, v: 0 });
     const $ = (this.$ = (c) => host.querySelector(c));

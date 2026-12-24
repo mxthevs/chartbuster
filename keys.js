@@ -1,5 +1,5 @@
 // Keyboard bindings. A key is stored as a name: a letter or digit by what is printed on it, anything else by its position.
-const Keys = {
+export const Keys = {
   // three lanes for Easy and Medium, five for Hard and Expert, and star power for both
   fresh: () => ({ 3: ['a', 's', 'j'], 5: ['a', 's', 'd', 'j', 'k'], star: 'Space' }),
   names: { 3: ['Left lane', 'Middle lane', 'Right lane'], 5: ['Lane 1', 'Lane 2', 'Lane 3', 'Lane 4', 'Lane 5'] },

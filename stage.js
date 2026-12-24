@@ -1,6 +1,11 @@
 // Stage: draws the highway and runs the rules of play. No menus in here.
-const LANES = ['#23b551', '#f03a3f', '#ffc91f', '#2f78ff', '#ff8a1f'];
-const RULES = {
+import { Sound } from './audio.js';
+import { Keys } from './keys.js';
+import { Look } from './look.js';
+import { Strum } from './strum.js';
+
+export const LANES = ['#23b551', '#f03a3f', '#ffc91f', '#2f78ff', '#ff8a1f'];
+export const RULES = {
   window: 0.1,
   sharp: 0.04,
   look: 2.1,
@@ -11,7 +16,7 @@ const RULES = {
   bounce: 0.05,
   near: 0.2,
 };
-const shade = (hex, k) => {
+export const shade = (hex, k) => {
   const n = parseInt(hex.slice(1), 16),
     f = (v) => Math.max(0, Math.min(255, Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k)));
   return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`;
@@ -44,7 +49,7 @@ const starPath = (g, x, y, rx, ry) => {
   g.closePath();
 };
 
-class Stage {
+export class Stage {
   constructor(canvas, hooks) {
     this.cv = canvas;
     this.g = canvas.getContext('2d');
