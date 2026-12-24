@@ -48,19 +48,20 @@ Every file may use the types in `types.js`. They are comments, so nothing is imp
 | File | What it does |
 |---|---|
 | `strum.js` | What the rest of the game may use: `compile`, `chart`, `LEVELS`, the guide, the error type, random numbers |
-| `limits.js` | The language version, and the limits that keep a song from freezing the game |
+| `limits.js` | The language version, the limits that keep a song from freezing the game, and the checks of a value |
 | `error.js` | A song error, with its line |
 | `random.js` | Random numbers from a seed |
 | `music.js` | Scales, note names, instruments and drums |
+| `words.js` | The words of the language that take a value, and those that start something new |
 | `reader.js` | Steps through the source text, and knows the line of every position |
 | `expressions.js` | Parses expressions |
 | `notation.js` | Parses the notes and drum hits in a riff |
-| `parser.js` | Parses statements. Turns source text into a syntax tree |
+| `parser.js` | Parses statements. Turns source text into a list of them |
 | `evaluate.js` | Works out the value of an expression |
 | `flatten.js` | Turns nested notation into a flat list of notes, in beats |
 | `melody.js` | Makes the melodies of `gen` |
-| `interpreter.js` | Runs the syntax tree. Turns it into a song |
-| `section.js` | Runs one section: timing, `play`, `chart` and `star` |
+| `interpreter.js` | Runs the statements. Turns them into a song |
+| `section.js` | Works out one section: its timing, its events, its lead and its star phrases |
 | `levels.js` | The four levels |
 | `chart.js` | Turns a song into the notes for one level |
 | `guide.js` | The text of the in-game guide |
@@ -163,7 +164,7 @@ The fixed HTML of a screen is in `index.html`. The settings and the calibrator m
 | How hard a level is | `strum/levels.js`, then `strum/chart.js`. This changes the charts of existing songs |
 | A shape for notes | `config/fields.js`, then `render/shapes.js`, and its small picture in `screens/settings/pages/ready-made.js` |
 | A value that players can set for the look | `config/fields.js`. The settings page, the file check and the specification follow by themselves |
-| A word in the language | `strum/parser.js`, `strum/interpreter.js` and `strum/guide.js`, after reading the [rules for versions](strum-versions.md) |
+| A statement of the language | `FIELDS` in `strum/parser.js`, `STATEMENTS` in `strum/interpreter.js`, `strum/words.js` and `strum/guide.js`, after reading the [rules for versions](strum-versions.md) |
 | A built-in song | `songs/setlist.js` |
 
 ## Tests
@@ -176,7 +177,6 @@ Each of these still holds the work of several files. They are split one componen
 
 | File today | Holds |
 |---|---|
-| `strum/strum.js` | All of `strum/` |
 | `songs/setlist.js` | `blank.js` and `random-song.js` too |
 | `config/look.js` | All of `config/` except `keys.js` |
 | `audio/band.js` | All of `audio/` |
