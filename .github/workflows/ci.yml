@@ -23,6 +23,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 2 # the version before this one too, for the website
       # The pnpm version in package.json, the Node version in .nvmrc, and pnpm install --frozen-lockfile
       - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
         with:
@@ -34,6 +35,16 @@ jobs:
       - run: pnpm lint
       - run: pnpm types
       - run: pnpm test
+      - name: Gather the website
+        run: node scripts/gather-site.js _site "$GITHUB_SHA"
+      # Whoever opened the page just before an update still has the old one for up to 10 minutes, and it needs its files
+      - name: Keep the files of the version before
+        run: |
+          previous=$(git rev-parse HEAD^)
+          mkdir "_site/$previous"
+          git archive "$previous" src | tar -x -C "_site/$previous"
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
 
   browser:
     name: Browser tests
@@ -57,20 +68,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Gather the game's own files, with their licenses
-        run: |
-          mkdir _site
-          cp -r index.html src fonts LICENSE SONGS.md licenses _site
-      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         id: deployment
