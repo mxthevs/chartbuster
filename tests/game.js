@@ -11,3 +11,7 @@ export { Run } from '../src/game/run.js';
 export { fullScore, multiplier, summarize } from '../src/game/scoring.js';
 export { SETLIST, rollSong, BLANK } from '../src/songs/setlist.js';
 export * from '../src/screens/calibrator/measure.js';
+export * from '../src/songs/library.js';
+export * from '../src/storage/saved-data.js';
+export * from '../src/storage/scores.js';
+export * from '../src/ui/safe-text.js';
