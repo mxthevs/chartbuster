@@ -43,7 +43,7 @@ A Strum Lang file (.strum) describes a song and its rhythm game chart. Easy and 
 
 ## Example
 
-```
+```strum
 strum 1
 // Music: Ludwig van Beethoven, from the Ninth Symphony, 1824 (public domain).
 // This punk arrangement was written for Chartbuster.

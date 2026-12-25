@@ -88,6 +88,18 @@ test('every link on those pages leads somewhere', async () => {
   await fs.access(path.join(folder, 'config.schema.json'));
 });
 
+test('songs on those pages have colours, and their text is the same', async () => {
+  const page = await browser.newPage();
+  await page.goto(`${url}strum/tutorial/`);
+  const document = await fs.readFile(path.join(import.meta.dirname, '../../strum-lang/docs/tutorial.md'), 'utf8');
+  const songs = [...document.matchAll(/```strum\n([^]*?)```/g)].map(([, song]) => song);
+  assert.deepEqual(await page.locator('code.strum').allTextContents(), songs);
+  const [plain, word] = await page.$eval('code.strum .kw', (element) =>
+    [element.parentElement, element].map((one) => getComputedStyle(one).color),
+  );
+  assert.notEqual(plain, word);
+});
+
 test('the guide on the website says what the guide in the game says', async () => {
   const page = await browser.newPage();
   await page.goto(`${url}strum/`);
