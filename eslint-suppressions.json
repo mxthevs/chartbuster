@@ -1,12 +1,4 @@
 {
-  "src/main.js": {
-    "@stylistic/max-len": {
-      "count": 25
-    },
-    "complexity": {
-      "count": 2
-    }
-  },
   "src/screens/settings/color-picker.js": {
     "@stylistic/max-len": {
       "count": 3

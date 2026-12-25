@@ -83,6 +83,11 @@ export class Settings {
     this.preview.stop();
     this.setGrab(null);
   }
+  pressKey(code) {
+    if (code !== 'Escape') return false;
+    this.back();
+    return true;
+  }
   back() {
     if (this.open_ && matchMedia('(max-width:699px)').matches) {
       this.open_ = false;
