@@ -188,6 +188,33 @@
       }
     ]
   },
+  "toccata-and-fugue": {
+    "seconds": 197,
+    "events": 3803,
+    "music": "7feaa27272b17f03",
+    "charts": [
+      {
+        "level": "Easy",
+        "notes": 248,
+        "hash": "8a5bff6a7acaa666"
+      },
+      {
+        "level": "Medium",
+        "notes": 496,
+        "hash": "2d6c82c87c4a6358"
+      },
+      {
+        "level": "Hard",
+        "notes": 653,
+        "hash": "152ff0890897405b"
+      },
+      {
+        "level": "Expert",
+        "notes": 1116,
+        "hash": "29cb3fa3108e29eb"
+      }
+    ]
+  },
   "ember-and-crown": {
     "seconds": 407,
     "events": 9151,

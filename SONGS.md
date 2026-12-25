@@ -13,7 +13,7 @@ You may share and change them, also commercially, if you give credit, link to th
 | Rondo alla Turca | Wolfgang Amadeus Mozart, arranged for Chartbuster |
 | Ode to Joy | Ludwig van Beethoven, arranged for Chartbuster |
 | In the Hall of the Mountain King | Edvard Grieg, arranged for Chartbuster |
-| The Ember and the Crown | Vigil of the Ninth Gate |
+| Toccata and Fugue in D Minor | Johann Sebastian Bach, arranged for Chartbuster |
 
 For example: "Paper Comet" by Second Hand Summer, from Chartbuster by Matheus Henrique, CC BY 4.0.
 

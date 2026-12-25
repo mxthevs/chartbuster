@@ -1771,556 +1771,483 @@ section "Dawn" {
   },
 
   {
-    id: 'ember-and-crown',
+    id: 'toccata-and-fugue',
     art: 4,
     boss: true,
     src: `strum 1
-// A hero's journey in twenty-eight scenes. One melody, the oath, runs through all of it:
-// a far-off horn, then a chorus, then a duel, then a crown.
-title  "The Ember and the Crown"
-artist "Vigil of the Ninth Gate"
-beats  4
+// Music: Johann Sebastian Bach, Toccata and Fugue in D minor, BWV 565, written before 1750 (public domain).
+// This metal arrangement was written for Chartbuster. The toccata comes first, freely, then the fugue: one tune that
+// chases itself through the band. Many bars of the fugue are left out.
+title  "Toccata and Fugue in D Minor"
+artist "Johann Sebastian Bach"
+bpm    132
 key    D minor
 color  "#c93406"
-seed   9
 
-inst gtr   = guitar drive 0.8 tone 0.5 vol 0.75
-inst lead  = guitar drive 0.75 tone 0.7 vol 1 verb 0.45 pan -0.15
-inst twin  = guitar drive 0.75 tone 0.65 vol 0.7 verb 0.45 pan 0.4
-inst harp  = clean tone 0.75 vol 1 verb 0.55
-inst horn  = saw tone 0.3 vol 0.6 verb 0.7
-inst choir = pad vol 0.7 verb 0.8
-inst organ = organ vol 0.45 verb 0.6 pan -0.3
-inst star  = bell vol 0.7 verb 0.8
-inst low   = bass vol 0.9
+inst organ = organ vol 0.8 verb 0.6
+inst pipes = organ vol 0.5 verb 0.8 pan 0.3
+inst lead  = guitar drive 0.75 tone 0.7 vol 1 verb 0.35 pan -0.15
+inst twin  = guitar drive 0.75 tone 0.65 vol 0.65 verb 0.35 pan 0.4
+inst gtr   = guitar drive 0.85 tone 0.5 vol 0.7
+inst choir = pad vol 0.6 verb 0.8
+inst low   = bass drive 0.2 vol 0.9
 inst kit   = drums vol 0.85
 
-// ---------- the oath: the melody everything grows from ----------
-riff oath on lead {
-  1' ~ ~ 7   1' ~ 3' ~
-  2' ~ 1' ~  6 ~ ~ ~
-  5 ~ 1' ~   3' ~ 2' 1'
-  2' ~ ~ ~   7 ~ ~ .
-  1' ~ ~ 7   1' ~ 5' ~
-  4' ~ 3' ~  1' ~ ~ ~
-  3' ~ 2' 1' 6 ~ 4 ~
-  5 ~ #7 ~   2' ~ ~ .
+// ==================== the toccata ====================
+riff door on organ {
+  [5' 4'] 5' ~ ~  ~ ~ . . | [4' 3'] [2' 1'] #7 ~  1' ~ ~ .
+  [5 4] 5 ~ ~  ~ ~ . .    | 2 3 #7, ~  1 ~ ~ .
+  [5, 4,] 5, ~ ~  ~ ~ . . | [4, 3,] [2, 1,] #7,, ~  1, ~ ~ .
 }
-riff oathhorn on horn {
-  1' ~ ~ 7   1' ~ 3' ~
-  2' ~ 1' ~  6 ~ ~ ~
-  5 ~ 1' ~   3' ~ 2' 1'
-  2' ~ ~ ~   7 ~ ~ .
-  1' ~ ~ 7   1' ~ 5' ~
-  4' ~ 3' ~  1' ~ ~ ~
-  3' ~ 2' 1' 6 ~ 4 ~
-  5 ~ #7 ~   2' ~ ~ .
+riff doorpipes on pipes { // an octave below
+  [5 4] 5 ~ ~  ~ ~ . .      | [4 3] [2 1] #7, ~  1 ~ ~ .
+  [5, 4,] 5, ~ ~  ~ ~ . .   | 2, 3, #7,, ~  1, ~ ~ .
+  [5,, 4,,] 5,, ~ ~  ~ ~ . . | [4,, 3,,] [2,, 1,,] #7,,, ~  1,, ~ ~ .
 }
-riff oathstar on star {
-  1' ~ ~ 7   1' ~ 3' ~ | 2' ~ 1' ~  6 ~ ~ ~ | 5 ~ 1' ~  3' ~ 2' 1' | 2' ~ ~ ~  7 ~ ~ .
-  1' ~ ~ 7   1' ~ 5' ~ | 4' ~ 3' ~  1' ~ ~ ~ | 3' ~ 2' 1'  6 ~ 4 ~ | 5 ~ #7 ~  2' ~ ~ .
+riff doorkit on kit { . | . . . .  k+x . . . | . | . . . .  k+x . . . | . | . . . .  k+x . [t t] [f f] }
+riff pillar on organ { #7,+2 ~ #7,+2+4 ~  #7,+2+4+6 ~ ~ ~ | 1+#3+5 ~ ~ ~  ~ ~ ~ . }
+riff pillarpipes on pipes { #7,, ~ 2, ~  6, ~ ~ ~ | 1,+5, ~ ~ ~  ~ ~ ~ . }
+riff pillargtr on gtr { . | . | . | . | . | . | #7,m . 2m .  1p! ~ ~ ~ | 1p! ~ ~ ~  ~ ~ ~ . }
+riff pillarlow on low { . | . | . | . | . | . | 1 ~ ~ ~  ~ ~ ~ ~ | 1 ~ ~ ~  ~ ~ ~ . }
+riff pillarkit on kit { k . k .  k+x . . . | k+x . . .  . . . . }
+
+riff stairs on organ {
+  1 [2 #7,] [1 2] [#7, 1] [2 #7,] 1 2 3 | [4 2] [3 4] [2 3] [4 2] 3 4 5 [6 4]
+  [5 6] [4 5] [6 4] 5  ~ ~ . . | . . . .  . . #7 ~
+  1' [2' #7] [1' 2'] [#7 1'] [2' #7] 1' 2' 3' | [4' 2'] [3' 4'] [2' 3'] [4' 2'] 3' 4' 5' [6' 4']
+  [5' 6'] [4' 5'] [6' 4'] 5'  ~ ~ . . | . . . .  . . 5' ~
 }
-// the same melody, set on fire
-riff oathfire on lead {
-  1' 5 1' 2'   3' 2' 1' 7    1' 2' 3' 4'   5' 3' 2' 1'
-  6' 5' 4' 3'  4' 3' 2' 1'   3' 2' 1' 7    1' 7 6 5
-  3 5 1' 3'    5' 3' 1' 5    3' 5' 3' 1'   2' 1' 7 6
-  7 2' 4' 2'   7 4' 2' 7     2' 4' 5' 4'   2' ~ ~ .
-  1' 5 1' 2'   3' 2' 1' 7    1' 3' 5' 1''  5' 3' 1' 5
-  6 1' 3' 6'   3' 1' 6 1'    4' 3' 1' 6    3' 1' 6 5
-  4 6 1' 4'    6' 4' 1' 6    4' 1' 6 4     1' 6 4 3
-  5 #7 2' 4'   5' 4' 2' #7   5' ~ ~ ~      ~ ~ ~ .
+riff stairsgtr on gtr {
+  1p! . . 1m  . . 1p . | 2+6 . . 2m  . . #7,p .
+  1p! . 1p 1p  . . 1m 1m | 5,p! . 5,p 5,p  [5,m 5,m] 5,m 5,p .
+  1p! . . 1m  . . 1p . | 2+6 . . 2m  . . #7,p .
+  1p! . 1p 1p  . . 1m 1m | 5,p! . 5,p 5,p  [5,m 5,m] 5,m 5,p .
+}
+riff stairslow on low {
+  1 . . 1  . . 1 . | 2 . . 2  . . #7, . | 1 . 1 1  . . 1 1 | 5, . 5, 5,  5, 5, 5, .
+  1 . . 1  . . 1 . | 2 . . 2  . . #7, . | 1 . 1 1  . . 1 1 | 5, . 5, 5,  5, 5, 5, .
+}
+riff fall on organ {
+  4' 6' 2' 4' 6' 2' 3' 5' 1' 3' 5' 1'
+  2' 4' 7 2' 4' 7 1' 3' 6 1' 3' 6
+  7 2' 5 7 2' 5 6 1' 4 6 1' 4
+  5 7 3 5 7 3 4 6 2 4 6 2
+  3 5 1 3 5 1 2 4 #7, 2 4 #7,
+}
+riff fallpipes on pipes {
+  4' 6' 2' 4' 6' 2' 3' 5' 1' 3' 5' 1'
+  2' 4' 7 2' 4' 7 1' 3' 6 1' 3' 6
+  7 2' 5 7 2' 5 6 1' 4 6 1' 4
+  5 7 3 5 7 3 4 6 2 4 6 2
+  3 5 1 3 5 1 2 4 #7, 2 4 #7,
+}
+riff falllow on low {
+  4 4 3 3 | 2 2 1 1 | 7, 7, 6 6 | 5 5 4 4 | 3 3 2 2
+}
+riff fallgtr on gtr {
+  4,m 4,m 3m 3m | 2m 2m 1m 1m | 7,m 7,m 6,m 6,m | 5,m 5,m 4,m 4,m | 3m 3m 2m 2m
 }
 
-// the same melody, its long notes filled in: the step between the calm oath and the burning one
-riff oathlift on lead {
-  1' ~ [1' 7] [6 7]     1' ~ 3' [2' 1']
-  2' ~ 1' [7 1']        6 5 [6 7] 1'
-  5 [6 7] 1' ~          3' [4' 3'] 2' 1'
-  2' ~ [1' 7] 6         7 [1' 2'] 4' 2'
-  1' ~ [1' 7] [6 7]     1' 3' 5' [4' 3']
-  4' ~ 3' [2' 3']       1' [7 1'] 3' 1'
-  3' [4' 3'] 2' [1' 7]  6 [5 6] 4 [3 4]
-  5 [6 #7] 2' [#7 2']   4' [2' #7] [2' 4'] 5'
+riff crash on organ { #7,+2+4+6 ~ ~ ~  ~ ~ ~ . }
+riff silence on pipes { . }
+riff crashgtr on gtr { #7,+4! ~ ~ ~  5,p! ~ ~ . }
+riff crashlow on low { #7, ~ ~ ~  5, ~ ~ . }
+riff stream on lead {
+  1'' 2'' 3'' 1'' 2'' 3'' 4'' 2'' | 3'' 4'' 5'' 3'' 4'' 5'' 6'' 4''
+  5'' 3'' 4'' 2'' 3'' 1'' 2'' #7' | 1'' 5' 6' 4' 5' 3' 4' 2'
+  3' 1' 4' 2' 3' 1' 2' #7 | 1' 5 6 4 5 3 4 2
+  3 1 4 2 3 1 2 #7,
+}
+riff streamlow on low {
+  1 3 2 4 | 3 5 4 6 | 5 4 3 2 | 1 6 5 4
+  3 4 3 2 | 1 6 5 4 | 3 4 3 2
+}
+riff streamgtr on gtr {
+  1pm! 1pm 1pm 1pm  1pm 1pm 1pm 1pm
+}
+riff spiral on organ {
+  . 2' #7 6 #7 6 #7 2' #7 6 #7 6
+  #7 2' #7 6 #7 6 #7 2' #7 6 #7 6
+  4 6 4 2 4 2 4 6 4 2 4 6
+  4 6 4 2 4 2 4 6 4 2 4 2
+  #7, 2 #7, 6, #7, 6, #7, 2 #7, 6, #7, 6,
+  #7, 2 #7, 6, #7, 6, #7, 2 #7, 6, #7, 6,
+  #7, 2 #7, 2 4 2 #7, 2 #7, 2 4 2
+  #7, 2 #7, 2 4 2 #7, 2 #7, 2 4 2
+  4 6 4 6 4 6 4 6 4 6 4 6
+  #7 6 #7 2' #7 2' #7 2' #7 2' #7 2'
+  5' ~ ~ ~ ~ ~ 5' ~ ~ ~ ~ ~
+}
+riff spiralgtr on gtr {
+  #7,+4! . #7,m #7,m  . #7,m #7,+4 .
+}
+riff spirallow on low {
+  4, 4, 4, 4,  4, 4, 4, 4,
+}
+riff amen on organ {
+  #7,+2+5 ~ ~ ~  1+3+5 ~ ~ ~ | 1+4+6 ~ ~ ~  ~ ~ ~ ~
+  #7,+2+4+5 ~ ~ ~  ~ ~ ~ ~ | ~ ~ ~ ~  ~ ~ ~ #7,+2+5
+  1+3+5 ~ 3 ~  2 ~ #7, ~ | 1+5, ~ ~ ~  ~ ~ ~ .
+}
+riff amengtr on gtr {
+  4,! ~ 4,m 4,m  3! ~ 3m 3m | 6,p! ~ 6,m 6,m  6,m 6,m 5, 4,
+  5,p! ~ ~ 2  3 1 2 #7, | 1 #6, #7, 5,  6, #4, 5, 4,
+  3 1 5,p! ~  5,p ~ 5,p ~ | 1p! ~ ~ ~  ~ ~ ~ .
+}
+riff amenlow on low {
+  4, ~ ~ ~  3 ~ ~ ~ | 6, ~ ~ ~  ~ ~ 5, 4,
+  5, ~ ~ 2  3 1 2 #7, | 1 #6, #7, 5,  6, #4, 5, 4,
+  3 1 5, ~  ~ ~ ~ ~ | 1 ~ ~ ~  ~ ~ ~ .
 }
 
-// ---------- the village ----------
-riff hearth on harp {
-  1 5 1' 3'   2' 1' 5 3
-  6, 3 6 1'   3' 1' 6 3
-  3 5 1' 3'   5' 3' 1' 5
-  7, 4 7 2'   4' 2' 7 4
-  1 5 1' 3'   5' 3' 1' 5
-  4 6 1' 4'   6' 4' 1' 6
-  5 #7 2' 5'  4' 2' #7 5
-  1 5 1' ~    ~ ~ ~ .
+// ==================== the fugue ====================
+riff subject on organ {
+  . 5 4 5 3 5 2 5 | 1 5 #7, 5 1 5 2 5
+  3 5 5, 5 #6, 5 #7, 5 | 1 5 #7, 5 1 5 2 5
 }
-riff hearthsky on choir { 1c ~ | 6,c ~ | 3c ~ | 7,c ~ | 1c ~ | 4c ~ | 5+#7+2' ~ | 1c ~ }
-riff hearthlow on low   { 1 ~ | 6, ~ | 3 ~ | 7, ~ | 1 ~ | 4 ~ | 5 ~ | 1 ~ }
-riff hills on harp {
-  1 5 1' 3'   2' 1' 5 3
-  6, 3 6 1'   3' 1' 6 3
-  3 5 1' 3'   5' 3' 1' 5
-  7, 4 7 2'   4' 2' 7 4
-  1 5 1' 3'   5' 3' 1' 5
-  6, 3 6 1'   3' 1' 6 3
-  4 6 1' 4'   6' 4' 1' 6
-  5 #7 2' 5'  4' 2' #7 5
+riff reply on lead {
+  . 1'' 7' 1'' 6' 1'' 5' 1'' | 4' 1'' #3' 1'' 4' 1'' 5' 1''
+  6' 1'' 1' 1'' 2' 1'' #3' 1'' | 4' 1'' #3' 1'' 4' 1'' 5' 1''
+  6' ~ 1'' ~ 6' ~ 1'' ~
 }
-riff sky on choir    { 1c ~ | 6,c ~ | 3c ~ | 7,c ~ | 1c ~ | 6,c ~ | 4c ~ | 5+#7+2' ~ }
-riff nave on organ   { 1c ~ | 6,c ~ | 3c ~ | 7,c ~ | 1c ~ | 6,c ~ | 4c ~ | 5+#7+2' ~ }
-riff longlow on low  { 1 ~ | 6, ~ | 3 ~ | 7, ~ | 1 ~ | 6, ~ | 4 ~ | 5 ~ }
-riff riddle on star {
-  1' 5 3' 5   2' 5 1' 5   1' 5 4' 5   3' 5 2' 5
-  7 4 2' 4    1' 4 7 4    7 4 4' 4    2' 4 1' 4
-  6 3 1' 3    7 3 6 3     6 3 3' 3    2' 3 1' 3
-  5 2 #7 2    2' 2 #7 2   5' 4' 2' #7  5 ~ ~ .
+riff replyorgan on organ {
+  3 ~ #3 ~ 4 ~ 7, ~ | 6, ~ 5, ~ 6, ~ 7, ~
+  1 ~ #3, ~ 4, ~ 5, ~ | 6, ~ 5, ~ 6, ~ #3, ~
+  4, 4 4, 4 1 4 1 4
 }
-riff riddlesky on choir { 1c ~ | 7,c ~ | 6,c ~ | 5,+#7,+2 ~ }
-riff riddlelow on low   { 1 ~ | 7, ~ | 6, ~ | 5, ~ }
+riff replylow on low {
+  3 #3 4 7, | 6 5 6 7, | 1 #3 4 5 | 6 5 6 #3 | 4 4 1 1
+}
+riff chase on lead {
+  #1'' ~ 4' ~ #1'' ~ 4' ~ | 7' ~ 5' ~ 7' ~ 5' ~
+  1'' ~ 3' ~ 1'' ~ 3' ~ | 6' ~ 4' ~ 6' ~ 4' ~
+  #7' ~ 2' ~ #7' ~ 2' ~ | 5' ~ 3' ~ 5' ~ 3' ~
+  4' ~ #7 ~ 4' ~ #7 ~ | 3' ~ 1' ~ 3' ~ 1' ~
+  2' ~ 6 ~ 2' ~ 6 ~
+}
+riff chasetwin on twin {
+  7 #1' 7 #1' 7 #1' 7 #1' | 7 3' 7 3' 7 3' 7 3'
+  6 1' 6 1' 6 1' 6 1' | 6 2' 6 2' 6 2' 6 2'
+  5 #7 5 #7 5 #7 5 #7 | 3 1' 3 1' 3 1' 3 1'
+  2 6 2 6 2 6 2 6 | 1 5 1 5 1 5 1 5
+  2 4 2 4 2 4 2 4
+}
+riff chaselow on low {
+  7, #1 7, #1 7, #1 7, #1 | 7, 3 7, 3 7, 3 7, 3
+  6 1 6 1 6 1 6 1 | 6 2 6 2 6 2 6 2
+  5 #7, 5 #7, 5 #7, 5 #7, | 3 1 3 1 3 1 3 1
+  2 6 2 6 2 6 2 6 | 1 5 1 5 1 5 1 5
+  2 4 2 4 2 4 2 4
+}
+riff chasegtr on gtr {
+  7,m #1m 7,m #1m 7,m #1m 7,m #1m | 7,m 3m 7,m 3m 7,m 3m 7,m 3m
+  6,m 1m 6,m 1m 6,m 1m 6,m 1m | 6,m 2m 6,m 2m 6,m 2m 6,m 2m
+  5,m #7,m 5,m #7,m 5,m #7,m 5,m #7,m | 3m 1m 3m 1m 3m 1m 3m 1m
+  2m 6,m 2m 6,m 2m 6,m 2m 6,m | 1m 5,m 1m 5,m 1m 5,m 1m 5,m
+  2m 4,m 2m 4,m 2m 4,m 2m 4,m
+}
+riff third on lead {
+  . 5' 4' 5' 3' 5' 2' 5' | 1' 5' #7 5' 1' 5' 2' 5'
+  3' 5' 5 5' #6 5' #7 5' | 1' 5' #7 5' 1' 5' 2' 5'
+  3' 5' 2' 5' 1' 5' 7 5' | 6 5' 7 5' 1' 4' 6 4'
+  2' 4' 1' 4' 7 4' 6 4' | 5 4' 6 4' 7 3' 5 3'
+  1' 3' 7 3' 6 3' 5 3' | 4 3' 5 3' 6 2' 4 2'
+  #7 2' 6 2' 5 2' 4 2' | 3 2' 4 2' 5 1' 3 1'
+  2 2' 2 2' 3 1' 3 1' | 6 #7 6 #7 5 1' 3 1'
+  2 2' 2 2' 3 1' 3 1' | . 1' #7 1' #6 1' #7 #6
+  #7 5 4 5 2 4 3 2 | 3 1' #7 1' 3' 1' #7 #6
+  #7 5 4 5 2' 4 3 2
+}
+riff thirdorgan on organ {
+  . 5' 4' 5' 3' 5' 2' 5' | 1' 5' #7 5' 1' 5' 2' 5'
+  3' 5' 5 5' #6 5' #7 5' | 1' 5' #7 5' 1' 5' 2' 5'
+  3' 5' 2' 5' 1' 5' 7 5' | 6 5' 7 5' 1' 4' 6 4'
+  2' 4' 1' 4' 7 4' 6 4' | 5 4' 6 4' 7 3' 5 3'
+  1' 3' 7 3' 6 3' 5 3' | 4 3' 5 3' 6 2' 4 2'
+  #7 2' 6 2' 5 2' 4 2' | 3 2' 4 2' 5 1' 3 1'
+  2 2' 2 2' 3 1' 3 1' | 6 #7 6 #7 5 1' 3 1'
+  2 2' 2 2' 3 1' 3 1' | . 1' #7 1' #6 1' #7 #6
+  #7 5 4 5 2 4 3 2 | 3 1' #7 1' 3' 1' #7 #6
+  #7 5 4 5 2' 4 3 2
+}
+riff thirdlow on low {
+  3 3 2 2 1 1 4 4 | 3 3 2 2 3 3 #7, #7,
+  1 1 #7, #7, 1 1 2 2 | 3 3 2 2 3 3 #7, #7,
+  1*4 3*4 | 4*4 . . . .
+  7,*4 2*4 | 3*4 . . . .
+  6*4 1*4 | 2*4 . . . .
+  5*4 #7,*4 | 1*4 . . 3 3
+  6*4 5*4 | 4*4 . . 5 5
+  6*4 5*4 | #4*4 . . . .
+  . . . . . . . . | . . . . . . . .
+  . . . . . . . .
+}
+riff thirdgtr on gtr {
+  3m 3m 2m 2m 1m 1m 4,m 4,m | 3m 3m 2m 2m 3m 3m #7,m #7,m
+  1m 1m #7,m #7,m 1m 1m 2m 2m | 3m 3m 2m 2m 3m 3m #7,m #7,m
+  1m*4 3m*4 | 4,m*4 . . . .
+  7,m*4 2m*4 | 3m*4 . . . .
+  6,m*4 1m*4 | 2m*4 . . . .
+  5,m*4 #7,m*4 | 1m*4 . . 3m 3m
+  6,m*4 5,m*4 | 4,m*4 . . 5,m 5,m
+  6,m*4 5,m*4 | #4,m*4 . . . .
+  . . . . . . . . | . . . . . . . .
+  . . . . . . . .
+}
+riff mill on lead {
+  5' 3' 2' 3' 7 3' 2' 3' | 5' 3' 2' 3' 7 3' 2' 3'
+  4' 2' 1' 2' 7 2' 1' 2' | 4' 2' 1' 2' 7 2' 1' 2'
+  5' 3' 2' 3' 7 3' 2' 3' | 5' 3' 2' 3' 7 3' 2' 3'
+  4' 2' 1' 2' 7 2' 1' 2' | 4' 2' 1' 2' 7 2' 1' 2'
+  3' 4' 3' 2' 1' 7 #6 5 | #6 4 #6 1' 3' 5' 3' 1'
+  #6 4 #6 1' 3' 5' 3' 1' | 6 4 6 7 2' 4' 2' 7
+  6 4 6 7 2' 4' 2' 7 | 5 3 5 7 1' 3' 1' 6
+  5 3 5 7 1' 3' 1' 6 | 4 2 4 6 #7 2' #7 6
+  4 2 4 6 #7 2' #7 6
+}
+riff milllow on low {
+  3 7, | 3 7, | 2 7, | 2 7,
+  3 7, | 3 7, | 2 7, | 2 7,
+  1 1 | #6, 3 | #6, 3 | 6 2
+  6 2 | 5 1 | 5 1 | 4 #7,
+  4 #7,
+}
+riff millgtr on gtr {
+  3m 3m 2m 3m 7,m 7,m 2m 3m | 3m 3m 2m 3m 7,m 7,m 2m 3m
+  2m 2m 1m 2m 7,m 7,m 1m 2m | 2m 2m 1m 2m 7,m 7,m 1m 2m
+  3m 3m 2m 3m 7,m 7,m 2m 3m | 3m 3m 2m 3m 7,m 7,m 2m 3m
+  2m 2m 1m 2m 7,m 7,m 1m 2m | 2m 2m 1m 2m 7,m 7,m 1m 2m
+  1m 1m 3m 2m 1m 7,m #6,m 5,m | #6,m 4,m #6,m 1m 3m 5,m 3m 1m
+  #6,m 4,m #6,m 1m 3m 5,m 3m 1m | 6,m 4,m 6,m 7,m 2m 4,m 2m 7,m
+  6,m 4,m 6,m 7,m 2m 4,m 2m 7,m | 5,m 3m 5,m 7,m 1m 3m 1m 6,m
+  5,m 3m 5,m 7,m 1m 3m 1m 6,m | 4,m 2m 4,m 6,m #7,m 2m #7,m 6,m
+  4,m 2m 4,m 6,m #7,m 2m #7,m 6,m
+}
+riff fourth on lead {
+  . 5' 4' 5' 3' 5' 2' 5' | 1' 5' #7 5' 1' 5' 2' 5'
+  3' 5' 5 5' #6 5' #7 5' | 1' 5' #7 5' 1' ~ 2' ~
+  1' ~ 7 ~ 6 ~ 5 ~
+}
+riff fourthorgan on organ {
+  . 5' 4' 5' 3' 5' 2' 5' | 1' 5' #7 5' 1' 5' 2' 5'
+  3' 5' 5 5' #6 5' #7 5' | 1' 5' #7 5' 1' ~ 2' ~
+  1' ~ 7 ~ 6 ~ 5 ~
+}
+riff pedal on gtr {
+  . 4' 3' 4' #1' 4' 1' 4' | 7 4' #6 4' 7 4' 1' 4'
+  #1' 4' 4 4' 5 4' #6 4' | 7 4' #6 4' 7 4' 1' 4'
+  #1' ~ 1' ~ 7 ~ #6 ~
+}
+riff pedallow on low {
+  . 4 3 4 #1 4 1 4 | 7, 4 #6, 4 7, 4 1 4
+  #1 4*3 5 4 #6, 4 | 7, 4 #6, 4 7, 4 1 4
+  #1 #1 1 1 7, 7, #6, #6,
+}
+riff pedalorgan on organ {
+  . . 4 ~ 7 ~ #6 ~ | #1' ~ 1' ~ #1' ~ #6 ~
+  7 ~ #6 ~ 7 ~ 1' ~ | #1' ~ 1' ~ #1' ~ 3' ~
+  4' ~ ~ ~ ~ ~ ~ ~
+}
+riff duel on lead {
+  . 4' 3' 4' #1' 3' 1' #1' | 7 3' #1' 3' 1' #1' 7 1'
+  6 #1' 1' #1' 7 1' 6 7 | 5 1' 7 1' 6 7 5 6
+  4 6 5 6 7 6 5 4 | #3 ~ 5 ~ 1' 4 7 #3
+  6 4 1' 5 6 4 5 #3 | 4 1' #3 1' 4 1' 5 1'
+  6 4 1' 5 6 4 7 5
+}
+riff duellow on low {
+  4 4 #6, #6, 7, 7, 1 1 | #1 #1 5 5 6 6 7, 7,
+  1 1 4 4 5 5 6 6 | 7, 7, 1 1 4 4 1 1
+  #1 #1 6 6 5 5 7, 7, | 1*8
+  1*8 | 1*8
+  1*8
+}
 
-// ---------- the road ----------
-riff ride on lead {
-  1 2 3 5     4 3 2 3    1 3 5 1'    7 5 4 3
-  6 5 4 3     4 5 6 1'   3' 1' 6 5   6 5 3 1
-  3 4 5 1'    7 6 5 6    5 3 5 1'    3' 2' 1' 5
-  2' 1' 7 4   7 5 4 2    7, 2 4 7    2' ~ ~ .
+// ==================== the last page ====================
+riff presto on organ {
+  [. 4] [3 4] [2 2] [1 2] [7, 5] [4 5] [3 3] [2 3]
+  [1 #6] [5 #6] [4 4] [3 4] [2 7] [#6 7] [5 1'] [7 1']
+  [#6 2'] [1' 2'] [7 3'] [2' 3'] [1' 4'] [3' 4'] [2' 7] [#6 7]
+  [5 1'] [7 1'] [#6 #4] [#3 #4] [2 7] [#6 7] [5 3] [2 3]
+  [1 #6] [5 #6] [7, 5] [4 5] [#6, #4] [#3 #4] 2 .
 }
-riff ridetwin on twin { // the same ride, two notes higher
-  3 4 5 7     6 5 4 5    3 5 7 3'    2' 7 6 5
-  1' 7 6 5    6 7 1' 3'  5' 3' 1' 7  1' 7 5 3
-  5 6 7 3'    2' 1' 7 1' 7 5 7 3'    5' 4' 3' 7
-  4' 3' 2' 6  2' 7 6 4   2 4 6 2'    4' ~ ~ .
+riff hammers on organ {
+  #7 ~ [. #7,] [2 5] #7 ~ #7 ~ | 1' ~ [. 1] [3 5] 1' ~ 1' ~
+  #6 ~ . [1 4] #6 ~ #6 ~ | 7 ~ [. 7,] [2 4] 7 ~ 7 ~
+  5 ~ . [7, 3] 5 ~ 5 ~ | 6 ~ . [1 3] 6 ~ 6 ~
+  6 ~ . [. #7,] 6 ~ 6 ~ | 5 ~ . [1 #3] 5 ~ 5 ~
 }
-riff gallop on gtr {
-  1p! . 1m 1m    1p . 1m 1m    3p . 1m 1m    4p . 3p .
-  6,p! . 6,m 6,m 6,p . 6,m 6,m 1p . 6,m 6,m  3p . 1p .
-  3p! . 3m 3m    3p . 3m 3m    5p . 3m 3m    6p . 5p .
-  7,p! . 7,m 7,m 7,p . 7,m 7,m 2p . 7,m 7,m  4p . 2 3
+riff hammerlead on lead {
+  #7 ~ [. #7,] [2 5] #7 ~ #7 ~ | 1' ~ [. 1] [3 5] 1' ~ 1' ~
+  #6 ~ . [1 4] #6 ~ #6 ~ | 7 ~ [. 7,] [2 4] 7 ~ 7 ~
+  5 ~ . [7, 3] 5 ~ 5 ~ | 6 ~ . [1 3] 6 ~ 6 ~
+  6 ~ . [. #7,] 6 ~ 6 ~ | 5 ~ . [1 #3] 5 ~ 5 ~
 }
-riff galloplow on low { [1 . 1 1]*4 | [6, . 6, 6,]*4 | [3 . 3 3]*4 | [7, . 7, 7,]*4 }
-riff tale on horn {
-  5 . 5 4   3 ~ 1 ~ | 3 . 4 5   6 ~ ~ . | 5 . 1' 7  5 ~ 3 ~ | 4 . 3 2   2 ~ ~ .
-  5 . 5 4   3 ~ 5 ~ | 6 . 5 6   1' ~ ~ . | 3' . 2' 1' 5 ~ 1' ~ | 7 . 1' 7  2' ~ ~ .
-}
-riff wall on gtr {
-  1p! ~ ~ ~   1p . 1p .  | 6,p! ~ ~ ~  6,p . 7,p .
-  3p! ~ ~ ~   3p . 3p .  | 7,p! ~ ~ ~  7,p . 7,p .
-  1p! ~ ~ ~   1p . 3p .  | 6,p! ~ ~ ~  6,p . 1p .
-  4p! ~ ~ ~   4p . 3p .  | 5p! ~ ~ ~   5p 5p 5p .
-}
-riff walllow on low { 1*8 | 6,*8 | 3*8 | 7,*8 | 1*8 | 6,*8 | 4*8 | 5*8 }
 
-// a jig, twelve steps a bar
-riff tavern on lead {
-  1' 7 1'  5 3 5     1' 7 1'  3' 2' 1'
-  7 6 7    4 2 4     7 6 7    2' 1' 7
-  6 5 6    3 1 3     6 1' 3'  2' 1' 6
-  5 6 #7   2' #7 5   4' 3' 2' #7 6 5
-  1' 5 3'  1' 5 3'   5' 4' 3' 2' 1' 5
-  2' 7 4'  2' 7 4'   5' 4' 2' 7 5 4
-  3' 1' 6  1' 6 3    6 1' 3'  4' 3' 1'
-  2' #7 5  #7 2' 4'  5' ~ ~   ~ ~ .
+riff bridge on organ {
+  1+4+6 ~ 4+6 ~  #7,+2+6 ~ 1+3+5 ~ | 2+5 ~ 7,+3+5 ~  1+3+6 ~ 6,+1+4 ~
+  5,+1+3 ~ ~ ~  ~ ~ ~ ~ | ~ ~ ~ ~  ~ ~ ~ .
 }
-riff taverngtr on gtr { 1p! . . 1p . 1  1p . . 3p . . | 7,p! . . 7,p . 7,  7,p . . 2p . . | 6,p! . . 6,p . 6,  6,p . . 1p . . | 5,p! . . 5,p . 5,  5,p . . 5,p . . }
-riff tavernlow on low { 1 . 1 1 . 1  1 . 1 3 . 1 | 7, . 7, 7, . 7,  7, . 7, 2 . 7, | 6, . 6, 6, . 6,  6, . 6, 1 . 6, | 5, . 5, 5, . 5,  5, . 5, 5, . 5, }
+riff bridgegtr on gtr {
+  4p! ~ 6,p! ~  2+6! ~ 1p! ~ | 5,p! ~ 5,p! ~  6,p! ~ 4p! ~
+  1p! ~ ~ ~  ~ ~ ~ ~ | ~ ~ ~ ~  ~ ~ ~ .
+}
+riff bridgelow on low { 4, ~ 6, ~  2 ~ 3 ~ | 5, ~ 5, ~  6, ~ 4, ~ | 1 ~ ~ ~  ~ ~ ~ ~ | ~ ~ ~ ~  ~ ~ ~ . }
+riff bridgekit on kit { k+x . k+x .  k+x . k+x . | k+x . k+x .  k+x . [t t] [f f] | k+x+f . . .  . . . . | . }
+riff prestogtr on gtr { 1p! . . .  1p! . . . | 1p! . 1m 1m  5,p! . 5,m 5,m }
+riff prestolow on low { 1 . . .  1 . . . | 1 . 1 1  5, . 5, 5, }
+riff hammergtr on gtr {
+  5p! 5m 5m 5m  5p! 5m 5p! 5m | 1p! 1m 1m 1m  1p! 1m 1p! 1m
+  4p! 4m 4m 4m  4p! 4m 4p! 4m | 7,p! 7,m 7,m 7,m  7,p! 7,m 7,p! 7,m
+  3p! 3m 3m 3m  3p! 3m 3p! 3m | 6,p! 6,m 6,m 6,m  6,p! 6,m 6,p! 6,m
+  5p! 5m 5m 5m  5p! 5m 5p! 5m | 1p! 1m 1m 1m  1p! 1m 1p! 1m
+}
+riff hammerlow on low { 5,*8 | 1*8 | 4*8 | 7,*8 | 3*8 | 6,*8 | 5,*8 | 1*8 }
 
-// ---------- drums ----------
-riff camp on kit    { k . h .  s . h . | k . h k  s . h o }
-riff charge on kit  { k+r k k+r k  s+r k k+r k  k+r k k+r k  s+r k k+r k }
-riff flood on kit   { k+x k k+o k  s+o k k+o k  k+o k k+o k  s+o k k+o k }
-riff turn on kit    { k+h k s k  s k s s  t t t t  f f s+f s+f }
-riff jig on kit     { k+x . h  s . h  k k h  s . h }
-riff tread on kit   { k+x . . h  . . h .  s+o . . h  k . k k }
-riff march on kit   { s! s s s  s! . s s  s! s s s  s! s s! s }
-riff trip on kit    { k+r k k  s+r k k  k+r k k  s+r k k }
-riff hit on kit     { k+x . . . }
+// ==================== the drums and the choir ====================
+riff tick on kit { h . h .  h . h h }
+riff half on kit { k+h h h h  s+h h k+h h }
+riff gallop on kit { k+h [k k] s+h [k k]  k+h [k k] s+h [k k] }
+riff blast on kit { k+o k s+o k  k+o k s+o k }
+riff crown on kit { k+x k s+o k  k+o k s+o k }
+riff fill on kit { k+h k s+h k  [s s] [s s] [t t] [f f] }
+riff stop on kit { k+x . . .  k+x . . . }
+riff mist on choir { 1c ~ | 5,+#7,+2 ~ }
+riff dread on choir {
+  #7,+2+4+6 ~
+}
 
-// ---------- the mountain ----------
-riff maw on gtr {
-  1p! ~ ~ .  1m 1m 2p .   1p ~ . 1m   4p . 2p .
-  1p! ~ ~ .  1m 1m 2p .   5p ~ 4p ~   2p ~ 1m 1m
-  1p! ~ ~ .  1m 1m 2p .   1p ~ . 1m   6p . 5p .
-  4p! ~ 3p ~ 2p ~ 1m 1m   7,p ~ ~ ~   2p ~ ~ .
+section "The Door" {
+  play door, pillar
+  play doorpipes, pillarpipes
+  play doorkit, pillarkit
+  play pillargtr
+  play pillarlow
+  chart organ
 }
-riff mawlow on low  { 1 ~ ~ .  1 1 2 .  1 ~ . 1  4 . 2 . | 1 ~ ~ .  1 1 2 .  5 ~ 4 ~  2 ~ 1 1 | 1 ~ ~ .  1 1 2 .  1 ~ . 1  6 . 5 . | 4 ~ 3 ~  2 ~ 1 1  7, ~ ~ ~  2 ~ ~ . }
-riff torches on star { 1' . 2' .  1' . 5 . | 1' . 2' .  4' . 2' . }
-
-// the dragon speaks in arpeggios (harmonic minor, so 7 is sharp)
-riff wake on lead {
-  1 3 5 1'    3' 1' 5 3    1 3 5 1'    3' 5' 3' 1'
-  2 4 6 7     2' 7 6 4     2 4 6 7     2' 4' 2' 7
-  5 7 2' 4'   5' 4' 2' 7   5 7 2' 4'   6' 5' 4' 2'
-  1' 7 6 5    6 5 4 3      4 3 2 1     2 3 4 5
-  6 1' 3' 6'  3' 1' 6 3    6 1' 3' 6'  5' 3' 1' 6
-  4 6 1' 4'   6' 4' 1' 6   4 6 1' 4'   3' 1' 6 4
-  5 7 2' 5'   4' 2' 7 5    7 2' 4' 6'  5' 4' 2' 7
-  1' 2' 3' 4' 5' 6' 7' 1'' 5' ~ ~ ~    ~ ~ . .
+bpm 150
+section "The Stairs" {
+  play stairs
+  play stairsgtr
+  play stairslow
+  play half x3, fill
+  chart organ
 }
-riff wakegtr on gtr { 1p! . 1m 1m 1p . 1m 1m | 2 . 4 .  6 . 4 . | 5p! . 5m 5m 5p . 5m 5m | 1p! . 1m 1m 4p . 5p . | 6p! . 6m 6m 6p . 6m 6m | 4p! . 4m 4m 4p . 4m 4m | 5p! . 5m 5m 5p . 5m 5m | 1p! ~ ~ ~ ~ ~ . . }
-riff wakelow on low { 1*8 | 2*8 | 5*8 | 1*4 4*2 5*2 | 6*8 | 4*8 | 5*8 | 1 ~ ~ ~ ~ ~ . . }
-riff fires on lead {
-  1' 5 3' 5   1' 5 2' 5   1' 5 3' 5   4' 5 3' 5
-  1' 6 3' 6   1' 6 4' 6   1' 6 3' 6   5' 6 3' 6
-  1' 4 3' 4   1' 4 4' 4   6' 4 4' 4   3' 4 1' 4
-  7 5 2' 5    4' 5 2' 5   7 5 4' 5    5' 5 4' 5
-  1'' 7' 6' 5' 7' 6' 5' 4' 6' 5' 4' 3' 5' 4' 3' 2'
-  4' 3' 2' 1' 3' 2' 1' 7  2' 1' 7 6   1' 7 6 5
-  7 6 5 4     6 5 4 3     5 4 3 2     4 3 2 1
-  5 7 2' 4'   7 2' 4' 5'  2' 4' 5' 7' 1''! ~ ~ .
+section "The Fall" {
+  play fall, crash
+  play fallpipes, silence
+  play fallgtr vol 0.8, crashgtr
+  play falllow, crashlow
+  play gallop x5, stop
+  chart organ
 }
-riff firesgtr on gtr { 1p! . 1m 1m 1p . 1m 1m | 6p! . 6m 6m 6p . 6m 6m | 4p! . 4m 4m 4p . 4m 4m | 5p! . 5m 5m 5p . 5m 5m | 1p! ~ ~ ~ 5p ~ ~ ~ | 4p! ~ ~ ~ 6p ~ ~ ~ | 5p! ~ ~ ~ 1p ~ ~ ~ | 5p! ~ 5p ~ 5p ~ 1p . }
-riff fireslow on low { 1*8 | 6*8 | 4*8 | 5*8 | 1*4 5*4 | 4*4 6*4 | 5*4 1*4 | 5*6 1 . }
-
-// ---------- the fall ----------
-riff lament on lead {
-  5 ~ ~ [5 6]     5 ~ 3 ~
-  4 ~ [3 4] 3     1 ~ ~ .
-  3 ~ 5 ~         1' ~ [7 1'] 2'
-  7 ~ ~ ~         [5 4] [3 2] 2 .
-  5 ~ ~ [1' 2']   3' ~ 1' ~
-  6 ~ [1' 6] 5    4 ~ ~ .
-  [5 6] [5 4] 2 ~ #7 ~ 2' ~
-  1' ~ ~ ~        ~ ~ ~ .
+section "The Stream" {
+  play stream
+  play streamgtr
+  play streamlow
+  play mist
+  play blast x6, fill
+  chart lead
+  star 1..4
 }
-riff forge on gtr {
-  1p! . . 1m   1p . 1m 1m   3p! . . 1m   3p . 1m 1m
-  4p! . . 1m   4p . 1m 1m   6p! . 5p .   4p . 3p .
-  1p! . 1m 1m  3p . 1m 1m   4p! . 1m 1m  5p . 1m 1m
-  6p! . 6m 6m  7p . 7m 7m   5p! ~ 5m 5m  5p 5m 5p .
+bpm 160
+section "The Spiral" {
+  play spiral
+  play spiralgtr
+  play spirallow
+  play dread
+  play gallop x10, fill
+  chart organ
 }
-riff forgelow on low { 1*8 | 4*4 6 5 4 3 | 1*8 | 6*2 7*2 5*4 }
-riff anvil on star   { 1' . . .  5' . . . }
-
-// ---------- the duel ----------
-riff steel on lead {
-  1 2 3 1     2 3 4 2     3 4 5 3     4 5 6 4
-  5 6 7 5     6 7 1' 6    7 1' 2' 7   1' 2' 3' 1'
-  3' 2' 1' 7  2' 1' 7 6   1' 7 6 5    7 6 5 4
-  6 4 5 3     4 2 3 1     2 5 7 2'    5' ~ ~ .
-  1' 3' 5' 3' 1' 3' 4' 3' 6 1' 3' 1'  6 1' 2' 1'
-  4 6 1' 6    4 6 7 6     5 7 2' 7    5 7 1' 7
-  3 5 1' 5    3' 5 1' 5   4 6 1' 6    4' 6 1' 6
-  5 7 2' 4'   2' 7 5 7    2' 4' 5' ~  ~ ~ . .
-}
-riff steelgtr on gtr { 1p! . 1m 1m 1p . 1m 1m | 5p! . 5m 5m 5p . 5m 5m | 6p! . 6m 6m 6p . 6m 6m | 5p! . 5m 5m 5p ~ ~ . | 1p! . 1m 1m 6p . 6m 6m | 4p! . 4m 4m 5p . 5m 5m | 1p! . 1m 1m 4p . 4m 4m | 5p! . 5m 5m 5p ~ ~ . }
-riff steellow on low { 1*8 | 5*8 | 6*8 | 5*8 | 1*4 6*4 | 4*4 5*4 | 1*4 4*4 | 5*8 }
-riff blaze on lead { // triplets
-  1 3 5    1' 5 3    1 3 5     1' 3' 1'
-  6 1' 3'  6' 3' 1'  6 1' 3'   5' 3' 1'
-  4 6 1'   4' 1' 6   4 6 1'    6' 4' 1'
-  5 7 2'   5' 2' 7   5 7 2'    4' 2' 7
-  1' 5 3'  5 4' 5    5' 5 4'   5 3' 5
-  1' 6 3'  6 4' 6    6' 6 4'   6 3' 6
-  1' 4 3'  4 4' 4    6' 4 4'   4 1' 4
-  7 5 2'   5 4' 5    5' 5 7'   5' 4' 2'
-}
-riff blazegtr on gtr { 1p! ~ 1p 1p | 6p! ~ 6p 6p | 4p! ~ 4p 4p | 5p! ~ 5p 5p }
-riff blazelow on low { 1*12 | 6*12 | 4*12 | 5*12 }
-riff breath on lead { // the oath again, buried in the storm
-  1' 5 3 5    1' 5 7 5    1' 5 3 5    3' 5 1' 5
-  2' 6 3 6    1' 6 3 6    6 3 1 3     6 1' 3' 1'
-  5 3 1 3     1' 5 3 5    3' 1' 5 1'  2' 1' 7 1'
-  2' 7 4 7    2' 7 4 7    5' 4' 2' 7  4' 2' 7 5
-  1 2 3 4     5 6 7 1'    2' 3' 4' 5' 6' 7' 1'' 7'
-  6' 5' 4' 3' 4' 3' 2' 1' 6 1' 4' 6'  4' 1' 6 4
-  5 4 5 6     7 6 7 1'    2' 1' 2' 3' 4' 3' 4' 5'
-  5+5'! . 7+7'! .  2'+2''! . 4'+4''! .  5'+5''! ~ ~ ~  ~ ~ . .
-}
-riff breathgtr on gtr { 1p! . 1m 1m 1p . 1m 1m | 6p! . 6m 6m 6p . 6m 6m | 3 . 3m 3m 1p . 1m 1m | 5p! . 5m 5m 5p . 5m 5m | 1p! ~ ~ ~ 1p ~ ~ ~ | 4p! ~ ~ ~ 4p ~ ~ ~ | 5p! . 5m 5m 5p . 5m 5m | 5p! 5p 5p 5p 5p ~ ~ . }
-riff breathlow on low { 1*8 | 6*8 | 3*4 1*4 | 5*8 | 1*8 | 4*8 | 5*8 | 5*4 5 ~ ~ . }
-
-// ---------- the end ----------
-riff embers on harp  { 1 5 1' 3'  5' 3' 1' 5 | 1 5 1' #3'  5' ~ ~ ~ }
-riff amen on choir   { 1c ~ | 1+#3+5 ~ }
-riff amenlow on low  { 1 ~ | 1 ~ }
-riff amenlead on lead { 5 ~ 3 2  1 ~ ~ . | 1+#3+5+1'! ~ ~ ~  ~ ~ ~ ~ }
-
-// ---------- bridges: tempo and notes change together, a little at a time ----------
-riff calls on gtr {
-  1p! ~ ~ ~    1p ~ 1p ~
-  6,p! ~ 6,p ~ 6,p 1p 6,p 1p
-  4p! 4m 4p 4m 6p 4m 6p 4m
-  5p! 5m [5p 5m] 5m  [5p 5m] [6p 5m] [5p 5m] [6p 5m]
-}
-riff callslow on low { 1 ~ ~ ~ 1 ~ 1 ~ | 6, ~ 6, ~ 6,*4 | 4*8 | 5*8 }
-riff callshorn on horn { 1' ~ ~ 7  1' ~ 3' ~ | 2' ~ 1' ~  6 ~ ~ ~ | 4' ~ 3' 2'  1' ~ 6 ~ | 5 ~ #7 ~  2' ~ ~ ~ }
-riff gather on kit { k . . .  k . . . | k . . .  s . . . | k . s .  k . s s | [s s]*4 [s s]*2 [t t] [f f] }
-riff fading on gtr { 1p! ~ 1p ~  5p ~ 4p ~ | 3p! ~ ~ ~  2p ~ ~ . }
-riff fadinglow on low { 1 ~ 1 ~  5 ~ 4 ~ | 3 ~ ~ ~  2 ~ ~ . }
-riff slowing on kit { k+x . s .  k . s . | k+x . . .  f . . . }
-riff quake on gtr {
-  1p! ~ 1p ~   2p ~ 1p ~
-  1p! 1m 2p 1m 4p 1m 2p 1m
-  1p! 1m 2p 4p 5p 4p 2p 1m
-  [1p 1m] 2p [2p 1m] 4p  [4p 2m] 5p [5p 4m] [6p 5m]
-}
-riff quakelow on low { 1 ~ 1 ~ 2 ~ 1 ~ | 1*8 | 1*8 | 1*2 2*2 4*2 5*2 }
-riff falling on lead {
-  [1' 7] 6 5 4   5 4 3 2
-  3 ~ 2 ~        4 ~ 2 ~
-  1 ~ ~ ~        5 ~ ~ ~
-}
-riff fallinglow on low { 1 ~ ~ ~ 5 ~ ~ ~ | 6 ~ ~ ~ 4 ~ ~ ~ | 1 ~ ~ ~ ~ ~ ~ ~ }
-riff fallingsky on choir { 1c ~ | 6,c 4,c | 1c ~ }
-riff settle on harp {
-  [1' 5] [3' 5] [1' 5] [3' 5]   1' 5 3' 5
-  6 1' 3' 1'   6 1' 3' 1'
-  5 #7 2' #7   5 #7 2' 4'
-}
-riff settlesky on choir { 1c ~ | 6,c ~ | 5+#7+2' ~ }
-riff settlelow on low   { 1 ~ | 6, ~ | 5, ~ }
-
-// ==================== the story ====================
-let o = 0
-bpm 84
-
-section "The Quiet Village" {
-  play hearth
-  play hearthsky vol 0.6
-  play hearthlow vol 0.5
-  chart harp
-}
-section "A Horn Beyond the Hills" {
-  play oathhorn
-  play hills
-  play sky
-  play longlow
-  play camp
-  chart horn
-  star 5..6
-}
-section "The Mage's Riddle" {
-  play riddle
-  play riddlesky
-  play riddlelow
-  chart star
-  ease in 2
-}
-section "The Road Calls" to 170 {
-  play calls
-  play callslow
-  play callshorn
-  play gather
+section "Amen" {
+  play amen
+  play amengtr
+  play amenlow
+  play crown x5, stop
   chart gtr
 }
-section "Crossing the Threshold" x2 {
-  play ride oct 1
-  play ridetwin oct 1
-  play gallop
-  play galloplow
-  play charge x3, turn
-  chart lead
-  star 1..2
-  ease in 1
+bpm 190
+section "Fugue: One Voice" {
+  play subject
+  play tick
+  chart organ
 }
-section "Road of Trials" x2 {
-  play gallop x2
-  play galloplow
-  play tale oct 1
-  play sky vol 0.5
-  play charge x7, turn
+section "Fugue: Two Voices" {
+  play reply
+  play replyorgan
+  play replylow
+  play half x4, fill
+  chart lead
+}
+section "Fugue: The Chase" {
+  play chase
+  play chasetwin
+  play chasegtr
+  play chaselow
+  play blast x8, fill
   chart gtr
   star 5..8
-  ease out 2
 }
-section "The Oath" {
-  play oath oct 1, oathlift oct 1
-  play wall
-  play walllow
-  play sky
-  play nave
-  play flood x7, turn
+section "Fugue: All Voices" {
+  play third
+  play thirdorgan vol 0.7
+  play thirdgtr
+  play thirdlow
+  play crown x18, fill
   chart lead
-  star 1..4
 }
-section "Tavern at the Crossroads" x2 {
-  play tavern oct 1
-  play taverngtr vol 0.8
-  play tavernlow
-  play jig
+section "Fugue: The Mill" {
+  play mill
+  play millgtr
+  play milllow
+  play blast x16, fill
   chart lead
   star 9..12
 }
-section "Deeper Into the Wild" {
-  play gallop x2
-  play galloplow
-  play tale oct 1
-  play oathstar vol 0.4
-  play charge x7, turn
+section "Fugue: Once More" {
+  play fourth
+  play fourthorgan vol 0.7
+  play mist
+  play half x4, fill
+  chart lead
+}
+section "Fugue: The Pedals" {
+  play pedal
+  play pedalorgan
+  play pedallow
+  play gallop x4, fill
   chart gtr
 }
-section "The Oath Renewed" x2 {
-  play oathfire oct 1
-  play oathhorn oct 1 vol 0.8
-  play wall
-  play walllow
-  play sky
-  play flood x7, turn
+section "Fugue: The Duel" {
+  play duel
+  play duellow
+  play blast x8, fill
   chart lead
-  star 1..4
-  ease out 2
+  star 5..8
 }
-section "The Torches Dim" to 120 {
-  play fading
-  play fadinglow
-  play slowing
+bpm 132
+section "The Last Page" {
+  play presto
+  play prestogtr
+  play prestolow
+  play stop
+  chart organ
+}
+section "The Hammers" {
+  play hammers
+  play hammerlead
+  play hammergtr
+  play hammerlow
+  play gallop x7, fill
   chart gtr
+  star 5..8
 }
-
-key D phrygian
-section "Gates Under the Mountain" x2 {
-  play maw
-  play mawlow
-  play torches
-  play tread
-  chart gtr
-  star 5..6
-}
-section "The Ground Shakes" to 170 {
-  play quake
-  play quakelow
-  play gather
-  chart gtr
-}
-
-key D harmonic minor
-section "The Dragon Wakes" {
-  play wake oct 1
-  play wakegtr
-  play wakelow
-  play charge x7, turn
-  chart lead
-  ease in 1
-}
-section "A Thousand Fires" {
-  play fires oct 1
-  play firesgtr
-  play fireslow
-  play flood x7, turn
-  chart lead
-  star 1..4
-  ease out 2
-}
-section "Silence Falls" to 84 {
-  play falling oct 1
-  play fallinglow
-  play fallingsky
-  play hit x3
-  chart lead
-}
-
-key D minor
-section "The Fallen" {
-  play lament oct 1
-  play hearth vol 0.7
-  play hearthsky
-  play hearthlow
-  chart lead
-  star 7..8
-}
-
-// the forge heats up
-section "The Sword Reforged" to 130 {
-  play forge
-  play forgelow
-  play anvil
-  play march vol 0.7
-  chart gtr
-  ease in 3
-}
-section "The Blade Sings" to 170 {
-  play forge
-  play forgelow
-  play anvil
-  play march x3, turn
-  play ride x1
-  chart gtr
-  star 1..2
-}
-
-key D harmonic minor
-section "Duel: Steel" {
-  play steel oct 1
-  play steelgtr
-  play steellow
-  play charge x7, turn
-  chart lead
-}
-section "Duel: Dragonfire" {
-  play blaze oct 1
-  play blazegtr
-  play blazelow
-  play trip
-  chart lead
-  star 1..4
-}
-section "Duel: The Last Breath" {
-  play breath oct 1
-  play breathgtr
-  play breathlow
-  play flood x7, turn
-  chart lead
-}
-
-// everything rises a whole step. E sits an octave lower than D here, so o lifts it back
-key E minor
-let o = 1
-section "The Road Back" x2 {
-  play ride oct 1 + o
-  play ridetwin oct 1 + o
-  play gallop oct o
-  play galloplow oct o
-  play sky oct o vol 0.6
-  play charge x3, turn
-  chart lead
-  star 5..6
-  ease out 2
-}
-section "The Crown Returned" {
-  play oath oct 1 + o, oathlift oct 1 + o
-  play oathhorn oct o
-  play wall oct o
-  play walllow oct o
-  play sky oct o
-  play nave oct o
-  play flood x7, turn
-  chart lead
-  star 1..4
-}
-section "Ember and Crown" x2 {
-  play oathfire oct 1 + o
-  play oathhorn oct 1 + o
-  play wall oct o
-  play walllow oct o
-  play sky oct o
-  play oathstar oct o vol 0.5
-  play flood x7, turn
-  chart lead
-  star 9..12
-}
-section "The Embers Settle" to 84 {
-  play settle oct o
-  play settlesky oct o
-  play settlelow oct o
-  play hit x3
-  chart harp
-}
-
-section "Home at Dawn" {
-  play hearth oct o
-  play hearthsky oct o
-  play hearthlow oct o
-  play oathstar oct o vol 0.6
-  chart harp
-}
-section "The Fire Still Burns" {
-  play embers oct o
-  play amen oct o
-  play amenlow oct o
-  play amenlead oct 1 + o
-  play hit x2
-  chart lead
+section "The Door Closes" {
+  play bridge
+  play bridgegtr
+  play bridgelow
+  play bridgekit
+  chart organ
 }
 `,
   },
