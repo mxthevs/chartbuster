@@ -6,7 +6,7 @@ import fs, { constants } from 'node:fs/promises';
 import { Strum } from '../src/strum.js';
 
 const USAGE = 'Usage: strum check <file> [<file> ...]';
-/** In bytes. The longest built-in song has 17,000. */
+/** In bytes. The longest built-in song has 15,000. */
 const LARGEST_FILE = 5e6;
 /** In characters. A message may repeat a word from the song, however long. */
 const LONGEST_MESSAGE = 300;
