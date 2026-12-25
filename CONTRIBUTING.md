@@ -18,9 +18,10 @@ The [README](README.md#test) says how to set up and run the tests. The game is p
 - A body on a line of its own has braces, even if it is one statement. `if (done) return;` on one line needs none. `pnpm lint --fix` adds them.
 - Each name has a declaration of its own: `const a = 1;` and `const b = 2;`, not `const a = 1, b = 2;`. Only the start of a `for` loop may have several. `pnpm lint --fix` splits them.
 - A function has at most 60 lines and a complexity of 10. Split it if it needs more.
-- The data that files hand to each other is described in `src/types.js`. TypeScript checks every file that starts with `// @ts-check`. New files should.
+- The data that files hand to each other is described in `src/types.js`. TypeScript checks every file in `src/`, because each starts with `// @ts-check`. Start a new file with it too.
 - Fix one thing at a time. Keep clean-ups apart from fixes.
-- Add a test for a bug you fix, and check that it fails without the fix.
+- Add a test for a bug you fix, and check that it fails without the fix. Tests are in the same folders as the code they test: `src/game/run.js` has `tests/unit/game/run.test.js`.
+- After a change to the screens or styles, run `pnpm screenshots`. It compares every screen with the last commit.
 - A change to the sound needs ears. Say what to listen for, because the tests cannot tell whether a song sounds good.
 
 ## Do not break
@@ -32,6 +33,11 @@ The [README](README.md#test) says how to set up and run the tests. The game is p
 ## Add a song
 
 Songs must be your own work or in the public domain. Built-in songs are shared under CC BY 4.0, so add the song and the artist to credit to [SONGS.md](SONGS.md). Say in a comment where a public domain tune comes from.
+
+1. Write the song in the game's editor, and play it on all four levels. Each level needs more notes than the one below.
+2. Add it to the end of the list in `src/songs/setlist.js`, with an `id` of its own. `art` picks the poster: 0 to 2 for a guitar, 3 for an oud, 4 for a burning oud.
+3. Add its title and artist to the end of the table in [SONGS.md](SONGS.md).
+4. Run `pnpm snapshot`, and check that the only change in `tests/unit/strum/songs.snapshot.json` is your new song.
 
 ## Licenses
 

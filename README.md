@@ -67,7 +67,11 @@ pnpm test
 pnpm test:browser
 ```
 
-[tests/README.md](tests/README.md) says what each suite checks. If Chromium does not start on Linux, `pnpm exec playwright install-deps chromium` installs the system libraries it needs.
+`pnpm check` runs both suites, and checks the formatting, the code style and the types too. [tests/README.md](tests/README.md) says what each suite covers. If Chromium does not start on Linux, `pnpm exec playwright install-deps chromium` installs the system libraries it needs.
+
+## Help out
+
+Bug reports, songs, fixes and tests on real devices are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) says how, and [docs/architecture.md](docs/architecture.md) shows how the code is divided and where to start for each kind of change.
 
 ## License
 
