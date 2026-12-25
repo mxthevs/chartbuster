@@ -1,10 +1,10 @@
 // Turning music into notes to play.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { rollSong } from '../../src/songs/random-song.js';
-import { SETLIST } from '../../src/songs/setlist.js';
-import { Strum } from '../../src/strum/strum.js';
-import { fingerprints } from '../songs.js';
+import { rollSong } from '../../../src/songs/random-song.js';
+import { SETLIST } from '../../../src/songs/setlist.js';
+import { Strum } from '../../../src/strum/strum.js';
+import { fingerprints } from '../../songs.js';
 import saved from './songs.snapshot.json' with { type: 'json' };
 
 const sources = [

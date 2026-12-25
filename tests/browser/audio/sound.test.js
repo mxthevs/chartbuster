@@ -1,7 +1,7 @@
 // Sound, rendered without speakers. This checks pitch and level; it cannot tell whether a song sounds good.
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { open, close } from './open.js';
+import { open, close } from '../open.js';
 after(close);
 
 // Adds window.__render(songId, sectionName, seconds, instrument?) to the page.

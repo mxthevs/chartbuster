@@ -1,6 +1,6 @@
 # Written by scripts
 pnpm-lock.yaml
 eslint-suppressions.json
-tests/unit/*.snapshot.json
+tests/unit/strum/*.snapshot.json
 # Prose, laid out by hand
 *.md

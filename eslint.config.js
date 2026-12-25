@@ -49,7 +49,7 @@ export default [
   },
   {
     // Parts of these run inside the page, some with names of their own there
-    files: ['tests/browser/*.js', 'tests/screenshots.js', 'tests/scenes.js'],
+    files: ['tests/browser/**', 'tests/screenshots.js', 'tests/scenes.js'],
     languageOptions: {
       globals: {
         ...globals.browser,

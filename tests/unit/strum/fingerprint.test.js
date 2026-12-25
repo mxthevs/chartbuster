@@ -2,7 +2,7 @@
 // If one of these fails, existing songs have changed. See docs/strum-versions.md before you touch the snapshot.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { rolled, language } from '../fingerprint.js';
+import { rolled, language } from '../../fingerprint.js';
 import saved from './fingerprint.snapshot.json' with { type: 'json' };
 
 test('1,500 rolled songs are written, play and chart exactly as before', () =>

@@ -34,4 +34,4 @@ A new version of the language never changes songs written for an older one. The 
 
 ## How this is checked
 
-`tests/unit/songs.snapshot.json` holds a fingerprint of the music and the four charts of every built-in song. If that test fails, a promise has been broken, unless a built-in song itself was changed on purpose.
+`tests/unit/strum/songs.snapshot.json` holds a fingerprint of the music and the four charts of every built-in song. If that test fails, a promise has been broken, unless a built-in song itself was changed on purpose.

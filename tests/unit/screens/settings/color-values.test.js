@@ -1,7 +1,7 @@
 // The arithmetic behind the colour picker.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { hexToHsv, hsvToHex, parseHex } from '../../src/screens/settings/color-values.js';
+import { hexToHsv, hsvToHex, parseHex } from '../../../../src/screens/settings/color-values.js';
 
 const BLACK = { hue: 0, strength: 0, brightness: 0 };
 

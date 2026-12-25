@@ -11,8 +11,8 @@
   "packageManager": "pnpm@12.30.1",
   "scripts": {
     "start": "node scripts/serve.js",
-    "test": "node --test \"tests/unit/*.test.js\"",
-    "test:browser": "node --test \"tests/browser/*.test.js\"",
+    "test": "node --test \"tests/unit/**/*.test.js\"",
+    "test:browser": "node --test \"tests/browser/**/*.test.js\"",
     "test:all": "node --test \"tests/**/*.test.js\"",
     "check": "prettier --check . && eslint . && tsc && node --test \"tests/**/*.test.js\"",
     "lint": "eslint .",

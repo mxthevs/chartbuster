@@ -1,7 +1,7 @@
 // Playing: taps, scoring rules, and leaving the stage.
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { open, close } from './open.js';
+import { open, close } from '../../open.js';
 after(close);
 
 test('taps on a phone-sized screen hit every note', async () => {

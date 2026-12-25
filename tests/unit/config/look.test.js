@@ -1,13 +1,13 @@
 // The config file format, version 1.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { LOOK_FIELDS } from '../../src/config/fields.js';
-import { defaultKeys } from '../../src/config/keys.js';
-import { newLook, repairLook } from '../../src/config/look.js';
-import { readConfig } from '../../src/config/read-config.js';
-import { READY_MADE } from '../../src/config/ready-made.js';
-import { writeSchema, writeSpec } from '../../src/config/spec.js';
-import { writeConfig } from '../../src/config/write-config.js';
+import { LOOK_FIELDS } from '../../../src/config/fields.js';
+import { defaultKeys } from '../../../src/config/keys.js';
+import { newLook, repairLook } from '../../../src/config/look.js';
+import { readConfig } from '../../../src/config/read-config.js';
+import { READY_MADE } from '../../../src/config/ready-made.js';
+import { writeSchema, writeSpec } from '../../../src/config/spec.js';
+import { writeConfig } from '../../../src/config/write-config.js';
 
 const fails = (source, line, pattern) =>
   assert.throws(

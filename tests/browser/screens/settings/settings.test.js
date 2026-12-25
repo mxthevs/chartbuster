@@ -1,7 +1,7 @@
 // The settings page, config files, colour picker and saved data.
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { open, close } from './open.js';
+import { open, close } from '../../open.js';
 after(close);
 const settings = async (tab, options) => {
   const page = await open(options);

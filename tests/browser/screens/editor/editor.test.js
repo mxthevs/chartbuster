@@ -1,7 +1,7 @@
 // The song editor.
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { open, close } from './open.js';
+import { open, close } from '../../open.js';
 after(close);
 
 test('a tap on the strip plays the song as it is now, also right after typing', async () => {

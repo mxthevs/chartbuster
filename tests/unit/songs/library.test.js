@@ -1,8 +1,8 @@
 // The list of songs, and what a song says about itself.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { artistOf, colorOf, compile, Library, titleOf } from '../../src/songs/library.js';
-import { SETLIST } from '../../src/songs/setlist.js';
+import { artistOf, colorOf, compile, Library, titleOf } from '../../../src/songs/library.js';
+import { SETLIST } from '../../../src/songs/setlist.js';
 
 const GOOD = 'title "Mine"\ncolor "#0f5c8a"\ninst g = guitar\nriff a on g { 1 2 }\nsection "s" { play a }';
 const library = () => new Library({ songs: [], at: 0 });

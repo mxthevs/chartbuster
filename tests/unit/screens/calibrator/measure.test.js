@@ -1,7 +1,13 @@
 // How the calibrator works out a delay from taps, without a browser.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { distanceToBeat, isShaky, limitDelay, measureDelay, TapTest } from '../../src/screens/calibrator/measure.js';
+import {
+  distanceToBeat,
+  isShaky,
+  limitDelay,
+  measureDelay,
+  TapTest,
+} from '../../../../src/screens/calibrator/measure.js';
 
 const BEAT = 0.6;
 /** Taps on these beats, `delay` ms late. */

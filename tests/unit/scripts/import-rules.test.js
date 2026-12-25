@@ -4,9 +4,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { Linter } from 'eslint';
-import { importRules } from '../../scripts/import-rules.js';
+import { importRules } from '../../../scripts/import-rules.js';
 
-const ROOT = path.join(import.meta.dirname, '..', '..');
+const ROOT = path.join(import.meta.dirname, '..', '..', '..');
 const config = { plugins: { game: { rules: { imports: importRules } } }, rules: { 'game/imports': 'error' } };
 
 /** What the linter says about a line of code in a file of src/. */

@@ -1,8 +1,8 @@
 // The colours of the code in the editor.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { highlight } from '../../src/screens/editor/highlight.js';
-import { safeText } from '../../src/ui/safe-text.js';
+import { highlight } from '../../../../src/screens/editor/highlight.js';
+import { safeText } from '../../../../src/ui/safe-text.js';
 
 test('each kind of code has its class', () => {
   assert.equal(
