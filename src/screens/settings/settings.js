@@ -1,592 +1,285 @@
-// The settings page: a list of pages on the left, the chosen page beside it, and a live preview of the stage.
-// `app` gives it DB (what is saved), save(), calibrate() and leave().
-import { bindKey, defaultKeys, isBindable, keyLabel, keyName, LANE_NAMES } from '../../config/keys.js';
-import { LOOK_FIELDS } from '../../config/fields.js';
-import { getValue, newLook, repairLook, setValue } from '../../config/look.js';
-import { readConfig } from '../../config/read-config.js';
-import { READY_MADE } from '../../config/ready-made.js';
-import { ROWS, RULES, writeSchema, writeSpec } from '../../config/spec.js';
-import { writeConfig } from '../../config/write-config.js';
-import { ColorPicker } from './color-picker.js';
+// @ts-check
+// The settings: a list of pages on the left, the chosen page beside it, and a moving preview of the stage.
+import { $, clickedButton } from '../../ui/element.js';
+import { safeText } from '../../ui/safe-text.js';
+import { ConfigFilePage } from './pages/config-file.js';
+import { FileFormatPage } from './pages/file-format.js';
+import { KeyboardPage } from './pages/keyboard.js';
+import { LookFieldsPage } from './pages/look-fields.js';
+import { OptionsPage, PLAYING, TimingPage } from './pages/options.js';
+import { ReadyMadePage } from './pages/ready-made.js';
 import { Preview } from './preview.js';
 
+/** @import {SavedData} from '../../types.js' */
+
+/**
+ * What every page can do. Only html() is required.
+ *
+ * @typedef {object} Page
+ * @property {() => string} html
+ * @property {() => void} [shown] Its HTML is on the page now.
+ * @property {() => void} [leave] The player goes somewhere else.
+ * @property {(input: HTMLInputElement) => void} [changed]
+ * @property {(button: HTMLButtonElement, event: Event) => void} [clicked]
+ */
+
+/**
+ * What a page can ask of the settings.
+ *
+ * @typedef {object} PageHost
+ * @property {HTMLElement} root
+ * @property {SavedData} data A page changes it, then calls save(), keep() or
+ *   keepLook().
+ * @property {string} note Shown above the page.
+ * @property {string | null} undo What snapshot() gave before the last big
+ *   change.
+ * @property {(page: Page) => boolean} isShown
+ * @property {() => void} save
+ * @property {() => void} keep Saves, and updates the preview.
+ * @property {() => void} keepLook The same after a change of the look.
+ * @property {() => void} render Shows the page again.
+ * @property {() => string} snapshot
+ * @property {(note: string, undo?: string) => void} tell
+ * @property {3 | 5} lanes In the preview.
+ * @property {(lanes: 3 | 5) => void} showLanes Changes them.
+ */
+
+/**
+ * @typedef {object} PageEntry
+ * @property {string} id
+ * @property {string} group
+ * @property {string} title
+ * @property {Page} page
+ * @property {boolean} [plain] Has no preview.
+ */
+
+const FRAME = `
+  <header><div class="wide"><button id="setback">Back</button><h2>Settings</h2></div></header>
+  <div class="setgrid wide">
+    <nav id="setnav" aria-label="Settings pages"></nav>
+    <aside id="setview">
+      <canvas aria-label="Preview of the stage"></canvas>
+      <div class="seg"><button data-n="3">3 lanes</button><button data-n="5">5 lanes</button></div>
+    </aside>
+    <div id="panel">
+      <h2 id="ptitle" tabindex="-1"></h2>
+      <div id="pstat" role="status"></div>
+      <div id="pbody"></div>
+    </div>
+  </div>`;
+/** Below this width, the list and the page take turns. */
+const NARROW = '(max-width:699px)';
+
+/** @implements {PageHost} */
 export class Settings {
-  constructor(root, app) {
-    Object.assign(this, {
-      root,
-      app,
-      page: 'play',
-      open_: false,
-      grab: null,
-      undo: null,
-      note: '',
-      draft: null,
-      own: false,
-      lanes: 5,
+  note = '';
+  /** @type {string | null} */
+  undo = null;
+  /** @type {3 | 5} */
+  lanes = 5;
+  /** Whether a page is open, on a narrow screen. */
+  opened = false;
+
+  /**
+   * @param {HTMLElement} root
+   * @param {{
+   *   data: SavedData;
+   *   save: () => void;
+   *   songColor: () => string;
+   *   calibrate: () => void;
+   *   leave: () => void;
+   * }} parts
+   */
+  constructor(root, { data, save, songColor, calibrate, leave }) {
+    this.root = root;
+    this.data = data;
+    this.save = save;
+    this.songColor = songColor;
+    this.leave = leave;
+    this.configFile = new ConfigFilePage(this);
+    this.pages = this.createPages(calibrate);
+    this.current = this.pages[0];
+    root.innerHTML = FRAME;
+    this.preview = new Preview(/** @type {HTMLCanvasElement} */ (root.querySelector('canvas')));
+    this.laneButtons = /** @type {HTMLElement} */ (root.querySelector('#setview .seg'));
+    this.listen();
+  }
+
+  /**
+   * @param {() => void} calibrate
+   * @returns {PageEntry[]}
+   */
+  createPages(calibrate) {
+    /** @type {(id: string, title: string) => PageEntry} */
+    const look = (id, title) => ({ id, group: 'Look', title, page: new LookFieldsPage(this, id) });
+    return [
+      { id: 'play', group: 'Game', title: 'Playing', page: new OptionsPage(this, PLAYING) },
+      { id: 'timing', group: 'Game', title: 'Timing', page: new TimingPage(this, calibrate), plain: true },
+      { id: 'keys', group: 'Game', title: 'Keyboard', page: new KeyboardPage(this), plain: true },
+      { id: 'ready', group: 'Look', title: 'Ready-made looks', page: new ReadyMadePage(this) },
+      look('lanes', 'Lane colours'),
+      look('notes', 'Notes and pads'),
+      look('neck', 'Neck'),
+      look('background', 'Background'),
+      look('labels', 'Labels and effects'),
+      { id: 'file', group: 'Share', title: 'Config file', page: this.configFile },
+      { id: 'spec', group: 'Share', title: 'File format', page: new FileFormatPage(), plain: true },
+    ];
+  }
+
+  listen() {
+    $('setback').onclick = () => this.back();
+    $('setnav').onclick = (event) => {
+      const id = clickedButton(event)?.dataset.p;
+      if (id) this.go(id, true);
+    };
+    this.laneButtons.onclick = (event) => {
+      const lanes = clickedButton(event)?.dataset.n;
+      if (lanes) this.showLanes(lanes === '3' ? 3 : 5);
+    };
+    $('pstat').onclick = (event) => {
+      if (clickedButton(event)) this.takeBack();
+    };
+    $('pbody').addEventListener('input', ({ target }) => {
+      this.current.page.changed?.(/** @type {HTMLInputElement} */ (target));
     });
-    const $ = (this.$ = (s) => root.querySelector(s));
-    this.PAGES = {
-      play: ['Game', 'Playing'],
-      timing: ['Game', 'Timing'],
-      keys: ['Game', 'Keyboard'],
-      ready: ['Look', 'Ready-made looks'],
-      lanes: ['Look', 'Lane colours'],
-      notes: ['Look', 'Notes and pads'],
-      neck: ['Look', 'Neck'],
-      background: ['Look', 'Background'],
-      labels: ['Look', 'Labels and effects'],
-      file: ['Share', 'Config file'],
-      spec: ['Share', 'File format'],
-    };
-    root.innerHTML = `<header><div class="wide"><button id="setback">Back</button><h2>Settings</h2></div></header><div class="setgrid wide"><nav id="setnav" aria-label="Settings pages"></nav>
-      <aside id="setview"><canvas aria-label="Preview of the stage"></canvas><div class="seg"><button data-n="3">3 lanes</button><button data-n="5">5 lanes</button></div></aside>
-      <div id="panel"><h2 id="ptitle" tabindex="-1"></h2><div id="pstat" role="status"></div><div id="pbody"></div></div></div>`;
-    $('#setback').onclick = () => this.back();
-    $('#setnav').onclick = (e) => {
-      const p = e.target.closest('button')?.dataset.p;
-      if (p) this.go(p, true);
-    };
-    $('#setview .seg').onclick = (e) => {
-      const n = e.target.closest('button')?.dataset.n;
-      if (n) {
-        this.lanes = +n;
-        this.demo();
-      }
-    };
-    const body = $('#pbody');
-    body.addEventListener('input', (e) => this.changed(e));
-    body.addEventListener('click', (e) => this.clicked(e));
-    $('#pstat').onclick = (e) => {
-      if (e.target.closest('button')) this.revert();
-    };
-    this.binding();
-    this.preview = new Preview($('canvas'));
-    root.addEventListener('dragover', (e) => {
-      if (this.page === 'file') e.preventDefault();
-    });
-    root.addEventListener('drop', (e) => {
-      const f = e.dataTransfer?.files[0];
-      if (this.page === 'file' && f) {
-        e.preventDefault();
-        this.load(f);
-      }
+    $('pbody').addEventListener('click', (event) => {
+      const button = clickedButton(event);
+      if (button) this.current.page.clicked?.(button, event);
     });
   }
-  get db() {
-    return this.app.DB;
-  }
-  open(page) {
-    this.go(page || this.page, !!page);
+
+  // ----- moving around -----
+
+  /** @param {string} [id] The page. Without it, the one from last time. */
+  open(id) {
+    this.go(id ?? this.current.id, !!id);
     this.preview.start();
   }
+
   close() {
     this.preview.stop();
-    this.setGrab(null);
+    this.current.page.leave?.();
   }
+
+  /** From a page to the list, or from the settings to the menu. */
+  back() {
+    if (!this.opened || !matchMedia(NARROW).matches) return this.leave();
+    this.opened = false;
+    this.current.page.leave?.();
+    this.layOut();
+    /** @type {HTMLElement | null} */ (this.root.querySelector(`[data-p=${this.current.id}]`))?.focus();
+  }
+
+  /** @param {string} code */
   pressKey(code) {
     if (code !== 'Escape') return false;
     this.back();
     return true;
   }
-  back() {
-    if (this.open_ && matchMedia('(max-width:699px)').matches) {
-      this.open_ = false;
-      this.setGrab(null);
-      this.layout();
-      this.$(`[data-p=${this.page}]`).focus();
-    } else {
-      this.app.leave();
-    }
-  }
-  go(p, open) {
-    if (!(p in this.PAGES)) p = 'play';
-    this.page = p;
-    this.open_ = open;
-    this.grab = null;
+
+  /**
+   * @param {string} id
+   * @param {boolean} opened
+   */
+  go(id, opened) {
+    this.current.page.leave?.();
+    this.current = this.pages.find((entry) => entry.id === id) ?? this.pages[0];
+    this.opened = opened;
     this.undo = null;
     this.note = '';
     this.render();
-    this.layout();
-    this.$('#panel').scrollTop = 0;
-    if (open) this.$('#ptitle').focus({ preventScroll: true });
+    this.layOut();
+    $('panel').scrollTop = 0;
+    if (opened) $('ptitle').focus({ preventScroll: true });
   }
-  layout() {
-    this.root.classList.toggle('open', this.open_);
-    let last = '';
-    const has = !['timing', 'keys', 'spec'].includes(this.page);
-    this.$('#setview').hidden = !has;
-    this.preview.visible = has;
-    this.root.classList.toggle('viewing', has);
-    this.$('#setnav').innerHTML = Object.entries(this.PAGES)
-      .map(
-        ([k, [g, n]]) =>
-          (g === last ? '' : `<h3>${(last = g)}</h3>`) +
-          `<button data-p="${k}" ${k === this.page ? 'aria-current="page"' : ''}>${n}</button>`,
-      )
+
+  /** @param {Page} page */
+  isShown(page) {
+    return this.current.page === page;
+  }
+
+  // ----- drawing -----
+
+  /** The list, and what is visible. */
+  layOut() {
+    const { current, pages, root } = this;
+    const hasPreview = !current.plain;
+    root.classList.toggle('open', this.opened);
+    root.classList.toggle('viewing', hasPreview);
+    $('setview').hidden = !hasPreview;
+    this.preview.visible = hasPreview;
+    $('setnav').innerHTML = pages
+      .map(({ id, group, title }, index) => {
+        const heading = group === pages[index - 1]?.group ? '' : `<h3>${group}</h3>`;
+        return `${heading}<button data-p="${id}" ${id === current.id ? 'aria-current="page"' : ''}>${title}</button>`;
+      })
       .join('');
-    this.demo();
-  }
-  esc(s) {
-    return String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+    this.updatePreview();
   }
 
-  // ----- undo: one step back from a preset, a reset or an edited file -----
-  snap() {
-    const { look, card, set } = this.db;
-    return JSON.stringify({ look, card, set });
-  }
-  revert() {
-    if (!this.undo) return;
-    Object.assign(this.db, JSON.parse(this.undo));
-    this.undo = null;
-    this.draft = null;
-    this.note = 'Undone.';
-    this.keep();
-    this.render();
-  }
-  tell(note, undo) {
-    this.note = note;
-    if (undo) this.undo = undo;
-    this.status();
-  }
-  status() {
-    this.$('#pstat').innerHTML = this.note
-      ? `<span>${this.esc(this.note)}</span>${this.undo ? '<button>Undo</button>' : ''}`
-      : '';
-  }
-  keep() {
-    this.app.save();
-    this.demo();
-  }
-
-  // ----- pages -----
   render() {
-    const p = this.page;
-    const own = {
-      play: () => this.rows(this.SETS),
-      timing: () =>
-        `<button class="main" id="cal">Calibrate the timing</button><p class="under">Two short tap tests, about 40 seconds. Do it once for each device or pair of headphones.</p><h3>Adjust by hand</h3>` +
-        this.rows(this.TIMES),
-      keys: () => this.keysPage(),
-      ready: () => this.readyPage(),
-      file: () => this.filePage(),
-      spec: () => this.specPage(),
-    }[p];
-    this.$('#ptitle').textContent = this.PAGES[p][1];
-    this.$('#pbody').innerHTML = own
-      ? own()
-      : LOOK_FIELDS.filter((f) => f.page === p)
-          .map((f) => this.field(f))
-          .join('') + '<button class="reset" data-do="reset">Reset this page</button>';
-    this.status();
-    if (p === 'file') this.check(true);
-  }
-  SETS = [
-    ['speed', 'Note speed', 0.6, 2.2, 0.1, (v) => (+v).toFixed(1) + '×', 'Faster notes are spread further apart.'],
-    ['rate', 'Song speed', 50, 130, 5, (v) => v + '%', 'Slow a song down to practise it. The pitch stays the same.'],
-    ['fail', 'The crowd can boo you off'],
-    ['bot', 'Autoplay'],
-    ['buzz', 'Vibrate on hits (Android)'],
-  ];
-  TIMES = [
-    ['offset', 'Sound', -150, 350, 1, (v) => v + ' ms', 'Higher suits late sound, such as Bluetooth headphones.'],
-    ['video', 'Picture', -150, 300, 1, (v) => v + ' ms', 'Higher suits a slow screen, such as a TV.'],
-  ];
-  rows(list) {
-    const S = this.db.set;
-    return list
-      .map(([k, n, a, b, st, f, why]) =>
-        f
-          ? `<label class="set" for="s-${k}"><span>${n}</span><output>${f(S[k])}</output><input type="range" id="s-${k}" min="${a}" max="${b}" step="${st}" value="${S[k]}"><small>${why}</small></label>`
-          : `<label class="set" for="s-${k}"><span>${n}</span><input type="checkbox" id="s-${k}" ${S[k] ? 'checked' : ''}></label>`,
-      )
-      .join('');
-  }
-  num(f, v) {
-    return f.min === 0.6 && f.max === 4 ? v.toFixed(1) : Math.round(v * 100) + '%';
-  }
-  field(f) {
-    const { path, label } = f;
-    const v = getValue(this.db.look, path);
-    const id = 'f-' + path.replace('.', '-');
-    const why = `<small>${this.esc(f.why)}</small>`;
-    const color = (c, x, name) =>
-      `<button class="ink" id="${id}${x}" data-f="${path}" data-x="${x}" data-name="${name}" aria-label="${name}, ${c}" aria-expanded="false"><i style="background:${c}"></i><code>${c}</code></button>`;
-    if (f.type === 'number') {
-      return `<label class="set" for="${id}"><span>${label}</span><output>${this.num(f, v)}</output><input type="range" id="${id}" data-f="${path}" min="${f.min}" max="${f.max}" step="${f.step}" value="${v}">${why}</label>`;
-    }
-    if (f.type === 'switch') {
-      return `<label class="set" for="${id}"><span>${label}</span><input type="checkbox" id="${id}" data-f="${path}" ${v ? 'checked' : ''}>${why}</label>`;
-    }
-    if (f.type === 'colors') {
-      return `<div class="set"><span>${label}</span><div class="inks">${v.map((c, i) => color(c, i, `${label}, lane ${i + 1}`)).join('')}</div>${why}</div>`;
-    }
-    if (f.type === 'color') {
-      const song = v === 'song';
-      return `<div class="set"><span>${label}</span>${song ? '<i></i>' : color(v, '', label)}${f.allowsSong ? `<label class="tick"><input type="checkbox" id="${id}-song" data-f="${path}" data-song="1" ${song ? 'checked' : ''}>Use each song's colour</label>` : ''}${why}</div>`;
-    }
-    return `<div class="set"><span>${label}</span><div class="opts" role="group" aria-label="${label}">${Object.entries(
-      f.choices,
-    )
-      .map(([k, n]) => `<button data-f="${path}" data-v="${k}" id="${id}-${k}" aria-pressed="${k === v}">${n}</button>`)
-      .join('')}</div>${why}</div>`;
-  }
-  same(a, b) {
-    return JSON.stringify(a) === JSON.stringify(b);
-  }
-  readyPage() {
-    const card = (l, own, i) => {
-      const L = l.look;
-      const r = { disc: '50%', bar: '3px', diamond: '50% 4px' }[L.notes.shape];
-      return `<div class="look"><button data-do="use" data-own="${own}" data-i="${i}" aria-pressed="${this.same(L, this.db.look)}"><span class="chip" style="background:${L.neck.color};border-color:${L.neck.edge}">${L.lanes.five.map((c) => `<i style="background:${c};border-radius:${r}"></i>`).join('')}</span><span><b>${this.esc(l.name)}</b>${l.why ? `<small>${this.esc(l.why)}</small>` : ''}</span></button>${own ? `<button class="bin" data-do="bin" data-i="${i}" aria-label="Delete ${this.esc(l.name)}">Delete</button>` : ''}</div>`;
-    };
-    return (
-      READY_MADE.map((l, i) => card(l, '', i)).join('') +
-      `<h3>Your looks</h3>` +
-      (this.db.looks.map((l, i) => card(l, '1', i)).join('') ||
-        '<p class="under">Change anything on the pages below, then save it here to keep it.</p>') +
-      `<form id="saver"><input id="lookname" maxlength="60" aria-label="Name for this look" placeholder="Name this look" autocomplete="off"><button>Save the current look</button></form>`
-    );
-  }
-  specPage() {
-    return (
-      `<p>Write a config by hand, or give this to an AI and describe the look you want. A code editor can use the JSON Schema to complete and check the file as you type.</p><div class="acts"><button data-do="copyspec">Copy the spec</button><button data-do="copyschema">Copy the JSON Schema</button></div><ul>${RULES.map((r) => `<li>${this.esc(r)}</li>`).join('')}</ul>` +
-      ROWS.map(
-        ({ name, values, standard, purpose }) =>
-          `<div class="ref"><code>${this.esc(name)}</code><span>${this.esc(purpose)}</span><span class="vals">${this.esc(values)}. Default <code>${this.esc(standard)}</code></span></div>`,
-      ).join('')
-    );
+    const { page, title } = this.current;
+    $('ptitle').textContent = title;
+    $('pbody').innerHTML = page.html();
+    this.showNote();
+    page.shown?.();
   }
 
-  // ----- the config file: a view of the current settings that can be typed over -----
-  text() {
-    return writeConfig(this.db.look, { ...this.db.card, set: this.own ? this.db.set : null });
+  showNote() {
+    const button = this.undo ? '<button>Undo</button>' : '';
+    $('pstat').innerHTML = this.note ? `<span>${safeText(this.note)}</span>${button}` : '';
   }
-  filePage() {
-    return `<p>This is your current look. Edit it here and the game changes as you type. To share it, copy the text. To use someone else's, paste it over this or open their file.</p><label class="tick"><input type="checkbox" id="fown" ${this.own ? 'checked' : ''}>Include my keys and play options</label>
-    <textarea id="ftext" aria-label="Config file" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off">${this.esc(this.draft ?? this.text())}</textarea><p id="fmsg" role="status"></p>
-    <div class="acts"><button data-do="copyfile" class="main">Copy the config</button><label class="btn" for="fopen">Open a file<input type="file" id="fopen" accept=".json,.txt,application/json,text/plain"></label><button data-do="fresh">Start from the default</button></div>`;
+
+  updatePreview() {
+    for (const button of this.laneButtons.querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', String(Number(button.dataset.n) === this.lanes));
+    }
+    const { look, set } = this.data;
+    this.preview.show({ look, settings: set, lanes: this.lanes, songColor: this.songColor() });
   }
-  check(quiet) {
-    // reads what is in the box; applies it when it is right
-    const T = this.$('#ftext');
-    const M = this.$('#fmsg');
-    this.badLine = 0;
-    let r;
-    try {
-      r = readConfig(T.value);
-    } catch (e) {
-      if (!('line' in e)) throw e;
-      this.draft = T.value;
-      this.badLine = e.line;
-      M.className = 'err';
-      M.innerHTML = `<button data-do="line">Line ${e.line}</button> ${this.esc(e.message)}. The game still uses the last version that worked.`;
-      return;
-    }
-    const got = [r.look && 'look', r.play && 'play options', r.keys && 'keys'].filter(Boolean);
-    const skip = r.unknown.length
-      ? ` Skipped names this game does not know: ${r.unknown.slice(0, 6).join(', ').slice(0, 200)}.`
-      : '';
-    M.className = '';
-    M.textContent =
-      (quiet && this.draft == null
-        ? 'This matches the game now.'
-        : got.length
-          ? `Applied: ${got.join(', ')}.`
-          : 'This config is valid but changes nothing.') + skip;
-    if (quiet) return;
-    if (!this.undo) this.undo = this.snap();
-    const db = this.db;
-    if (r.look) db.look = r.look;
-    Object.assign(db.set, r.play);
-    if (r.keys) db.set.keys = r.keys;
-    db.card = { name: r.name, by: r.by };
-    this.draft = null;
-    this.note = 'The game now uses this config.';
-    this.status();
-    this.keep();
-  }
-  async load(f) {
-    if (f.size > 40000) {
-      this.$('#fmsg').className = 'err';
-      this.$('#fmsg').textContent = 'That file is too big to be a config.';
-      return;
-    }
-    let s;
-    try {
-      s = await f.text();
-    } catch {
-      this.$('#fmsg').textContent = 'That file could not be read.';
-      return;
-    }
-    const T = this.$('#ftext');
-    if (!T) return;
-    T.value = s;
-    this.check();
+
+  /** @param {3 | 5} lanes */
+  showLanes(lanes) {
+    this.lanes = lanes;
+    this.updatePreview();
   }
 
   // ----- changes -----
-  changed(e) {
-    const t = e.target;
-    const db = this.db;
-    if (t.id === 'ftext') return this.check();
-    if (t.id === 'fopen') {
-      if (t.files[0]) this.load(t.files[0]);
-      t.value = '';
-      return;
-    }
-    if (t.id === 'fown') {
-      this.own = t.checked;
-      this.draft = null;
-      return this.render();
-    }
-    const s = [...this.SETS, ...this.TIMES].find((x) => 's-' + x[0] === t.id);
-    if (s) {
-      db.set[s[0]] = s[5] ? +t.value : t.checked;
-      if (s[5]) t.parentNode.querySelector('output').textContent = s[5](db.set[s[0]]);
-      return this.keep();
-    }
-    const f = LOOK_FIELDS.find((x) => x.path === t.dataset.f);
-    if (!f) return;
-    this.draft = null;
-    if (t.dataset.song) {
-      setValue(db.look, f.path, t.checked ? 'song' : '#24242c');
-      this.keep();
-      this.render();
-      return this.$('#' + t.id).focus();
-    }
-    if (f.type === 'number') {
-      setValue(db.look, f.path, +t.value);
-      t.parentNode.querySelector('output').textContent = this.num(f, +t.value);
-    } else if (f.type === 'switch') {
-      setValue(db.look, f.path, t.checked);
-    }
+
+  keep() {
+    this.save();
+    this.updatePreview();
+  }
+
+  keepLook() {
+    this.configFile.draft = null; // it no longer fits
     this.keep();
   }
-  ink(b) {
-    // opens the picker under a swatch, or closes it when it is that swatch's own
-    const mine = this.inked === b && b.isConnected;
-    if (this.inked?.isConnected) {
-      this.inked.setAttribute('aria-expanded', false);
-      this.$('.picker')?.remove();
-    }
-    this.inked = null;
-    if (mine) return;
-    const f = LOOK_FIELDS.find((x) => x.path === b.dataset.f);
-    const db = this.db;
-    const i = b.dataset.x;
-    const now = getValue(db.look, f.path);
-    const host = document.createElement('div');
-    this.inked = b;
-    b.setAttribute('aria-expanded', true);
-    (b.closest('.inks') || b).after(host);
-    if (f.count && f.count !== this.lanes) {
-      this.lanes = f.count;
-      this.demo();
-    }
-    const swatches = [
-      ...new Set(
-        LOOK_FIELDS.flatMap((x) => (x.type === 'colors' || x.type === 'color' ? getValue(db.look, x.path) : [])).filter(
-          (c) => c !== 'song',
-        ),
-      ),
-    ].slice(0, 18);
-    new ColorPicker(host, {
-      value: i === '' ? now : now[i],
-      swatches,
-      close: () => {
-        this.ink(b);
-        b.focus();
-      },
-      change: (c) => {
-        this.draft = null;
-        if (i === '') {
-          setValue(db.look, f.path, c);
-        } else {
-          const a = [...getValue(db.look, f.path)];
-          a[+i] = c;
-          setValue(db.look, f.path, a);
-        }
-        b.firstElementChild.style.background = c;
-        b.lastElementChild.textContent = c;
-        b.setAttribute('aria-label', `${b.dataset.name}, ${c}`);
-        this.keep();
-      },
-    });
-  }
-  async clicked(e) {
-    const b = e.target.closest('button');
-    const db = this.db;
-    if (!b || b.closest('.picker')) return;
-    if (b.classList.contains('ink')) return this.ink(b);
-    if (b.id === 'cal') return this.app.calibrate();
-    if (b.id === 'kreset') {
-      db.set.keys = defaultKeys();
-      this.app.save();
-      return this.setGrab(null, 'Keys are back to the defaults.');
-    }
-    if (/^k-/.test(b.id)) {
-      this.setGrab(this.grab === b.id ? null : b.id);
-      return this.$('#' + b.id).focus();
-    }
-    if (b.closest('#saver')) {
-      e.preventDefault();
-      const name = this.$('#lookname').value.trim() || `Look ${db.looks.length + 1}`;
-      const i = db.looks.findIndex((l) => l.name === name);
-      const l = { name, look: repairLook(db.look) };
-      i < 0 ? db.looks.push(l) : (db.looks[i] = l);
-      this.app.save();
-      this.render();
-      return this.tell(i < 0 ? `Saved “${name}”.` : `Replaced “${name}”.`);
-    }
-    if (b.dataset.v) {
-      this.draft = null;
-      setValue(db.look, b.dataset.f, b.dataset.v);
-      this.keep();
-      this.render();
-      return this.$('#' + b.id).focus();
-    }
-    const was = this.snap();
-    const i = +b.dataset.i;
-    const copy = async (text) => {
-      const old = b.textContent;
-      try {
-        await navigator.clipboard.writeText(text);
-        b.textContent = 'Copied';
-      } catch {
-        b.textContent = 'Copying is blocked here';
-      }
-      setTimeout(() => (b.textContent = old), 1400);
-    };
-    switch (b.dataset.do) {
-      case 'use': {
-        const own = b.dataset.own;
-        const l = (own ? db.looks : READY_MADE)[i];
-        this.draft = null;
-        db.look = repairLook(l.look);
-        db.card = { name: l.name, by: '' };
-        this.keep();
-        this.render();
-        this.$(`[data-do=use][data-own="${own}"][data-i="${i}"]`).focus();
-        return this.tell(`Using “${l.name}”.`, was);
-      }
-      case 'bin':
-        if (b.textContent === 'Delete') {
-          b.textContent = 'Tap again';
-          return;
-        }
-        db.looks.splice(i, 1);
-        this.app.save();
-        return this.render();
-      case 'reset': {
-        const d = newLook();
-        this.draft = null;
-        for (const f of LOOK_FIELDS) if (f.page === this.page) setValue(db.look, f.path, getValue(d, f.path));
-        this.keep();
-        this.render();
-        return this.tell('This page is back to the defaults.', was);
-      }
-      case 'fresh':
-        this.draft = null;
-        db.look = newLook();
-        db.card = { name: '', by: '' };
-        this.keep();
-        this.render();
-        return this.tell('Back to the default look.', was);
-      case 'line': {
-        const T = this.$('#ftext');
-        const L = T.value.split('\n');
-        const n = Math.min(this.badLine, L.length);
-        const a = L.slice(0, n - 1).reduce((s, x) => s + x.length + 1, 0);
-        T.focus();
-        T.setSelectionRange(a, a + L[n - 1].length);
-        T.scrollTop = Math.max(0, n * 22 - 90);
-        return;
-      }
-      case 'copyfile':
-        return copy(this.$('#ftext').value);
-      case 'copyspec':
-        return copy(writeSpec());
-      case 'copyschema':
-        return copy(writeSchema());
-    }
+
+  /**
+   * @param {string} note
+   * @param {string} [undo] Offers to go back to this snapshot.
+   */
+  tell(note, undo) {
+    this.note = note;
+    if (undo) this.undo = undo;
+    this.showNote();
   }
 
-  // ----- keys: press a key's button, then the new key. A key already in use swaps places. -----
-  keysPage() {
-    const K = this.db.set.keys;
-    const row = (g, i, name) => {
-      const id = `k-${g}-${i}`;
-      return `<div class="set"><span id="n${id}">${name}</span><button id="${id}" aria-describedby="n${id}">${this.grab === id ? 'Press a key' : this.esc(keyLabel(g === 'star' ? K.star : K[g][i]))}</button></div>`;
-    };
-    return (
-      row('star', 0, 'Star power') +
-      [
-        [3, 'Easy and Medium'],
-        [5, 'Hard and Expert'],
-      ]
-        .map(([g, t]) => `<h3>${t}</h3>` + LANE_NAMES[g].map((n, i) => row(g, i, n)).join(''))
-        .join('') +
-      '<button class="reset" id="kreset">Reset all keys</button>'
-    );
-  }
-  setGrab(id, msg) {
-    if (!id && !this.grab && !msg) return;
-    this.grab = id;
-    if (this.page === 'keys') {
-      this.note = msg ?? (id ? 'Press the new key, or Esc to cancel.' : '');
-      this.undo = null;
-      this.render();
-    }
-  }
-  binding() {
-    let swallow = false;
-    const root = this.root;
-    root.addEventListener(
-      'keydown',
-      (e) => {
-        const id = this.grab;
-        if (!id) return;
-        if (e.code === 'Tab') return this.setGrab(null);
-        e.preventDefault();
-        e.stopPropagation();
-        swallow = true;
-        if (e.repeat) return;
-        const k = keyName(e);
-        const [, g, i] = id.split('-');
-        if (e.code === 'Escape') {
-          this.setGrab(null);
-          this.$('#' + id).focus();
-          return;
-        }
-        if (!isBindable(k)) return this.tell('That key is reserved. Try another.');
-        const msg = bindKey(this.db.set.keys, g, +i, k);
-        this.app.save();
-        this.setGrab(null, msg);
-        this.$('#' + id).focus();
-      },
-      true,
-    );
-    root.addEventListener(
-      'keyup',
-      (e) => {
-        if (e.code === 'Space' && swallow) e.preventDefault();
-        swallow = false;
-      },
-      true,
-    );
+  /** Everything that a config can change. */
+  snapshot() {
+    const { look, card, set } = this.data;
+    return JSON.stringify({ look, card, set });
   }
 
-  // shows the settings as they are now on the preview
-  demo() {
-    for (const button of this.$('#setview .seg').querySelectorAll('button')) {
-      button.setAttribute('aria-pressed', +button.dataset.n === this.lanes);
-    }
-    this.preview.show({
-      look: this.db.look,
-      settings: this.db.set,
-      lanes: this.lanes,
-      songColor: this.app.color(),
-    });
+  /** One step, to before a ready-made look, a reset or an edited file. */
+  takeBack() {
+    if (!this.undo) return;
+    Object.assign(this.data, JSON.parse(this.undo));
+    this.undo = null;
+    this.note = 'Undone.';
+    this.keepLook();
+    this.render();
   }
 }

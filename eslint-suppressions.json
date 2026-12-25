@@ -1,15 +1,4 @@
 {
-  "src/screens/settings/settings.js": {
-    "@stylistic/max-len": {
-      "count": 20
-    },
-    "complexity": {
-      "count": 3
-    },
-    "max-lines-per-function": {
-      "count": 2
-    }
-  },
   "src/songs/setlist.js": {
     "max-lines-per-function": {
       "count": 1

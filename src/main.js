@@ -67,9 +67,9 @@ const editor = new Editor({
 });
 
 const settings = new Settings($('settings'), {
-  DB: store.data,
+  data: store.data,
   save: () => store.save(),
-  color: () => colorOf(menu.current),
+  songColor: () => colorOf(menu.current),
   calibrate: () => calibrate('settings'),
   leave: () => {
     showMenu();
@@ -172,6 +172,6 @@ addEventListener('keydown', (event) => {
 });
 
 // For the tests in the browser. Nothing in the game imports this file.
-export { settings, calibrator as calib };
+export { calibrator as calib };
 export const { stage } = playScreen;
 export const DB = store.data;
