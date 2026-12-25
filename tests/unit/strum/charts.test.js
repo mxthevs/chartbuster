@@ -73,6 +73,11 @@ test('a very full hand-written chart does not freeze the game', () => {
   chartsQuickly(`bpm 60\ninst g = guitar\nriff a on g { 1 }\nsection "s" bars 225 { play a ${chart} }`);
 });
 
+test('very many full sections do not freeze the game', () => {
+  const section = 'section "s" { play a chart { [1]*64 } }';
+  chartsQuickly(`bpm 300\nbeats 2\ninst g = guitar\nriff a on g { 1 }\nrepeat 5 { repeat 400 { ${section} } }`);
+});
+
 test('the classical tunes have the right notes', () => {
   const NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
   const opening = (id, inst, section, count) => {
