@@ -1,0 +1,158 @@
+/* The timing calibrator. */
+#calib {
+  background: var(--c);
+  overflow-y: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#calib header {
+  display: flex;
+  align-items: center;
+  padding-block: 12px;
+}
+#calib header h2 {
+  flex: 1;
+  font-size: 24px;
+}
+
+/* the picture */
+.cstage {
+  flex: 1;
+  position: relative;
+  min-height: 120px;
+}
+.cstage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cnum {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 400 clamp(110px, 24vh, 190px)/1 var(--head);
+  text-shadow: 0 7px 0 #000a;
+  pointer-events: none;
+}
+
+/* below the picture */
+#calib footer {
+  background: var(--night);
+  padding-block: 18px;
+}
+#calib footer .col {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-height: 216px;
+}
+#calh {
+  font: 400 26px/1.1 var(--head);
+  outline: none;
+}
+#calbtn {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#calbtn:empty,
+#calview:empty {
+  display: none;
+}
+#calbtn button {
+  flex: 1;
+  background: #fff2;
+}
+#calbtn .main {
+  flex: 1 0 100%;
+  background: var(--sun);
+  min-height: 56px;
+}
+
+/* taps so far */
+.cdots {
+  display: flex;
+  gap: 6px;
+}
+.cdots i {
+  flex: 1;
+  height: 14px;
+  border-radius: 7px;
+  background: #fff2;
+}
+.cdots i.on {
+  background: var(--sun);
+}
+#calview {
+  display: grid;
+  gap: 10px;
+}
+
+/* where the taps landed */
+.cstrip {
+  display: grid;
+  grid-template-columns: 4.5em 4.5em 1fr;
+  gap: 10px;
+  align-items: center;
+}
+.cstrip b,
+.cnudge b {
+  font-variant-numeric: tabular-nums;
+}
+.cstrip div {
+  position: relative;
+  height: 26px;
+  border-radius: 5px;
+  background: #fff1;
+  overflow: hidden;
+}
+.cstrip div::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: #fff;
+}
+.cstrip i {
+  position: absolute;
+  top: 8px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: var(--sun);
+}
+.cstrip em {
+  position: absolute;
+  inset: 0 33.3%;
+  background: #23b55155;
+}
+.cstrip.check {
+  grid-template-columns: 1fr;
+}
+.cnote {
+  font-size: 15px;
+  color: #fffc;
+}
+
+/* adjusting by hand */
+.cnudge {
+  display: grid;
+  grid-template-columns: 1fr 52px 5em 52px;
+  gap: 6px;
+  align-items: center;
+  text-align: center;
+}
+.cnudge span {
+  text-align: left;
+}
+.cnudge button {
+  background: #fff2;
+  padding: 0;
+  font-size: 22px;
+}

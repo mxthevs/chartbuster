@@ -1,0 +1,80 @@
+/* The results of a play. */
+#result {
+  background: var(--c);
+  overflow: auto;
+}
+#result .col {
+  display: grid;
+  gap: 16px;
+  margin-block: auto;
+  padding-block: 24px;
+  max-width: 460px;
+}
+#result h2 {
+  font-size: clamp(32px, 9vw, 44px);
+  overflow-wrap: anywhere;
+}
+#stars {
+  display: flex;
+  gap: 4px;
+}
+#stars svg {
+  width: 52px;
+  height: 52px;
+}
+#points {
+  font: 400 clamp(44px, 15vw, 68px)/1 var(--head);
+}
+
+/* numbers */
+dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+dt {
+  font-size: 15px;
+  color: #fffd;
+}
+dd {
+  margin: 0;
+  font: 400 24px/1.2 var(--head);
+}
+
+/* a bar for each section */
+.bars {
+  display: grid;
+  gap: 6px;
+  background: #0005;
+  padding: 14px;
+  border-radius: 8px;
+}
+.bars div {
+  display: grid;
+  grid-template-columns: minmax(0, 8.5em) 1fr 3.2em;
+  gap: 10px;
+  align-items: center;
+  font-size: 15px;
+}
+.bars i {
+  display: block;
+  height: 12px;
+  background: #0006;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.bars b {
+  display: block;
+  height: 100%;
+  background: var(--sun);
+}
+.bars span:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.bars span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
