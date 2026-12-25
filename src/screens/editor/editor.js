@@ -100,6 +100,7 @@ export class Editor {
     this.message.onclick = () => this.selectBadLine();
     this.listenButton.onclick = () => this.toggleListening();
     this.map.onclick = ({ offsetX }) => {
+      this.finishTyping();
       if (this.song && this.entry.song) this.listen(Math.max(0, (offsetX / this.map.clientWidth) * this.song.length));
     };
     this.playButton.onclick = () => {
