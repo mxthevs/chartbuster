@@ -2,7 +2,7 @@
 // Checks song files, and says on which line a mistake is.
 //   strum check song.strum another.strum
 // It exits with 0 if every song is fine, 1 if one is not, and 2 if it was asked for something else.
-import fs from 'node:fs/promises';
+import fs, { constants } from 'node:fs/promises';
 import { Strum } from '../src/strum.js';
 
 const USAGE = 'Usage: strum check <file> [<file> ...]';
@@ -14,16 +14,27 @@ const LONGEST_MESSAGE = 300;
 /** A file that cannot be checked at all. */
 class FileError extends Error {}
 
-/** @param {string} file */
+/**
+ * Opens the file once, and checks and reads what is open. By its name, it could
+ * become another file in between.
+ *
+ * @param {string} file
+ */
 async function read(file) {
-  const about = await fs.stat(file).catch(() => null);
-  if (!about) throw new FileError('There is no such file');
-  // a device or a pipe may never end
-  if (!about.isFile()) throw new FileError('This is not a file');
-  if (about.size > LARGEST_FILE) throw new FileError(`This file is too big: a song has at most ${LARGEST_FILE} bytes`);
-  return fs.readFile(file, 'utf8').catch(() => {
-    throw new FileError('This file cannot be read');
+  // without O_NONBLOCK, opening a pipe waits for someone to write to it. Windows does not have it
+  const flags = constants.O_RDONLY | (constants.O_NONBLOCK ?? 0);
+  const opened = await fs.open(file, flags).catch((error) => {
+    throw new FileError(error.code === 'ENOENT' ? 'There is no such file' : 'This file cannot be read');
   });
+  try {
+    const about = await opened.stat();
+    // a device or a pipe may never end
+    if (!about.isFile()) throw new FileError('This is not a file');
+    if (about.size > LARGEST_FILE) throw new FileError('This file is too big: a song has at most 5 MB');
+    return await opened.readFile('utf8');
+  } finally {
+    await opened.close();
+  }
 }
 
 /**
