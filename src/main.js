@@ -9,7 +9,7 @@ import { Settings } from './screens/settings/settings.js';
 import { BLANK, SETLIST, rollSong } from './songs/setlist.js';
 import { LANE_COLORS, shade } from './render/color.js';
 import { paintNotes } from './render/note-sprites.js';
-import { Stage } from './screens/play/play.js';
+import { Stage } from './screens/play/stage.js';
 import { Strum } from './strum/strum.js';
 
 const $ = (id) => document.getElementById(id);
