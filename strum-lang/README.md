@@ -4,6 +4,8 @@ A small language that describes a song and its rhythm game charts. This package 
 
 It is plain JavaScript without dependencies, for browsers and for Node 26.15.0 or newer within version 26.
 
+[The specification](docs/specification.md) describes the language exactly.
+
 ## Use it
 
 The package is not on npm yet. Download [the repository](https://github.com/mxthevs/chartbuster), and add its `strum-lang` folder to your project:
