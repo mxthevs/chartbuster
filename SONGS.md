@@ -15,8 +15,21 @@ You may share and change them, also commercially, if you give credit, link to th
 | Summer (Presto) | Antonio Vivaldi, arranged for Chartbuster |
 | Toccata and Fugue in D Minor | Johann Sebastian Bach, arranged for Chartbuster |
 
-For example: "Paper Comet" by Second Hand Summer, from Chartbuster by Matheus Henrique, CC BY 4.0.
+For example: "Canon in D" by Johann Pachelbel, arranged for Chartbuster by Matheus Henrique, CC BY 4.0.
+
+Songs that came with the game before are in [`tests/old-songs/`](tests/old-songs), under the same license. Each file says who to credit.
 
 ## Public domain music
 
-Beethoven's Ninth Symphony (1824) and Grieg's Peer Gynt (1875) are in the public domain, so anyone may use those tunes. The license covers only the arrangements made for Chartbuster.
+All eight tunes are in the public domain, so anyone may use them. The license covers only the arrangements made for Chartbuster.
+
+- **Ode to Joy:** Symphony No. 9, 1824. Ludwig van Beethoven died in 1827.
+- **Canon in D:** written before 1706, when Johann Pachelbel died.
+- **The Entertainer:** 1902. Scott Joplin died in 1917.
+- **Rondo alla Turca:** Piano Sonata in A major, K. 331, about 1783. Wolfgang Amadeus Mozart died in 1791.
+- **Symphony No. 5:** the first movement, 1808. Ludwig van Beethoven died in 1827.
+- **In the Hall of the Mountain King:** Peer Gynt, 1875. Edvard Grieg died in 1907.
+- **Summer (Presto):** The Four Seasons, published in 1725. Antonio Vivaldi died in 1741.
+- **Toccata and Fugue in D Minor:** BWV 565, written before 1750, when Johann Sebastian Bach died.
+
+For the six newest arrangements, the composers' notes were read from scores at the [Mutopia Project](https://www.mutopiaproject.org/). Nothing else of those editions was used.

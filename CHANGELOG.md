@@ -16,6 +16,7 @@ The first open source version. The game itself already existed, so this lists wh
 
 - The game is started with `pnpm start`, and no longer by opening `index.html`. Songs and scores saved the old way do not appear at the new address.
 - The fonts come with the game, so it works offline and asks nothing of other websites.
+- The set list is now eight well-known tunes in the public domain, from Ode to Joy to Bach's Toccata and Fugue. Six original songs left the game, and their best scores are no longer shown. The song you had chosen may be another one now.
 
 ### Fixed
 
