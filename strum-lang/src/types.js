@@ -7,7 +7,8 @@
  * them.
  *
  * @typedef {object} Instrument
- * @property {string} kind Such as guitar or drums: a name in Strum.KINDS.
+ * @property {string} kind Such as guitar or drums. KINDS in music.js has them
+ *   all.
  * @property {number} [vol]
  * @property {number} [pan] From -1, left, to 1, right.
  * @property {number} [drive]

@@ -6,7 +6,6 @@ import { StrumError } from './error.js';
 import { GUIDE, guideText } from './guide.js';
 import { compile } from './interpreter.js';
 import { LEVELS } from './levels.js';
-import { KINDS, SCALES } from './music.js';
 import { rng } from './random.js';
 
-export const Strum = { compile, chart, LEVELS, GUIDE, guideText, StrumError, rng, SCALES, KINDS };
+export const Strum = { compile, chart, LEVELS, GUIDE, guideText, StrumError, rng };
