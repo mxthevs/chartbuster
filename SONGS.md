@@ -6,13 +6,13 @@ You may share and change them, also commercially, if you give credit, link to th
 
 | Song | Artist to credit |
 |---|---|
-| Symphony No. 5 | Ludwig van Beethoven, arranged for Chartbuster |
-| The Entertainer | Scott Joplin, arranged for Chartbuster |
-| Canon in D | Johann Pachelbel, arranged for Chartbuster |
-| Summer (Presto) | Antonio Vivaldi, arranged for Chartbuster |
-| Rondo alla Turca | Wolfgang Amadeus Mozart, arranged for Chartbuster |
 | Ode to Joy | Ludwig van Beethoven, arranged for Chartbuster |
+| Canon in D | Johann Pachelbel, arranged for Chartbuster |
+| The Entertainer | Scott Joplin, arranged for Chartbuster |
+| Rondo alla Turca | Wolfgang Amadeus Mozart, arranged for Chartbuster |
+| Symphony No. 5 | Ludwig van Beethoven, arranged for Chartbuster |
 | In the Hall of the Mountain King | Edvard Grieg, arranged for Chartbuster |
+| Summer (Presto) | Antonio Vivaldi, arranged for Chartbuster |
 | Toccata and Fugue in D Minor | Johann Sebastian Bach, arranged for Chartbuster |
 
 For example: "Paper Comet" by Second Hand Summer, from Chartbuster by Matheus Henrique, CC BY 4.0.
