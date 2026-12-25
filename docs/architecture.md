@@ -16,7 +16,7 @@ The shape of songs and charts is in `strum-lang/src/types.js`, and that of the o
 
 ## Folders
 
-The language is a package of its own, in `strum-lang/`, with its code in `strum-lang/src/`. The other folders are in `src/`.
+The language is a package of its own, in `strum-lang/`, with its code in `strum-lang/src/`. [Its README](../strum-lang/README.md) documents what it offers and what it returns. The other folders are in `src/`.
 
 | Folder | Its one job | May import |
 |---|---|---|

@@ -62,6 +62,8 @@ section "Lift" x2  { play main up 2  play root up 2  play beat  star 1..2 }
 
 **Listen** plays it, and **Play it** starts the game. **Guide** explains the whole language. Songs start with their language version, and [the rules for versions](docs/strum-versions.md) say what will never change.
 
+To use the language in a program of your own, see [strum-lang](strum-lang/README.md).
+
 ## Test
 
 ```bash
