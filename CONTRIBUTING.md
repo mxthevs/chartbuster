@@ -24,6 +24,7 @@ The [README](README.md#test) says how to set up and run the tests. The game is p
 - Fix one thing at a time. Keep clean-ups apart from fixes.
 - Add a test for a bug you fix, and check that it fails without the fix. Tests are in the same folders as the code they test: `src/game/run.js` has `tests/unit/game/run.test.js`.
 - After a change to the screens or styles, run `pnpm screenshots`. It compares every screen with the last commit.
+- [docs/releasing.md](docs/releasing.md) says how `strum-lang` gets on npm.
 - A change to the sound needs ears. Say what to listen for, because the tests cannot tell whether a song sounds good.
 
 ## Do not break
