@@ -78,6 +78,12 @@ for (const [id, section] of [
   ['gravel-crown', 'Burn'],
   ['ode-to-joy', 'Everybody Sing'],
   ['mountain-king', 'They Have You'],
+  ['canon-in-d', 'The Famous Part'],
+  ['the-entertainer', 'Everybody Knows It'],
+  ['rondo-alla-turca', 'Up and Down the Hill'],
+  ['symphony-no-5', 'The Storm Breaks'],
+  ['summer-presto', 'Cloudburst'],
+  ['toccata-and-fugue', 'The Hammers'],
 ]) {
   test(`${id}, ${section}: audible and not clipping`, async () => {
     const page = await studio();
