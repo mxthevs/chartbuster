@@ -1,7 +1,8 @@
 // @ts-check
 // The built-in songs and the player's own as one list. A song is compiled when it is first needed.
 import { Strum } from '../strum/strum.js';
-import { rollSong, SETLIST } from './setlist.js';
+import { rollSong } from './random-song.js';
+import { SETLIST } from './setlist.js';
 
 /**
  * @import {

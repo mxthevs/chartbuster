@@ -1,9 +1,4 @@
 {
-  "src/songs/setlist.js": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "tests/browser/play.test.js": {
     "max-lines-per-function": {
       "count": 1

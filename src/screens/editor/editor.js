@@ -1,7 +1,7 @@
 // @ts-check
 // The song editor. It compiles while the player types, and says what is wrong or how many notes there are.
 import { colorOf, compile, titleOf } from '../../songs/library.js';
-import { BLANK } from '../../songs/setlist.js';
+import { BLANK } from '../../songs/blank.js';
 import { forgetScores } from '../../storage/scores.js';
 import { Strum } from '../../strum/strum.js';
 import { clickedButton, $ } from '../../ui/element.js';
