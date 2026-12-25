@@ -2,8 +2,6 @@
 
 How the code is divided, what each file is for, and which parts may use which.
 
-> **Status: in progress.** Every file is in its folder, but most still have to be split into the files listed here. [What is left to split](#what-is-left-to-split) has the list. This note and that section go away when it is done.
-
 Chartbuster is plain HTML, CSS and JavaScript modules, with no build step and no dependencies in the browser. `index.html` loads `src/main.js`, which loads the rest.
 
 ## From a song to a play
@@ -74,7 +72,7 @@ Every file may use the types in `types.js`. They are comments, so nothing is imp
 |---|---|
 | `setlist.js` | The built-in songs. The only file under CC BY 4.0 |
 | `blank.js` | The song that a new one starts from |
-| `random-song.js` | Writes a song from a seed |
+| `random-song.js` | Writes a song from a seed. Its draws have a fixed order too |
 | `library.js` | The built-in songs and the player's own as one list, each compiled when needed |
 
 ### `config/`
@@ -174,12 +172,4 @@ Each folder has a file with the screen's name, which is the only one that `main.
 
 ## Tests
 
-`tests/unit/` and `tests/browser/` follow the folders of `src/`. Everything in `strum/`, `songs/`, `config/` and `game/` runs in Node, without a browser. [tests/README.md](../tests/README.md) has the details.
-
-## What is left to split
-
-Each of these still holds the work of several files. They are split one component at a time.
-
-| File today | Holds |
-|---|---|
-| `songs/setlist.js` | `blank.js` and `random-song.js` too |
+`tests/unit/` and `tests/browser/` follow the folders of `src/`. A test that covers more than one folder, such as `safety.test.js`, is directly in one of the two. Everything in `strum/`, `songs/`, `config/` and `game/` runs in Node, without a browser. [tests/README.md](../tests/README.md) has the details.
