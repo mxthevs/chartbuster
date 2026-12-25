@@ -1,0 +1,27 @@
+version: 2
+
+updates:
+  # npm covers pnpm too: package.json and pnpm-lock.yaml
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    # Most harmful releases are found within days, so wait. Security updates do not wait.
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
+    groups:
+      tools:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ['*']

@@ -15,7 +15,7 @@ Tests on Safari, phones and Bluetooth headphones help most, because so far only 
 The [README](README.md#test) says how to set up and run the tests. The game is plain HTML, CSS and JavaScript modules with no build step: run `pnpm start`, edit a file and reload the page.
 
 - [docs/architecture.md](docs/architecture.md) says what each folder of `src/` is for, where to start for a change, and which folder may import which.
-- Run `pnpm check` before you send a change. It checks the formatting and the types, runs the linter and runs all the tests. GitHub runs the same checks on every pull request, and publishes the website after every change to `main`.
+- Run `pnpm check` before you send a change. It checks the formatting and the types, runs the linter and runs all the tests. GitHub runs the same checks on every pull request, and `main` accepts only pull requests that pass. The website is published after every change to `main`.
 - `pnpm format` lays out the code for you, 120 columns wide, with docblocks of 80.
 - A body on a line of its own has braces, even if it is one statement. `if (done) return;` on one line needs none. `pnpm lint --fix` adds them.
 - Each name has a declaration of its own: `const a = 1;` and `const b = 2;`, not `const a = 1, b = 2;`. Only the start of a `for` loop may have several. `pnpm lint --fix` splits them.
