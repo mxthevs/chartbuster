@@ -64,7 +64,7 @@ Every file may use the types in the two files named `types.js`. They are comment
 | `section.js` | Works out one section: its timing, its events, its lead and its star phrases |
 | `levels.js` | The four levels |
 | `chart.js` | Turns a song into the notes for one level |
-| `guide.js` | The text of the in-game guide |
+| `guide.js` | The text of the guide, for the game, `docs/guide.md` and the website |
 | `types.js` | The shape of a song and of a chart. Only comments |
 
 `evaluate.js`, `flatten.js` and `melody.js` draw random numbers from one shared sequence. The order of those draws is part of how existing songs sound: one more or one less changes them.
@@ -161,6 +161,26 @@ Each folder has a file with the screen's name, which is the only one that `main.
 
 `index.html` loads the styles, `ui/base.css` first. The fixed HTML of a screen is there too. The settings and the calibrator make their own.
 
+## Scripts and the website
+
+`scripts/` has what runs only in Node:
+
+| File | What it does |
+|---|---|
+| `serve.js` | `pnpm start`: serves the game on this computer |
+| `write-setlist.js` | Part of `pnpm generate`: writes `src/songs/setlist.js` from the files in `songs/` |
+| `write-docs.js` | The other part: writes `strum-lang/docs/guide.md`, `docs/config-format.md` and `docs/config.schema.json` from the code |
+| `gather-site.js` | Puts the website together: the game, the pages and the JSON Schema |
+| `site-pages.js` | Turns documents into pages, with the styles in `site-pages.css`. `PAGES` lists them, with their addresses |
+| `import-rules.js` | The linter rule for the table of folders |
+
+What `pnpm generate` writes is committed, and a test fails if it is out of date. The pages are not: they are made each time the website is published, with `marked`, which never reaches the browser. To see them, gather the website in a new folder and serve that folder:
+
+```bash
+node scripts/gather-site.js _site preview
+node scripts/serve.js _site
+```
+
 ## Where to change something
 
 | To change | Start in |
@@ -169,8 +189,8 @@ Each folder has a file with the screen's name, which is the only one that `main.
 | The sound of an instrument | `audio/instruments.js`. A new one also needs a name in `strum-lang/src/music.js` |
 | How hard a level is | `strum-lang/src/levels.js`, then `strum-lang/src/chart.js`. This changes the charts of existing songs |
 | A shape for notes | `config/fields.js`, then `render/shapes.js`, and its small picture in `screens/settings/pages/ready-made.js` |
-| A value that players can set for the look | `config/fields.js`. The settings page, the file check and the specification follow by themselves |
-| A statement of the language | In `strum-lang/src/`: `FIELDS` in `parser.js`, `STATEMENTS` in `interpreter.js`, `words.js` and `guide.js`, after reading the [rules for versions](strum-versions.md). Then the [specification](../strum-lang/docs/specification.md) |
+| A value that players can set for the look | `config/fields.js`. The settings page and the file check follow by themselves. Run `pnpm generate` for [the config format](config-format.md) and its JSON Schema |
+| A statement of the language | In `strum-lang/src/`: `FIELDS` in `parser.js`, `STATEMENTS` in `interpreter.js`, `words.js` and `guide.js`, after reading the [rules for versions](strum-versions.md). Then the [specification](../strum-lang/docs/specification.md), and `pnpm generate` for [the guide](../strum-lang/docs/guide.md) |
 | A built-in song | Its file in `songs/`, then run `pnpm generate`. `songs/setlist.json` has the order, the posters and which song is the final boss |
 
 ## Tests
