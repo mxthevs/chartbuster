@@ -4,7 +4,7 @@ A small language that describes a song and its rhythm game charts. This package 
 
 It is plain JavaScript without dependencies, for browsers and for Node 26.15.0 or newer within version 26.
 
-New to the language? [The tutorial](docs/tutorial.md) builds a song from nothing. [The specification](docs/specification.md) describes the language exactly. [The guide](docs/guide.md) is a list of the commands on one page. [An extension](vscode/README.md) colours songs in VS Code.
+New to the language? [The tutorial](docs/tutorial.md) builds a song from nothing. [The specification](docs/specification.md) describes the language exactly. [The guide](docs/guide.md) is a list of the commands on one page. [An extension](vscode/README.md) colours songs in VS Code. All but the last are also [on the website](https://mxthevs.dev/chartbuster/strum/).
 
 ## Use it
 
@@ -14,7 +14,7 @@ The package is not on npm yet. Download [the repository](https://github.com/mxth
 npm install path/to/chartbuster/strum-lang
 ```
 
-In a browser without a build step, import `strum-lang/src/strum.js` by its path instead of by name.
+In a browser without a build step, import `strum-lang/src/strum.js` by its path instead of by name. For TypeScript, the packed package has types.
 
 ```js
 import { Strum } from 'strum-lang';
@@ -201,4 +201,4 @@ The version of this package and the version of the language are two different th
 
 ## License
 
-[MIT](../LICENSE)
+[MIT](LICENSE)

@@ -1,0 +1,12 @@
+{
+  // Writes the types of the package, from the comments in src/. npm runs this when it packs
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "rootDir": "src",
+    "outDir": "types"
+  },
+  "include": ["src"]
+}

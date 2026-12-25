@@ -4,3 +4,5 @@ node_modules/
 screenshots/
 _site/
 *.vsix
+strum-lang/types/
+*.tgz
