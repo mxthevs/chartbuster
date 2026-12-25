@@ -1,28 +1,28 @@
 {
-  "gravel-crown": {
-    "seconds": 89,
-    "events": 1176,
-    "music": "448649be57d16e4e",
+  "symphony-no-5": {
+    "seconds": 145,
+    "events": 2332,
+    "music": "a2904daf457fa6d6",
     "charts": [
       {
         "level": "Easy",
-        "notes": 87,
-        "hash": "e24caab0aef65e99"
+        "notes": 169,
+        "hash": "a1c31f00137dd294"
       },
       {
         "level": "Medium",
-        "notes": 147,
-        "hash": "5bf00d538c8af2ea"
+        "notes": 322,
+        "hash": "760f0521bf048627"
       },
       {
         "level": "Hard",
-        "notes": 274,
-        "hash": "80f9fc6e63e116c5"
+        "notes": 557,
+        "hash": "5fef9d930a947e62"
       },
       {
         "level": "Expert",
-        "notes": 379,
-        "hash": "fb27d943da4c2855"
+        "notes": 621,
+        "hash": "2710d40f44251daf"
       }
     ]
   },
@@ -212,6 +212,33 @@
         "level": "Expert",
         "notes": 2533,
         "hash": "0e466529d31bc72c"
+      }
+    ]
+  },
+  "gravel-crown": {
+    "seconds": 89,
+    "events": 1176,
+    "music": "448649be57d16e4e",
+    "charts": [
+      {
+        "level": "Easy",
+        "notes": 87,
+        "hash": "e24caab0aef65e99"
+      },
+      {
+        "level": "Medium",
+        "notes": 147,
+        "hash": "5bf00d538c8af2ea"
+      },
+      {
+        "level": "Hard",
+        "notes": 274,
+        "hash": "80f9fc6e63e116c5"
+      },
+      {
+        "level": "Expert",
+        "notes": 379,
+        "hash": "fb27d943da4c2855"
       }
     ]
   }

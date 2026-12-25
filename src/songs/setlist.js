@@ -4,106 +4,263 @@
 
 export const SETLIST = [
   {
-    id: 'gravel-crown',
+    id: 'symphony-no-5',
     art: 0,
     src: `strum 1
-title  "Gravel Crown"
-artist "The Loading Docks"
-bpm    122
-key    E minor
+// Music: Ludwig van Beethoven, Symphony No. 5, first movement, 1808 (public domain).
+// This hard rock arrangement was written for Chartbuster. It has the first part of the movement and the end.
+// "Knuckles" is a new riff that is made from Beethoven's four notes.
+title  "Symphony No. 5"
+artist "Ludwig van Beethoven"
+bpm    132
+beats  2
+key    C minor
 color  "#a3122f"
 
-inst gtr  = guitar drive 0.7
-inst lead = guitar drive 0.85 vol 0.8 verb 0.4
-inst low  = bass
-inst kit  = drums
+inst gtr  = guitar drive 0.75 tone 0.55 vol 0.8
+inst lead = guitar drive 0.7 tone 0.7 vol 1 verb 0.3 pan -0.1
+inst horn = saw tone 0.35 vol 0.5 verb 0.6
+inst sky  = pad vol 0.5 verb 0.8
+inst low  = bass drive 0.2 vol 0.9
+inst kit  = drums vol 0.85
 
-// 8 steps a bar. p = power chord, m = palm mute
-riff main on gtr {
-  1p! . 1m [1m 1m]  3p . 4p 3p
-  1p! . 1m [1m 1m]  7,p . 1p [3 4]
-  1p! . 1m [1m 1m]  3p . 4p 5p
-  5p! ~ [5 4] 3  [4 3] 1 7, .
-}
-riff mainlow on low {
-  1 . 1 1  3 . 4 .  | 1 . 1 1  7, . 1 .
-  1 . 1 1  3 . 4 .  | 5 ~ 4 .  3 ~ 1 .
-}
-riff big on gtr {
-  6p! ~ ~ ~  . [6 7] 1' [7 6]
-  3p! ~ ~ ~  . [3 4] 5 [4 3]
-  7p! ~ ~ .  7p [7m 7m] 7p .
-  1p! ~ ~ ~  ~ [3 4] [5 4] 3
-}
-riff biglow on low { 6,*8 | 3*8 | 7,*8 | 1*8 }
+// ---------- da da da dum ----------
+riff fate on gtr { . 5p 5p 5p | 3p! ~ ~ ~ | . 4p 4p 4p | 2+6! ~ ~ ~ | ~ ~ ~ . }
+riff fatelead on lead { . 5' 5' 5' | 3' ~ ~ ~ | . 4' 4' 4' | 2' ~ ~ ~ | ~ ~ ~ . }
+riff fatelow on low { . 5, 5, 5, | 3, ~ ~ ~ | . 4, 4, 4, | 2, ~ ~ ~ | ~ ~ ~ . }
+riff fatekit on kit { . t t t | k+x . . . | . t t t | k+x . . . | . . [s s] [s s] }
 
-riff hook on lead {
-  5 . [5 6] [5 4]  3 [4 3] 1 .
-  3 ~ [4 5] 4  5 ~ ~ [6 7]
-  8 . [8 7] [5 4]  3 [4 3] 1 .
-  [7 8] 7 5 [4 5]  [4 3] 1 7, 1
+// ---------- the four notes grow into a storm ----------
+riff whisper on lead {
+  . 5'*3 | . 6'*3 | 5' 3''*3 | 1'' ~ ~ ~
+  ~ 5'*3 | . 6'*3 | 5' 4''*3 | 2'' ~ ~ ~
+  ~ 5'' 5'' 4'' | 3'' ~ ~ ~ | 2'' 5'' 5'' 4'' | 3'' ~ ~ ~
+  2'' 5'' 5'' 4'' | 3'' ~ . . | 1'' ~ . . | 5'' ~ ~ ~
+  . 6''*3 | 4'' ~ ~ ~ | ~ ~ ~ ~
+}
+riff whisperlow on low {
+  . . . . | 1*4 | 1*4 | 1*4
+  1*4 | #7,*4 | #7,*4 | #7,*4
+  #7,*4 | 1*4 | #7,*4 | 1*4
+  #7,*4 | 1 1 . . | 6, 6, . . | 5, 5, . .
+  . 6*3 | 4*4 | 4*4
+}
+riff storm on lead {
+  . 6'*3 | 4' 2'*3 | #7 ~ ~ ~ | ~ ~ ~ ~
+  3' 6'*3 | 4' 2'*3 | #7 ~ ~ ~ | ~ 4''*3
+  3'' 5' 1'' 1'' | 1'' ~ ~ ~ | #7'*3 2'' | 2'' ~ ~ ~
+  1''*3 3'' | 3'' 2'' 2'' 4'' | 4'' #3'' #3'' 5'' | 5'' 4'' 4'' 6''
+  6'' 5'' 5'' 7'' | 7'' 6'' 6'' 1''' | 1''' #7'' #7'' 2''' | 1''' 3'''*3
+  1''' 5''*3 | 3'' 1'' 5' 5' | 3' 1'*3 | #7 2'''*3
+  #7'' 5'' 4'' 4'' | 2'' #7' 5' 4' | 2' #7 1' 1' | 1' 3'''*3
+  1''' #6''*3 | #4'' 3''*3 | 1'' #6'*3 | #6'' ~ . .
+  . . . . | 7'' ~ . .
+}
+riff stormlow on low {
+  . . . . | . . . . | . 6*3 | 5 5,*3
+  1 1 . . | . . . . | . 6*3 | 5*4
+  1 1 . . | . 1*3 | 1 1 . . | . 1*3
+  1 1 . . | 1 1 . . | 1 1 . . | 1 1 . .
+  1 1 . . | 1 1 . . | 1 1 . . | 1*4
+  1*4 | 1*4 | 1*4 | 5*4
+  5*4 | 5*4 | 5 5 1 1 | 1 #6 1 #6
+  1 #6 1 #6 | 1 #6 1 #6 | 1 #6 1 1 | 1 1 . .
+  . . . . | 2 2 . .
+}
+riff stormgtr on gtr {
+  . . . . | . . . . | . 6,m*3 | 5m 5,m*3
+  1m 1m . . | . . . . | . 6,m*3 | 5m 5,m*3
+  1m 1m . . | . 1m*3 | 1m 1m . . | . 1m*3
+  1m 1m . . | 1m 1m . . | 1m 1m . . | 1m 1m . .
+  1m 1m . . | 1m 1m . . | 1m 1m . . | 1m*4
+  1m*4 | 1m*4 | 1m*4 | 5,m 5m 5,m 5m
+  5,m 5m 5,m 5m | 5,m 5m 5,m 5m | 5,m 5m 1m 1m | 1m #6,m 1m #6,m
+  1m #6,m 1m #6,m | 1m #6,m 1m #6,m | 1m #6,m 1m 1m | 1m 1m . .
+  . . . . | 2m 2m . .
+}
+riff stormfast on lead {
+  . 6' 6' 6' | 4' [2' 2'] 2' [2' 2'] | #7 ~ ~ ~ | ~ ~ ~ ~
+  3' [6' 6'] 6' [6' 6'] | 4' [2' 2'] 2' [2' 2'] | #7 ~ ~ ~ | ~ 4'' 4'' 4''
+  3'' [5' 5'] 1'' [1'' 1''] | 1'' ~ ~ ~ | #7' [#7' #7'] #7' [2'' 2''] | 2'' ~ ~ ~
+  1'' [1'' 1''] 1'' [3'' 3''] | 3'' [2'' 2''] 2'' [4'' 4'']
+  4'' [#3'' #3''] #3'' [5'' 5''] | 5'' [4'' 4''] 4'' [6'' 6'']
+  6'' [5'' 5''] 5'' [7'' 7''] | 7'' [6'' 6''] 6'' [1''' 1''']
+  1''' [#7'' #7''] #7'' [2''' 2'''] | 1''' [3''' 3'''] 3''' [3''' 3''']
+  1''' [5'' 5''] 5'' [5'' 5''] | 3'' [1'' 1''] 5' [5' 5'] | 3' [1' 1'] 1' [1' 1'] | #7 [2''' 2'''] 2''' [2''' 2''']
+  #7'' [5'' 5''] 4'' [4'' 4''] | 2'' [#7' #7'] 5' [4' 4'] | 2' [#7 #7] 1' [1' 1'] | 1' [3''' 3'''] 3''' [3''' 3''']
+  1''' [#6'' #6''] #6'' [#6'' #6''] | #4'' [3'' 3''] 3'' [3'' 3''] | 1'' [#6' #6'] #6' [#6' #6'] | #6'' ~ . .
+  . . . . | 7'' ~ . .
 }
 
-// 16 steps a bar: Expert plays all of it, easier levels keep the strong beats
-riff burn on lead {
-  1 3 4 5   4 3 1 .   3 4 5 7   5 4 3 .
-  8 7 5 4   5 7 5 4   3 4 3 1   3 ~ ~ .
-  5 7 8 7   5 4 5 7   8 3' 8 7  5 7 5 4
-  3 4 5 4   3 1 3 4   5 ~ ~ ~   8 ~ ~ .
+// ---------- the horn, and a calm answer ----------
+riff horncall on horn { . 7 7 7 | 3' ~ ~ ~ | 4' ~ ~ ~ | 7 ~ ~ ~ }
+riff horngtr on gtr { . 7,p 7,p 7,p | 3p! ~ ~ ~ | 4p! ~ ~ ~ | 7,p! ~ ~ ~ }
+riff hornlow on low { . 7, 7, 7, | 3 ~ ~ ~ | 4 ~ ~ ~ | 7, ~ ~ ~ }
+riff calm on lead {
+  7' ~ 3'' ~ | 2'' ~ 3'' ~ | 4'' ~ 1'' ~ | 1'' ~ 7' ~
+  7' ~ 3'' ~ | 2'' ~ 3'' ~ | 4'' ~ 1'' ~ | 1'' ~ 7' ~
+  7'' ~ 3''' ~ | 2''' ~ 3''' ~ | 4''' ~ 1''' ~ | 1''' ~ 7'' ~
+  7' ~ 1'' ~ | #1'' ~ 1'' ~ | 7' ~ 1'' ~ | 7' ~ 6' ~
+  #1'' ~ 3'' ~ | 4'' ~ 3'' ~ | #1'' ~ 3'' ~ | #1'' ~ 1'' ~
+  3'' ~ 4'' ~ | #4'' ~ 4'' ~ | 3'' ~ 4'' ~ | #4'' ~ 4'' ~
+  3'' ~ 4'' ~ | #4'' ~ 4'' ~ | 3'' ~ 4'' ~ | #4'' ~ 4'' ~
+  3'' ~ 4'' ~ | #4'' ~ 4'' ~ | #4'' ~ #6'' ~
+}
+riff calmlow on low {
+  7*4 | 7*4 | 7 7,*3 | 3 3 . .
+  7*4 | 7*4 | 7 7,*3 | 3 3 . .
+  7*4 | 7*4 | 7*4 | 3*4
+  5*4 | #3*4 | . 1*3 | 4 4 . .
+  6*4 | 5*4 | . 3*3 | 6 6 . .
+  6*4 | . #6*3 | #6 #6 . . | . 7*3
+  7 7 . . | . #7,*3 | #7, #7, . . | . 1*3
+  1 1 . . | . 1*3 | 1*4
 }
 
-riff rock on kit { k+h h s+h h  k+h k+h s+h h }
-riff open on kit { k+x o s+o o  k+o k+o s+o o }
-riff fill on kit { k+h h s+h h  [s s] [t t] [t f] [f f] }
-
-riff last on gtr { 1p! ~ ~ ~ ~ ~ ~ ~ }
-riff lastlow on low { 1 ~ ~ ~ ~ ~ ~ ~ }
-riff crash on kit { k+x . . . . . . . }
-
-section "Count it off" {
-  play main
-  play mainlow vol 0.6
+// ---------- the bright side ----------
+riff bright on lead {
+  7'' ~ ~ ~ | ~ 1''' 7'' 6'' | 6'' 5'' 4'' 3'' | 3'' 2'' 1'' 2''
+  4'' 3'' 7' 5' | 2'' 1'' 6' 4' | 1'' 7' 5' 3' | . #6'' 7'' #6''
+  7'' #6'' 7'' #6'' | 7'' 1''' 7'' 6'' | 6'' 5'' 4'' 3'' | 3'' 2'' 1'' 2''
+  4'' 3'' 7' 5' | 2'' 1'' 6' 4' | 1'' 7' 5' 3' | 2' 7' 7'' 7''
+  3'' 5'''*3 | 3''' 7''*3 | 5'' 3''*3 | 7' 4''*3
+  5'' 5'''*3 | 3''' 7''*3 | 5'' 3''*3 | 7' 7''*3
+  7'' ~ . . | . 7''*3 | 7'' ~ . . | . 2'''*3
+  3''' ~ . . | . . . . | . . . .
 }
-section "Verse" x2 {
-  play main
-  play mainlow
-  play rock x3, fill
-  star 3..4
+riff brightlow on low {
+  2*4 | 2*4 | 3 3 . . | 4 4 . .
+  5 5 . . | 6 6 . . | 7 7 . . | 7 7 . .
+  2 2 4 4 | 2 2 4 4 | 3 3 5 5 | 4 4 6 6
+  5 5 7 7 | 6 6 1 1 | 7 7 7, 7, | 7 7 4 4
+  3 5*3 | 3 7*3 | 5 3*3 | 7 7,*3
+  3 5*3 | 3 7*3 | 5 3*3 | 7 7,*3
+  3 3 . . | . 7,*3 | 3 3 . . | . 7,*3
+  3 3 . . | . . . . | . . . .
 }
-section "Chorus" x2 {
-  play big
-  play biglow
-  play open x3, fill
+riff brightgtr on gtr {
+  2m*4 | 2m*4 | 3m 3m . . | 4m 4m . .
+  5,m 5,m . . | 6,m 6,m . . | 7,m 7,m . . | 7,m 7,m . .
+  2m 2m 4m 4m | 2m 2m 4m 4m | 3m 3m 5,m 5,m | 4m 4m 6,m 6,m
+  5,m 5,m 7,m 7,m | 6,m 6,m 1m 1m | 7,m*4 | 7,m 7,m 4m 4m
+  3m 5m*3 | 3m 7,m*3 | 5m 3m*3 | 7,m*4
+  3m 5m*3 | 3m 7,m*3 | 5m 3m*3 | 7,m*4
+  3m 3m . . | . 7,m*3 | 3m 3m . . | . 7,m*3
+  3m 3m . . | . . . . | . . . .
+}
+
+// ---------- the end ----------
+riff coda on lead {
+  5''*3 5''' | 5'''*4 | 5'''*4 | 5'''*3 ~
+  ~ ~ . 5''' | 5'''*3 ~ | ~ ~ ~ ~ | ~ ~ . 5'
+  5' 5' 3' 6' | 6' 6' 5' 3'' | 3'' 3'' 1'' ~ | 6'' ~ 5'' 5'
+  5' 5' 3' 6' | 6' 6' 5' 3'' | 3'' 3'' 1'' ~ | 6'' ~ 5'' 5''
+  5''*3 ~ | . . . 5'' | 5''*3 ~ | . . . 5''
+  5''*3 ~
+}
+
+riff codalow on low {
+  5*4 | 5*4 | 5*4 | 5 5 3 3
+  3 3 . 4 | 4 4 2 2 | 2*4 | 2 2 . .
+  . . 1 1 | 1*4 | 1*4 | 1*4
+  1*4 | 1*4 | 1*4 | 1*3 5,
+  5, 5, 1 1 | . . . 5, | 5, 5, 1 1 | . . . 5,
+  5, 5, 1 1
+}
+riff codagtr on gtr {
+  5,m*4 | 5,m*4 | 5,m*4 | 5,m 5,m 3m 3m
+  3m 3m . 4m | 4m 4m 2m 2m | 2m*4 | 2m 2m . .
+  . . 1m 1m | 1m*4 | 1m*4 | 1m*4
+  1m*4 | 1m*4 | 1m*4 | 1m*3 5,m
+  5,m 5,m 1m 1m | . . . 5,m | 5,m 5,m 1m 1m | . . . 5,m
+  5,m 5,m 1m 1m
+}
+riff finish on lead { 5 . 1' . | 5 . 1' . | 5' . 1'' . | 5' . 1'' . | . . 5' ~ | . . 1'' ~ | ~ ~ ~ . }
+riff finishgtr on gtr { 5,p! . 1p! . | 5,p! . 1p! . | 5,p! . 1p! . | 5,p! . 1p! . | . . 5,p! ~ | . . 1p! ~ | ~ ~ ~ . }
+riff finishlow on low { 5, . 1 . | 5, . 1 . | 5, . 1 . | 5, . 1 . | . . 5, ~ | . . 1 ~ | ~ ~ ~ . }
+riff finishkit on kit { k+x . k+x . | k+x . k+x . | k+x . k+x . | k+x . k+x . | . . k+x . | . . k+x . | . . . . }
+// ---------- a riff made from the four notes ----------
+riff knuckles on gtr {
+  . [5,m 5,m] 5,p 5,p | 3p! ~ [3m 3m] 3p | . [4m 4m] 4p 4p | 2+6! ~ [7,m 7,m] 7,p
+  . [1m 1m] 1p 1p | 6,p! ~ [6,m 6,m] 6,p | [5,m 5,m] 5,m 6,p 5,p | #7,+4! ~ [5,m 5,m] 5,p
+}
+riff knuckleslow on low {
+  . 5, 5, 5, | 3, ~ 3, 3, | . 4, 4, 4, | 2, ~ 7, 7, | . 1 1 1 | 6, ~ 6, 6, | 5, 5, 6, 5, | 5, ~ 5, 5,
+}
+riff knucklesky on sky { 1c | 1c | 4,c | 7,+2+4 | 1c | 6,c | 5,+1+2 | 5,+#7,+2 }
+// ---------- drums ----------
+riff hush on kit { h . h . | h . h h }
+riff rock on kit { k+h h s+h h | k+h k+h s+h h }
+riff drive on kit { k+o k s+o k | k+o k s+o k }
+riff wide on kit { k+r . s+r . | k+r r s+r . }
+riff stop on kit { k+x . . . }
+riff fill on kit { k+h h s+h h | [s s] [s s] [t t] [f f] }
+
+section "Da Da Da Dum" {
+  play fate
+  play fatelead
+  play fatelow
+  play fatekit
   chart gtr
 }
-section "Hook" x2 {
-  play main vol 0.6
-  play hook oct 1
-  play mainlow
-  play rock x3, fill
+bpm 168
+section "A Knock at the Door" {
+  play whisper
+  play whisperlow vol 0.8
+  play hush x8, fill, stop
   chart lead
-  star 1..2
 }
-section "Burn" x2 {
-  play burn oct 1
-  play main vol 0.45
-  play mainlow
-  play rock x3, fill
+section "The Storm Gathers" {
+  play storm
+  play stormgtr
+  play stormlow
+  play rock x9, drive x7, fill
   chart lead
-  star 1..2
+  star 17..24
 }
-section "Last chorus" x2 {
-  play big
-  play hook oct 1 vol 0.6
-  play biglow
-  play open x3, fill
+section "The Horn" {
+  play horncall
+  play horngtr
+  play hornlow
+  play wide
   chart gtr
-  star 5..8
 }
-section "Ring out" {
-  play last
-  play lastlow
-  play crash
+section "A Calm Answer" {
+  play calm
+  play calmlow
+  play wide x9, rock x5, fill, stop
+  chart lead
+}
+section "The Bright Side" {
+  play bright
+  play brightgtr
+  play brightlow
+  play drive x14, fill, stop
+  chart lead
+  star 9..16
+}
+section "Knuckles" x2 {
+  play knuckles
+  play knuckleslow
+  play knucklesky
+  play rock x3, fill
+  chart gtr
+  star 9..12
+}
+section "The Storm Breaks" {
+  play stormfast
+  play stormgtr
+  play stormlow
+  play drive x16, fill
+  chart lead
+  star 9..16
+}
+section "Fate Answers" {
+  play coda, finish
+  play codagtr, finishgtr
+  play codalow, finishlow
+  play drive x3, hush x4, drive x3, stop, finishkit
+  chart lead
 }
 `,
   },
