@@ -18,6 +18,7 @@
     "lint": "eslint .",
     "types": "tsc",
     "format": "prettier --write .",
+    "generate": "node scripts/write-setlist.js",
     "screenshots": "node tests/screenshots.js",
     "snapshot": "node tests/update-snapshots.js",
     "snapshot:others": "node tests/update-snapshots.js others"

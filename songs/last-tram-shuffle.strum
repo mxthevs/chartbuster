@@ -1,0 +1,84 @@
+// "Last Tram Shuffle" by Marguerite & the Fares
+// Copyright (c) 2026 Matheus Henrique
+// License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+// SPDX-License-Identifier: CC-BY-4.0
+
+strum 1
+title  "Last Tram Shuffle"
+artist "Marguerite & the Fares"
+bpm    116
+key    A mixolydian
+swing  0.5
+color  "#0f5c8a"
+
+inst gtr  = clean drive 0.35 tone 0.7
+inst low  = bass
+inst keys = organ vol 0.45 pan -0.3
+inst kit  = drums
+
+riff boogie on gtr {
+  1+5 1+5 1+6 1+5  [1+b7 1+6] 1+5 1+6 1+3
+}
+riff walk on low { 1 1 3 3  5 5 6 5 }
+riff stab on keys { . 1c . .  . 1c 1c . }
+riff shuf on kit { k+r . s+r r  k+r k s+r r }
+
+riff call on gtr {
+  8 . [8 7] 5  [6 5] 3 5 .
+  [5 3] 1 . .  [3 4] 5 [6 7] 5
+  8 . [8 7] 5  [6 5] 3 [5 6] 7
+  8 ~ ~ ~  5+8 ~ [6 5] 3
+}
+riff turn on gtr { [8 7] 6 [7 6] 5  [6 5] 4 [3 2] 1 | 5+9 ~ ~ .  5+9 . 5+9 . }
+
+// With swing on, [8 7] 5 comes out as an even triplet
+riff break on gtr {
+  [1 3] 5 [6 5] 3   [5 6] 8 [6 5] 3
+  [8 7] 6 [7 6] 5   [6 5] 3 1 .
+  [5 6] 8 [2' 8] 6  [8 6] 5 [6 5] 3
+  [5 3] 1 [3 5] 6   8 ~ ~ .
+}
+
+riff home on gtr { 1+5+8 ~ ~ ~ }
+riff homelow on low { 1 ~ ~ ~ }
+riff homekit on kit { k+x . . . }
+
+section "Twelve bars" {
+  play boogie x4, boogie up 3 x2, boogie x2, boogie up 4, boogie up 3, turn
+  play walk x4,   walk up 3 x2,   walk x2,   walk up 4,   walk up 3,   walk, walk up 4
+  play shuf
+  star 5..6
+}
+section "Call" x2 {
+  play call
+  play walk
+  play stab
+  play shuf
+  chart gtr
+  star 3..4
+}
+section "Break" x2 {
+  play break
+  play walk
+  play stab
+  play shuf
+  chart gtr
+  star 1..2
+}
+section "Twelve more" {
+  play boogie x4, boogie up 3 x2, boogie x2, boogie up 4, boogie up 3, turn
+  play walk x4,   walk up 3 x2,   walk x2,   walk up 4,   walk up 3,   walk, walk up 4
+  play stab x4,   stab up 3 x2,   stab x2,   stab up 4,   stab up 3,   stab, stab up 4
+  play shuf
+  star 9..10
+}
+section "Doors closing" {
+  play call, turn
+  play walk x4, walk, walk up 4
+  play shuf
+}
+section "Home" {
+  play home
+  play homelow
+  play homekit
+}

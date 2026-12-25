@@ -1,5 +1,6 @@
 // @ts-check
-// The built-in songs, in Strum. This whole file is licensed under CC BY 4.0, with credits in SONGS.md.
+// The built-in songs, in Strum. Written by "pnpm generate" from the files in songs/, so change those instead.
+// This whole file is licensed under CC BY 4.0, with credits in SONGS.md.
 
 export const SETLIST = [
   {
@@ -956,7 +957,6 @@ section "Dawn" {
 `,
   },
 
-  // the final boss
   {
     id: 'ember-and-crown',
     art: 4,
