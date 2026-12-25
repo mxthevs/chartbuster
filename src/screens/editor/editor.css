@@ -57,7 +57,6 @@
   overflow: visible;
   inset: 0 auto auto 0;
   will-change: transform;
-  color: #f6e9e6;
 }
 #code textarea {
   width: 100%;
@@ -77,24 +76,6 @@
 #code .bad {
   background: #f03a3f66;
   box-shadow: 0 0 0 2px #f03a3f66;
-}
-
-/* colours of the code: comments, text, words, numbers and separators */
-.cm {
-  color: #b39a96;
-}
-.st {
-  color: #ffd42e;
-}
-.kw {
-  color: #ff9a8f;
-  font-weight: 700;
-}
-.nu {
-  color: #8fe3ff;
-}
-.dim {
-  color: #a08a87;
 }
 
 /* below the code */

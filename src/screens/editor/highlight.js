@@ -1,41 +1,54 @@
 // @ts-check
-// Colours the code in the editor.
+// Turns the code of a song into coloured HTML. The colours are in ui/code.css.
+import { Strum } from '../../../strum-lang/src/strum.js';
 import { safeText } from '../../ui/safe-text.js';
 
-const TOKENS = /(\/\/.*)|("[^"]*"?)|([A-Za-z_]\w*)|(\d+(?:\.\d+)?)|([|~.]+)|[&<>]/g;
+/** The class for each kind of code. */
+const CLASSES = {
+  comment: 'cm',
+  text: 'st',
+  command: 'kw',
+  control: 'kw',
+  option: 'op',
+  constant: 'co',
+  name: 'fn',
+  variable: 'va',
+  function: 'co',
+  number: 'nu',
+  mark: 'mk',
+  operator: 'dim',
+};
+
 /**
- * The class for each group in TOKENS: comments, text, words, numbers, and what
- * separates notes.
+ * @param {string} source
+ * @param {{ notes?: boolean }} [options] As for Strum.highlight.
+ * @returns {string[]} The HTML of each line.
  */
-const CLASSES = ['cm', 'st', 'kw', 'nu', 'dim'];
-const WORD = CLASSES.indexOf('kw');
-const KEYWORDS = new Set(
-  (
-    'strum title artist color bpm beats swing key seed inst riff gen on section bars play chart star let for in ' +
-    'repeat if else def up oct vol fast slow rev density steps low high leap hold pan drive tone verb none from ' +
-    'ease out to'
-  ).split(' '),
-);
+function paintLines(source, options) {
+  return Strum.highlight(source, options).map((pieces) =>
+    pieces
+      .map(({ text, kind }) => (kind ? `<span class="${CLASSES[kind]}">${safeText(text)}</span>` : safeText(text)))
+      .join(''),
+  );
+}
 
 /**
  * @param {string} source
  * @param {number} badLine The line with a mistake, from 1, or 0.
  * @returns {string} HTML
  */
-export function highlight(source, badLine) {
-  const lines = source.split('\n').map((line, index) => {
-    const html = line.replace(TOKENS, paintToken);
-    return index + 1 === badLine ? `<span class="bad">${html || ' '}</span>` : html;
-  });
+export function highlight(source, badLine = 0) {
+  const lines = paintLines(source).map((html, index) =>
+    index + 1 === badLine ? `<span class="bad">${html || ' '}</span>` : html,
+  );
   return lines.join('\n') + '\n';
 }
 
 /**
- * @param {string} token
- * @param {(string | undefined)[]} groups
+ * A piece of code from an explanation. A statement starts with a letter, so
+ * anything else is from inside a riff.
+ *
+ * @param {string} code
+ * @returns {string} HTML
  */
-function paintToken(token, ...groups) {
-  const kind = groups.slice(0, CLASSES.length).findIndex(Boolean);
-  if (kind < 0 || (kind === WORD && !KEYWORDS.has(token))) return safeText(token);
-  return `<span class="${CLASSES[kind]}">${safeText(token)}</span>`;
-}
+export const highlightPiece = (code) => paintLines(code, { notes: !/^[a-z]/.test(code) }).join('\n');

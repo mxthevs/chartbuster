@@ -1,0 +1,41 @@
+/* The colours of code in Strum, on a dark background. The pages of the website use them too. */
+.strum {
+  color: #f6e9e6;
+}
+/* comments, and what separates notes */
+.strum .cm {
+  color: #b39a96;
+}
+.strum .dim {
+  color: #a08a87;
+}
+.strum .st {
+  color: #ffd42e;
+}
+/* words that start something */
+.strum .kw {
+  color: #ff9a8f;
+  font-weight: 700;
+}
+/* their options */
+.strum .op {
+  color: #ffc9a3;
+}
+/* names of riffs and definitions, then of instruments and variables */
+.strum .fn {
+  color: #d9b8ff;
+}
+.strum .va {
+  color: #fff;
+}
+/* instruments, scales, drums and functions, which the language knows */
+.strum .co {
+  color: #9fe3a8;
+}
+.strum .nu {
+  color: #8fe3ff;
+}
+/* marks on a note, such as p and ! */
+.strum .mk {
+  color: #ffab57;
+}

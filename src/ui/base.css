@@ -134,6 +134,9 @@ button.main {
   overflow-wrap: anywhere;
   justify-self: start;
 }
+.ref code.strum {
+  background: #1c1012;
+}
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.01s !important;
