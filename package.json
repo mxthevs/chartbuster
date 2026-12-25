@@ -28,6 +28,7 @@
     "@stylistic/eslint-plugin": "6.1.1",
     "eslint": "10.17.0",
     "globals": "17.15.1",
+    "marked": "18.4.2",
     "playwright": "1.66.1",
     "prettier": "3.10.3",
     "prettier-plugin-jsdoc": "1.8.1",
