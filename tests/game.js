@@ -15,3 +15,4 @@ export * from '../src/songs/library.js';
 export * from '../src/storage/saved-data.js';
 export * from '../src/storage/scores.js';
 export * from '../src/ui/safe-text.js';
+export { highlight } from '../src/screens/editor/highlight.js';
