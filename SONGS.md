@@ -8,7 +8,7 @@ You may share and change them, also commercially, if you give credit, link to th
 |---|---|
 | Symphony No. 5 | Ludwig van Beethoven, arranged for Chartbuster |
 | The Entertainer | Scott Joplin, arranged for Chartbuster |
-| Paper Comet | Second Hand Summer |
+| Canon in D | Johann Pachelbel, arranged for Chartbuster |
 | Iron Weather | Seed No. 11 |
 | Layali Al Qamar | The Desert Roses |
 | Ode to Joy | Ludwig van Beethoven, arranged for Chartbuster |

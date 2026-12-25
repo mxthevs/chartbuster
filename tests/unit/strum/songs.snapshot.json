@@ -53,30 +53,30 @@
       }
     ]
   },
-  "paper-comet": {
-    "seconds": 66,
-    "events": 1245,
-    "music": "4471313ad55afd25",
+  "canon-in-d": {
+    "seconds": 116,
+    "events": 2442,
+    "music": "93f4d48f5166d32e",
     "charts": [
       {
         "level": "Easy",
-        "notes": 88,
-        "hash": "ed1df11df709bbc3"
+        "notes": 151,
+        "hash": "33c5f394d3e62baa"
       },
       {
         "level": "Medium",
-        "notes": 158,
-        "hash": "64c34aa5f4af1dce"
+        "notes": 279,
+        "hash": "c7ad4ac870835613"
       },
       {
         "level": "Hard",
-        "notes": 287,
-        "hash": "d04b30af78582d1e"
+        "notes": 462,
+        "hash": "38c4bcb3cfeef932"
       },
       {
         "level": "Expert",
-        "notes": 329,
-        "hash": "d996ae79aa52f12d"
+        "notes": 570,
+        "hash": "523cc0e5aa80ed42"
       }
     ]
   },
@@ -266,6 +266,33 @@
         "level": "Expert",
         "notes": 408,
         "hash": "09e31df7e1a45e8c"
+      }
+    ]
+  },
+  "paper-comet": {
+    "seconds": 66,
+    "events": 1245,
+    "music": "4471313ad55afd25",
+    "charts": [
+      {
+        "level": "Easy",
+        "notes": 88,
+        "hash": "ed1df11df709bbc3"
+      },
+      {
+        "level": "Medium",
+        "notes": 158,
+        "hash": "64c34aa5f4af1dce"
+      },
+      {
+        "level": "Hard",
+        "notes": 287,
+        "hash": "d04b30af78582d1e"
+      },
+      {
+        "level": "Expert",
+        "notes": 329,
+        "hash": "d996ae79aa52f12d"
       }
     ]
   }

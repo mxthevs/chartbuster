@@ -1,0 +1,280 @@
+// "Canon in D" by Johann Pachelbel, arranged for Chartbuster
+// Copyright (c) 2026 Matheus Henrique
+// License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+// SPDX-License-Identifier: CC-BY-4.0
+
+strum 1
+// Music: Johann Pachelbel, Canon in D, written before 1706 (public domain).
+// This pop punk arrangement was written for Chartbuster, from Pachelbel's own notes. His eight bass notes go round and
+// round, and every new idea of the first violin is played over them. One of his bars is two bars here.
+title  "Canon in D"
+artist "Johann Pachelbel"
+bpm    160
+key    D major
+color  "#b8430b"
+
+inst pluck = clean tone 0.7 vol 0.9 verb 0.4
+inst gtr   = guitar drive 0.6 tone 0.6 vol 0.7
+inst lead  = guitar drive 0.55 tone 0.75 vol 1 verb 0.35 pan -0.1
+inst twin  = guitar drive 0.55 tone 0.7 vol 0.65 verb 0.4 pan 0.4
+inst air   = pad vol 0.45 verb 0.8
+inst low   = bass vol 0.9
+inst kit   = drums vol 0.85
+
+// ---------- the eight notes under everything: D A B F# G D G A ----------
+riff ground on low { 1*4 5,*4 | 6,*4 3,*4 | 4,*4 1*4 | 4,*4 5,*4 }
+riff halfnotes on low { 1 ~ 5, ~ | 6, ~ 3, ~ | 4, ~ 1 ~ | 4, ~ 5, ~ }
+riff arp on pluck {
+  1 3 5 3  5, 7, 2 7,
+  6, 1 3 1  3, 5, 7, 5,
+  4, 6, 1 6,  1 3 5 3
+  4, 6, 1 6,  5, 7, 2 7,
+}
+riff sky on air { 1c 5,c | 6,c 3,c | 4,c 1c | 4,c 5,c }
+riff mute on gtr {
+  1pm*4 5,pm*4 | 6,pm*4 3pm*4 | 4,pm*4 1pm*4 | 4,pm*4 5,pm*4
+}
+riff punk on gtr {
+  1p! 1p 1p 1p  5,p! 5,p 5,p 5,p
+  6,p! 6,p 6,p 6,p  3p! 3p 3p 3p
+  4,p! 4,p 4,p 4,p  1p! 1p 1p 1p
+  4,p! 4,p 4,p 4,p  5,p! 5,p 5,p 5,p
+}
+riff jump on gtr {
+  1p! . 1p [1m 1m]  5,p! . 5,p [5,m 5,m]
+  6,p! . 6,p [6,m 6,m]  3p! . 3p 2p
+  4,p! . 4,p [4,m 4,m]  1p! . 1p [1m 1m]
+  4,p! 4,p 5,p 5,p  [5,m 5,m] 5,p 6,p 7,
+}
+
+// ---------- the first violin, two of Pachelbel's bars at a time ----------
+riff theme on lead {
+  3'' ~ ~ ~ 2'' ~ ~ ~
+  1'' ~ ~ ~ 7' ~ ~ ~
+  6' ~ ~ ~ 5' ~ ~ ~
+  6' ~ ~ ~ 7' ~ ~ ~
+}
+riff answer on lead {
+  1'' ~ ~ ~ 7' ~ ~ ~
+  6' ~ ~ ~ 5' ~ ~ ~
+  4' ~ ~ ~ 3' ~ ~ ~
+  4' ~ ~ ~ 2' ~ ~ ~
+}
+riff walk on lead {
+  1' ~ 3' ~ 5' ~ 4' ~
+  3' ~ 1' ~ 3' ~ 2' ~
+  1' ~ 6 ~ 1' ~ 5' ~
+  4' ~ 6' ~ 5' ~ 4' ~
+}
+riff climb on lead {
+  3' ~ 1' ~ 2' ~ 7' ~
+  1'' ~ 3'' ~ 5'' ~ 5' ~
+  6' ~ 4' ~ 5' ~ 3' ~
+  1' ~ 1'' ~ 1'' ~ ~ 7'
+}
+riff leap on lead {
+  1'' 7' 1'' 1' 7 5' 2' 3'
+  1' 1'' 7' 6' 7' 3'' 5'' 6''
+  4'' 3'' 2'' 4'' 3'' 2'' 1'' 7'
+  6' 5' 4' 3' 2' 4' 3' 2'
+}
+riff pour on lead {
+  1' 2' 3' 4' 5' 2' 5' 4'
+  3' 6' 5' 4' 5' 4' 3' 2'
+  1' 6 6' 7' 1'' 7' 6' 5'
+  4' 3' 2' 6' 5' 6' 5' 4'
+}
+riff calm on lead {
+  1''' ~ 1'' ~ 7' ~ ~ ~
+  . . 6' ~ 1'' ~ ~ ~
+  1'' ~ ~ ~ ~ ~ 1'' ~
+  1'' ~ 4'' ~ 2'' ~ 5'' ~
+}
+riff flight on lead {
+  5'' [3'' 4''] 5'' [3'' 4''] [5'' 5'] [6' 7'] [1'' 2''] [3'' 4'']
+  3'' [1'' 2''] 3'' [3' 4'] [5' 6'] [5' 4'] [5' 3'] [4' 5']
+  4' [6' 5'] 4' [3' 2'] [3' 2'] [1' 2'] [3' 4'] [5' 6']
+  4' [6' 5'] 6' [7' 1''] [5' 6'] [7' 1''] [2'' 3''] [4'' 5'']
+}
+riff spin on lead {
+  3'' [1'' 2''] 3'' [2'' 1''] [2'' 7'] [1'' 2''] [3'' 2''] [1'' 7']
+  1'' [6' 7'] 1'' [1' 2'] [3' 4'] [3' 2'] [3' 1''] [7' 1'']
+  6' [1'' 7'] 6' [5' 4'] [5' 4'] [3' 4'] [5' 6'] [7' 1'']
+  6' [1'' 7'] 1'' [7' 6'] [7' 1''] [2'' 1''] [7' 1''] [6' 7']
+}
+riff offbeat on lead {
+  . . 5' ~ . . 5' ~
+  . . 3' ~ . . 5' ~
+  . . 4' ~ . . 3' ~
+  . . 4' ~ . . 2'' ~
+}
+riff octaves on lead {
+  3'' 3' 4' 3' 2' 2'' 3'' 2''
+  1'' 3' 1' 6' 5' 5 4 5
+  6 6' 7' 6' 5' 5 4 5
+  6 6' 5' 6' 7' 7 6 7
+}
+riff strum on lead {
+  3' 5'*7
+  3'*6 5' 5'
+  4'*3 1''*5
+  1'' 1'' 6' 6' 5' 5' 2'' 7'
+}
+riff drum on lead {
+  5' 3''*3 2''*4
+  1''*4 5''*4
+  6''*4 5''*4
+  6''*4 7'' 7'*3
+}
+riff farewell on lead {
+  1'' ~ 1' ~ 7 ~ 7' ~
+  6' ~ 6 ~ 5 ~ 5' ~
+  4' ~ 4'' ~ 3'' ~ 3' ~
+  2' ~ 6' ~ 2' ~ 2'' ~
+}
+riff bow on lead {
+  3'' ~ 3' ~ 2' ~ 2'' ~
+  1'' ~ 1' ~ 7 ~ 7' ~
+  6' ~ 6'' ~ 5'' ~ 5' ~
+  4' ~ ~ 2'' 5' ~ 5' ~
+}
+
+// ---------- the second violin follows, two bars behind ----------
+riff calm2 on twin {
+  1''' ~ 1'' ~ 7' ~ ~ ~
+  . . 6' ~ 1'' ~ ~ ~
+  1'' ~ ~ ~ ~ ~ 1'' ~
+  1'' ~ 4'' ~ 2'' ~ 5'' ~
+}
+riff flight2 on twin {
+  5'' [3'' 4''] 5'' [3'' 4''] [5'' 5'] [6' 7'] [1'' 2''] [3'' 4'']
+  3'' [1'' 2''] 3'' [3' 4'] [5' 6'] [5' 4'] [5' 3'] [4' 5']
+  4' [6' 5'] 4' [3' 2'] [3' 2'] [1' 2'] [3' 4'] [5' 6']
+  4' [6' 5'] 6' [7' 1''] [5' 6'] [7' 1''] [2'' 3''] [4'' 5'']
+}
+riff octaves2 on twin {
+  3'' 3' 4' 3' 2' 2'' 3'' 2''
+  1'' 3' 1' 6' 5' 5 4 5
+  6 6' 7' 6' 5' 5 4 5
+  6 6' 5' 6' 7' 7 6 7
+}
+riff strum2 on twin {
+  3' 5'*7
+  3'*6 5' 5'
+  4'*3 1''*5
+  1'' 1'' 6' 6' 5' 5' 2'' 7'
+}
+riff theme2 on twin {
+  3'' ~ ~ ~ 2'' ~ ~ ~
+  1'' ~ ~ ~ 7' ~ ~ ~
+  6' ~ ~ ~ 5' ~ ~ ~
+  6' ~ ~ ~ 7' ~ ~ ~
+}
+riff answer2 on twin {
+  1'' ~ ~ ~ 7' ~ ~ ~
+  6' ~ ~ ~ 5' ~ ~ ~
+  4' ~ ~ ~ 3' ~ ~ ~
+  4' ~ ~ ~ 2' ~ ~ ~
+}
+
+riff tap on kit { h . h .  h . h h }
+riff beat on kit { k+h h s+h h  k+h k+h s+h h }
+riff fast on kit { k+h s+h k+h s+h  k+h s+h k+h s+h }
+riff ring on kit { k+x o s+o o  k+o k+o s+o o }
+riff fill on kit { k+h s+h k+h s+h  [s s] [s s] [t t] [f f] }
+riff end on gtr { 1p! ~ ~ ~  ~ ~ ~ ~ }
+riff endlead on lead { 1'+3' ~ ~ ~  ~ ~ ~ ~ }
+riff endlow on low { 1 ~ ~ ~  ~ ~ ~ ~ }
+riff endkit on kit { k+x . . .  . . . . }
+
+section "Eight Notes" {
+  play arp
+  play halfnotes
+  chart pluck
+}
+section "One Violin" {
+  play theme, answer
+  play arp vol 0.7
+  play halfnotes
+  play tap
+  chart lead
+}
+section "Two Violins" {
+  play walk, climb
+  play theme2, answer2
+  play mute
+  play ground
+  play beat x7, fill
+  chart lead
+  star 5..6
+}
+section "Three Violins" {
+  play leap, pour
+  play sky
+  play punk vol 0.8
+  play ground
+  play fast x7, fill
+  chart lead
+}
+section "Plug It In" {
+  play jump
+  play theme2, answer2
+  play sky
+  play ground
+  play ring x7, fill
+  chart gtr
+  star 1..2
+}
+section "The Famous Part" {
+  play flight, spin
+  play punk vol 0.7
+  play sky
+  play ground
+  play fast x7, fill
+  chart lead
+  star 5..8
+}
+section "Lights Down" {
+  play offbeat
+  play arp vol 0.7
+  play sky
+  play halfnotes
+  play tap
+  chart lead
+}
+section "Up and Down" {
+  play octaves, strum, drum
+  play calm2, octaves2, strum2
+  play mute x2, punk vol 0.8
+  play ground
+  play beat x7, fast x4, fill
+  chart lead
+  star 5..6
+}
+key E major
+section "All of Them" {
+  play flight, spin
+  play calm2, flight2
+  play punk vol 0.8
+  play sky
+  play ground
+  play ring x7, fill
+  chart lead
+  star 1..4
+}
+section "Farewell" {
+  play farewell, bow
+  play theme2, answer2
+  play jump
+  play sky
+  play ground
+  play ring x7, fill
+  chart lead
+}
+section "Together" {
+  play end
+  play endlead
+  play endlow
+  play endkit
+  chart lead
+}
