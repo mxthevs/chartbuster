@@ -4,7 +4,7 @@ A small language that describes a song and its rhythm game charts. This package 
 
 It is plain JavaScript without dependencies, for browsers and for Node 26.15.0 or newer within version 26.
 
-[The specification](docs/specification.md) describes the language exactly.
+New to the language? [The tutorial](docs/tutorial.md) builds a song from nothing. [The specification](docs/specification.md) describes the language exactly.
 
 ## Use it
 
