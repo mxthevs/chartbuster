@@ -1,7 +1,10 @@
 // What the browser remembers. The names in localStorage and the shape of the data must never change.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bestScore, defaultKeys, forgetScores, newLook, setBestScore, Store } from '../game.js';
+import { defaultKeys } from '../../src/config/keys.js';
+import { newLook } from '../../src/config/look.js';
+import { Store } from '../../src/storage/saved-data.js';
+import { bestScore, forgetScores, setBestScore } from '../../src/storage/scores.js';
 
 const storage = (saved = {}) => {
   const kept = new Map(Object.entries(saved));

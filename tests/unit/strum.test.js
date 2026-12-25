@@ -1,7 +1,10 @@
 // The language: what compiles, what it means, and what the errors say.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Strum, SETLIST, BLANK, rollSong } from '../game.js';
+import { BLANK } from '../../src/songs/blank.js';
+import { rollSong } from '../../src/songs/random-song.js';
+import { SETLIST } from '../../src/songs/setlist.js';
+import { Strum } from '../../src/strum/strum.js';
 
 const HEAD = 'inst g = guitar\ninst k = drums\n';
 const song = (riff, head = HEAD, more = '') =>

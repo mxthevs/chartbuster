@@ -43,7 +43,7 @@ test('strum has one way in, and screens and main.js stay apart', () => {
   assert.ok(allowed('screens/settings/pages/keyboard.js', 'screens/settings/settings.js'));
   assert.ok(!allowed('screens/settings/settings.js', 'screens/play/play.js'));
   assert.ok(!allowed('screens/play/play.js', 'main.js'));
-  assert.ok(!allowed('render/color.js', '../tests/game.js'));
+  assert.ok(!allowed('render/color.js', '../tests/songs.js'));
   assert.ok(!allowed('other/a.js', 'ui/copy.js'));
 });
 

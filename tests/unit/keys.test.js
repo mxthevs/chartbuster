@@ -1,7 +1,7 @@
 // Key bindings: how keys are named, shown, swapped and repaired.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bindKey, defaultKeys, isBindable, keyLabel, keyName, repairKeys } from '../game.js';
+import { bindKey, defaultKeys, isBindable, keyLabel, keyName, repairKeys } from '../../src/config/keys.js';
 
 test('a key that is already in use swaps places', () => {
   const keys = defaultKeys();

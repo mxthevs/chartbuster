@@ -1,7 +1,8 @@
 // The rules of play, without a browser: what taps and time do to the score, the streak, the crowd and star power.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fullScore, multiplier, Run, summarize } from '../game.js';
+import { Run } from '../../src/game/run.js';
+import { fullScore, multiplier, summarize } from '../../src/game/scoring.js';
 
 /**
  * Starts a play of these notes: [time, lane, length, star phrase]. It writes

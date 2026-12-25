@@ -1,7 +1,8 @@
 // Fingerprints of songs beyond the built-in ones: rolled songs, and small ones that use the rest of the language.
 // Unlike songs.js, these cover everything the compiler returns, and ignore the order of the properties.
 import { createHash } from 'node:crypto';
-import { Strum, rollSong } from './game.js';
+import { rollSong } from '../src/songs/random-song.js';
+import { Strum } from '../src/strum/strum.js';
 import LANGUAGE_SONGS from './language-songs.js';
 
 const ROLLED = 1500;
