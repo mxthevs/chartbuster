@@ -6,6 +6,7 @@ import { forgetScores } from '../../storage/scores.js';
 import { Strum } from '../../strum/strum.js';
 import { clickedButton, $ } from '../../ui/element.js';
 import { safeText } from '../../ui/safe-text.js';
+import { selectLine } from '../../ui/select-line.js';
 import { tintPage } from '../../ui/tint.js';
 import { setUpGuide } from './guide.js';
 import { highlight } from './highlight.js';
@@ -232,12 +233,7 @@ export class Editor {
 
   selectBadLine() {
     if (!this.badLine) return;
-    const lines = this.code.value.split('\n');
-    const before = lines.slice(0, this.badLine - 1);
-    const start = before.reduce((sum, line) => sum + line.length + 1, 0);
-    this.code.focus();
-    this.code.setSelectionRange(start, start + lines[this.badLine - 1].length);
-    this.code.scrollTop = Math.max(0, this.badLine * LINE_HEIGHT - 120);
+    selectLine(this.code, this.badLine, { lineHeight: LINE_HEIGHT, above: 120 });
   }
 
   // ----- the song -----
