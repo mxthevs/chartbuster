@@ -1,6 +1,7 @@
 # Written by scripts
 pnpm-lock.yaml
 docs/config.schema.json
+strum-lang/vscode/strum.tmLanguage.json
 tests/unit/strum/*.snapshot.json
 # Prose, laid out by hand
 *.md

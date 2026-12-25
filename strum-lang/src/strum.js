@@ -4,8 +4,9 @@
 import { chart } from './chart.js';
 import { StrumError } from './error.js';
 import { GUIDE, guideText } from './guide.js';
+import { highlight } from './highlight.js';
 import { compile } from './interpreter.js';
 import { LEVELS } from './levels.js';
 import { rng } from './random.js';
 
-export const Strum = { compile, chart, LEVELS, GUIDE, guideText, StrumError, rng };
+export const Strum = { compile, chart, highlight, LEVELS, GUIDE, guideText, StrumError, rng };
