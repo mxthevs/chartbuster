@@ -52,9 +52,26 @@ Expert: 12 to play
 Line 2: Unknown command “tempo”
 ```
 
+## Check a song
+
+A song is a text file with a name that ends in `.strum`. In a project that has the package, this checks one or more of them:
+
+```bash
+npx strum check first-light.strum broken.strum
+```
+
+For each file it prints one line: how long the song is and how many notes it has at each level, or the first mistake and its line.
+
+```
+first-light.strum: OK, 0:08 long. Notes to play: Easy 8, Medium 12, Hard 12, Expert 12
+broken.strum:2: Unknown command “tempo”
+```
+
+In a copy of the repository, `node strum-lang/bin/strum.js check` does the same, with nothing to install. The exit code is 0 if every song is fine, 1 if one is not, and 2 if the command is written wrong. Files over 5 MB are refused.
+
 ## Interface
 
-The package exports one object, `Strum`. Everything else in the folder may change at any time.
+The package exports one object, `Strum`. Apart from that and the `strum` command, everything in the folder may change at any time.
 
 | Name | What it is |
 |---|---|

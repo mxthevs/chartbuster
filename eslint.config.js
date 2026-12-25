@@ -35,7 +35,10 @@ export default [
     files: ['songs', 'config', 'game'].map((folder) => `src/${folder}/**`),
     languageOptions: { globals: Object.fromEntries(Object.keys(globals.browser).map((name) => [name, 'off'])) },
   },
-  { files: ['eslint.config.js', 'scripts/**', 'tests/**'], languageOptions: { globals: globals.node } },
+  {
+    files: ['eslint.config.js', 'scripts/**', 'strum-lang/bin/**', 'tests/**'],
+    languageOptions: { globals: globals.node },
+  },
   // Neither the guide nor a song is broken up to fit
   {
     files: ['strum-lang/src/guide.js'],
