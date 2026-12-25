@@ -18,7 +18,7 @@
     "lint": "eslint .",
     "types": "tsc",
     "format": "prettier --write .",
-    "generate": "node scripts/write-setlist.js",
+    "generate": "node scripts/write-setlist.js && node scripts/write-docs.js",
     "screenshots": "node tests/screenshots.js",
     "snapshot": "node tests/update-snapshots.js",
     "snapshot:others": "node tests/update-snapshots.js others"
@@ -28,6 +28,7 @@
     "@stylistic/eslint-plugin": "6.1.1",
     "eslint": "10.17.0",
     "globals": "17.15.1",
+    "marked": "18.4.2",
     "playwright": "1.66.1",
     "prettier": "3.10.3",
     "prettier-plugin-jsdoc": "1.8.1",

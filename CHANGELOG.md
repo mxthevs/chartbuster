@@ -12,6 +12,8 @@ The first open source version. The game itself already existed, so this lists wh
 - A command checks song files without the game, and prints the line of a mistake. See [strum-lang](strum-lang/README.md#check-a-song).
 - The language has [a specification](strum-lang/docs/specification.md): its grammar, timing, charts, limits and errors.
 - [A tutorial](strum-lang/docs/tutorial.md) builds one song from nothing.
+- The guide, the tutorial, the specification and the API of the language are [on the website](https://mxthevs.dev/chartbuster/strum/).
+- [The config format](docs/config-format.md) is a document too, with a JSON Schema for code editors.
 - Licenses: MIT for the code, CC BY 4.0 for the songs.
 
 ### Changed

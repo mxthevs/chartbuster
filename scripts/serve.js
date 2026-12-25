@@ -1,5 +1,6 @@
 // A small web server for the game's own files. Browsers do not load modules from a page that is opened from disk.
 //   pnpm start
+//   node scripts/serve.js _site    for the website that gather-site.js put there
 import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -27,7 +28,7 @@ function fileFor(root, url) {
   } catch {
     return null;
   }
-  const file = path.join(root, name === '/' ? 'index.html' : name);
+  const file = path.join(root, name.endsWith('/') ? `${name}index.html` : name);
   const inside = file.startsWith(root + path.sep) && !file.includes('\0');
   return inside && Object.hasOwn(TYPES, path.extname(file)) ? file : null;
 }
@@ -51,7 +52,7 @@ function serve(port = PORT, root = ROOT) {
 
 async function main() {
   try {
-    const { url } = await serve();
+    const { url } = await serve(PORT, path.resolve(process.argv[2] ?? ROOT));
     console.log(`Chartbuster is ready: ${url}\nPress Ctrl+C to stop.`);
   } catch (e) {
     if (e.code !== 'EADDRINUSE') throw e;

@@ -4,6 +4,7 @@
 // load some from one version and some from another. The rest keeps its address.
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { writePages } from './site-pages.js';
 
 const ROOT = path.join(import.meta.dirname, '..');
 const OF_ONE_VERSION = ['src', path.join('strum-lang', 'src')];
@@ -21,6 +22,7 @@ async function gatherSite(folder, version) {
   for (const name of OF_ONE_VERSION) await copy(name, path.join(version, name));
   const page = await fs.readFile(path.join(ROOT, 'index.html'), 'utf8');
   await fs.writeFile(path.join(folder, 'index.html'), page.replaceAll('="src/', `="${version}/src/`));
+  await writePages(folder);
 }
 
 export { gatherSite };
