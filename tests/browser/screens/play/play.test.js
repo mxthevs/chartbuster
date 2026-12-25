@@ -1,6 +1,7 @@
 // Playing: taps, scoring rules, and leaving the stage.
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
+import { SETLIST } from '../../../../src/songs/setlist.js';
 import { open, close } from '../../open.js';
 after(close);
 
@@ -9,7 +10,7 @@ test('taps on a phone-sized screen hit every note', async () => {
     viewport: { width: 390, height: 780 },
     hasTouch: true,
     isMobile: true,
-    saved: { level: 3 },
+    saved: { at: SETLIST.findIndex((s) => s.id === 'symphony-no-5'), level: 3 },
   });
   await page.tap('#go');
   const result = await page.evaluate(

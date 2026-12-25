@@ -1,10 +1,10 @@
 [
-  { "id": "gravel-crown", "art": 0 },
-  { "id": "last-tram-shuffle", "art": 1 },
-  { "id": "paper-comet", "art": 2 },
-  { "id": "iron-weather", "art": 0 },
-  { "id": "layali-al-qamar", "art": 3 },
   { "id": "ode-to-joy", "art": 1 },
+  { "id": "canon-in-d", "art": 2 },
+  { "id": "the-entertainer", "art": 0 },
+  { "id": "rondo-alla-turca", "art": 3 },
+  { "id": "symphony-no-5", "art": 0 },
   { "id": "mountain-king", "art": 2 },
-  { "id": "ember-and-crown", "art": 4, "boss": true }
+  { "id": "summer-presto", "art": 1 },
+  { "id": "toccata-and-fugue", "art": 4, "boss": true }
 ]

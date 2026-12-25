@@ -4,11 +4,12 @@ import assert from 'node:assert/strict';
 import { rollSong } from '../../../src/songs/random-song.js';
 import { SETLIST } from '../../../src/songs/setlist.js';
 import { Strum } from '../../../strum-lang/src/strum.js';
+import { OLD_SONGS } from '../../old-songs.js';
 import { fingerprints } from '../../songs.js';
 import saved from './songs.snapshot.json' with { type: 'json' };
 
 const sources = [
-  ...SETLIST.map((s) => [s.id, s.src]),
+  ...[...SETLIST, ...OLD_SONGS].map((s) => [s.id, s.src]),
   ...Array.from({ length: 100 }, (_, i) => [`roll ${i + 1}`, rollSong(i + 1)]),
 ];
 
@@ -31,7 +32,7 @@ test('Easy and Medium use three lanes, Hard and Expert five', () => {
 });
 
 test('each level of a built-in song has more notes than the one below', () => {
-  for (const s of SETLIST) {
+  for (const s of [...SETLIST, ...OLD_SONGS]) {
     const counts = Strum.LEVELS.map((_, i) => Strum.chart(Strum.compile(s.src), i).length);
     for (let i = 1; i < counts.length; i++) assert.ok(counts[i] > counts[i - 1], `${s.id}: ${counts}`);
   }
@@ -96,4 +97,10 @@ test('the classical tunes have the right notes', () => {
     'B C# D E F# D F# F C# F E C E B C# D E F# D F# B A F# D F# A',
   );
   assert.equal(opening('mountain-king', 'pluck', 'Something Moves', 13), 'F# G# A# B C# A# C# D A# D C# A# C#');
+  assert.equal(opening('symphony-no-5', 'lead', 'Da Da Da Dum', 8), 'G G G D# F F F D');
+  assert.equal(opening('the-entertainer', 'gtr', 'The Entertainer', 15), 'E C E C E C C D D# E C D E B D');
+  assert.equal(opening('canon-in-d', 'lead', 'One Violin', 16), 'F# E D C# B A B C# D C# B A G F# G E');
+  assert.equal(opening('summer-presto', 'lead', 'Cloudburst', 24).slice(24), 'G G F D# D C A# A G F D# D');
+  assert.equal(opening('rondo-alla-turca', 'oud', 'Rondo', 19), 'C D C B C E F E D# E B A G# A B A G# A C');
+  assert.equal(opening('toccata-and-fugue', 'organ', 'Fugue: One Voice', 16), 'A G A F A E A D A C# A D A E A F');
 });

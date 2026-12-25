@@ -1,0 +1,269 @@
+// "Rondo alla Turca" by Wolfgang Amadeus Mozart, arranged for Chartbuster
+// Copyright (c) 2026 Matheus Henrique
+// License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+// SPDX-License-Identifier: CC-BY-4.0
+
+strum 1
+// Music: Wolfgang Amadeus Mozart, the end of the Piano Sonata in A major, K. 331, about 1783 (public domain).
+// Mozart wrote it to sound like a Turkish janissary band, with drums and cymbals. In this arrangement, written for
+// Chartbuster, the band is real and an oud leads it. The whole piece is here, without the repeats.
+title  "Rondo alla Turca"
+artist "Wolfgang Amadeus Mozart"
+bpm    126
+beats  2
+key    A minor
+color  "#a83246"
+
+inst oud  = clean tone 0.65 vol 1 verb 0.35
+inst saz  = clean tone 0.8 vol 0.5 verb 0.3 pan 0.4
+inst lead = guitar drive 0.6 tone 0.75 vol 0.95 verb 0.3 pan -0.1
+inst gtr  = guitar drive 0.7 tone 0.55 vol 0.7
+inst sky  = pad vol 0.45 verb 0.8
+inst low  = bass vol 0.9
+inst kit  = drums vol 0.85
+
+// ---------- the tune in A minor ----------
+riff pickup on oud { . | . | . | . . . . 2 1 #7, 1 }
+riff tune on oud {
+  3' ~ . . 4' 3' 2' 3' | 5' ~ . . 6' 5' #4' 5'
+  2'' 1'' #7' 1'' 2'' 1'' #7' 1'' | 3'' ~ ~ ~ 1'' ~ 3'' ~
+  2'' ~ 1'' ~ 7' ~ 1'' ~ | 2'' ~ 1'' ~ 7' ~ 1'' ~
+  2'' ~ 1'' ~ 7' ~ #6' ~ | 5 ~ ~ ~ 2 1 #7, 1
+}
+riff tune2 on oud {
+  3' ~ . . 4' 3' 2' 3' | 5' ~ . . 6' 5' #4' 5'
+  2'' 1'' #7' 1'' 2'' 1'' #7' 1'' | 3'' ~ ~ ~ 1'' ~ 3'' ~
+  2'' ~ 1'' ~ 7' ~ 1'' ~ | 2'' ~ 1'' ~ 7' ~ 1'' ~
+  2'' ~ 1'' ~ 7' ~ #6' ~ | 5' ~ ~ ~ 5' ~ 6' ~
+}
+riff bridge on oud {
+  7' ~ 7' ~ 1'' 7' 6' 5' | 4' ~ 7 ~ 5' ~ 6' ~
+  7' ~ 7' ~ 1'' 7' 6' 5' | 4' ~ ~ ~ 3' ~ 4' ~
+  5' ~ 5' ~ 6' 5' 4' 3' | 2' ~ 5 ~ 3' ~ 4' ~
+  5' ~ 5' ~ 6' 5' 4' 3' | 2' ~ ~ ~ 2' 1' #7 1'
+}
+riff back on oud {
+  3' ~ . . 4' 3' 2' 3' | 5' ~ . . 6' 5' #4' 5'
+  2'' 1'' #7' 1'' 2'' 1'' #7' 1'' | 3'' ~ . . 1'' ~ 2'' ~
+  3'' ~ 2'' ~ 1'' ~ #7' ~ | 1'' ~ 5' ~ 6' ~ 4' ~
+  3' ~ ~ ~ 2' ~ ~ [1' 2'] | 1' ~ ~ ~ 1'' ~ 2'' ~
+}
+
+// ---------- the march in A major ----------
+riff march on lead {
+  3'' ~ ~ ~ 1'' ~ 2'' ~ | 3'' ~ 2'' ~ 1'' ~ 7' ~
+  6' ~ 7' ~ 1'' ~ 2'' ~ | 7' ~ 5' ~ 1'' ~ 2'' ~
+  3'' ~ ~ ~ 1'' ~ 2'' ~ | 3'' ~ 2'' ~ 1'' ~ 7' ~
+  6' ~ 2'' ~ 7' ~ 5' ~ | 1'' ~ ~ ~ 3'' 4'' 3'' 2''
+}
+riff march2 on lead {
+  3'' ~ ~ ~ 1'' ~ 2'' ~ | 3'' ~ 2'' ~ 1'' ~ 7' ~
+  6' ~ 7' ~ 1'' ~ 2'' ~ | 7' ~ 5' ~ 1'' ~ 2'' ~
+  3'' ~ ~ ~ 1'' ~ 2'' ~ | 3'' ~ 2'' ~ 1'' ~ 7' ~
+  6' ~ 2'' ~ 7' ~ 5' ~ | 1'' ~ ~ ~ 2' 1' 7 1'
+}
+riff octaves on lead {
+  3' 3'' . . 1' 1'' 2' 2'' | 3' 3'' 2' 2'' 1' 1'' 7 7'
+  6 6' 7 7' 1' 1'' 2' 2'' | 7 7' 5 5' 1' 1'' 2' 2''
+  3' 3'' . . 1' 1'' 2' 2'' | 3' 3'' 2' 2'' 1' 1'' 7 7'
+  6 6' 2' 2'' 7 7' 5 5' | 1'' ~ ~ [~ ~ 1'] 1'' ~ ~ ~
+}
+
+// ---------- the oud runs, in F sharp minor and A major ----------
+riff run on oud {
+  3'' 4'' 3'' 2'' 1'' 3'' 2'' 1'' | #7' 1'' 2'' #7' 5' #6' #7' 5'
+  1'' #7' 1'' 2'' 3'' 2'' 3'' 4'' | 5'' #4'' 5'' #4'' 5'' 6'' 5'' 4''
+  3'' 4'' 3'' 2'' 1'' 3'' 2'' 1'' | 7' 1'' 2'' 7' 5' #6' 7' 5'
+  #6' 7' 1'' #6' #4' 5' #6' #4' | 5' ~ ~ ~ 7' 6' 5' 4'
+}
+riff sprint on oud {
+  1' 2' 3' 4' 5' 6' 7' 1'' | 1'' 7' 6' 5' 5' 4' 3' 2'
+  1' 2' 3' 4' 5' 6' 7' 1'' | #1'' ~ 2'' ~ 5' 4' 3' 2'
+  1' 2' 3' 4' 5' 6' 7' 1'' | 1'' 7' 6' 5' 5' 4' 3' 2'
+  3' 5' 1' 3' 2' 4' 7 2' | 1' ~ ~ ~ 3'' 4'' 3'' 2''
+}
+riff run2 on oud {
+  3'' 4'' 3'' 2'' 1'' 3'' 2'' 1'' | #7' 1'' 2'' #7' 5' #6' #7' 5'
+  1'' #7' 1'' 2'' 3'' 2'' 3'' 4'' | 5'' #4'' 5'' #4'' 5'' #4'' 5'' #3''
+  6'' 5'' 6'' 5'' 6'' 5'' 6'' 5'' | 6'' 5'' 4'' 3'' 2'' 3'' 4'' 2''
+  3'' 4'' 5'' 1'' #7' 1'' 2'' #7' | 1'' ~ ~ ~ 3'' ~ 4'' ~
+}
+
+// ---------- the end ----------
+riff coda on lead {
+  3'' ~ ~ 3'' 3'' ~ ~ ~ | ~ ~ ~ ~ 3'' ~ ~ ~
+  ~ ~ ~ ~ 4'' 3'' 2'' 3'' | 4'' 3'' 2'' 3'' 4'' ~ ~ ~
+  ~ ~ ~ ~ 3'' ~ 3'' ~ | 3'' ~ 3'' ~ 2'' ~ ~ ~
+  ~ ~ 5'' ~ 3'' ~ ~ ~ | ~ ~ ~ ~ 3'' ~ ~ ~
+  ~ ~ ~ ~ 4'' 3'' 2'' 3'' | 4'' 3'' 2'' 3'' 4'' ~ ~ ~
+  ~ ~ ~ ~ 3'' ~ ~ ~ | ~ ~ ~ ~ 2'' ~ 2'' ~
+}
+riff coda2 on lead {
+  2'' ~ 2'' ~ 1'' ~ ~ ~ | 3'' ~ ~ 3'' 3'' ~ ~ ~
+  ~ ~ ~ ~ 3'' ~ ~ ~ | ~ ~ ~ ~ 4'' 3'' 2'' 3''
+  4'' 3'' 2'' 3'' 4'' ~ ~ ~ | ~ ~ ~ ~ 3'' ~ 3'' ~
+  3'' ~ 3'' ~ 2'' ~ ~ ~ | ~ ~ 5'' ~ 3'' ~ ~ ~
+  ~ ~ ~ ~ 3'' ~ ~ ~ | ~ ~ ~ ~ 4'' 3'' 2'' 3''
+  4'' 3'' 2'' 3'' 4'' ~ ~ ~ | ~ ~ ~ ~ 3'' ~ ~ ~
+  ~ ~ ~ ~ 2'' ~ 2'' ~ | 2'' ~ 2'' ~ 1'' ~ ~ ~
+  ~ ~ 3'' ~ 1'' ~ ~ ~ | ~ ~ 5'' ~ 1'' ~ ~ ~
+  ~ ~ 3'' ~ 1'' ~ 3'' ~ | 1'' ~ 5'' ~ 1'' ~ ~ ~
+  1'' ~ ~ ~ 1'' ~ ~ ~
+}
+
+// ---------- the band ----------
+riff tunelow on low { 1 . 1 . | 1 . 1 . | 1 . 1 . | 1 . 1 . | 5, . 5, . | 5, . 5, . | 5, . 5, . | 5, ~ . . }
+riff tunesaz on saz {
+  . 1c . 1c | . 1c . 1c | . 1c . 1c | . 1c . 1c
+  . 5,c . 5,c | . 5,c . 5,c | . 5,c . 5,c | 5,c ~ . .
+}
+riff bridgelow on low { 3, . 5, . | 7, ~ . . | 3, . 5, . | 7, ~ . . | 1, . 3, . | 5, ~ . . | 1, . 3, . | 5, ~ . . }
+riff bridgesaz on saz {
+  . 3c . 3c | 7,c ~ . . | . 3c . 3c | 7,c ~ . .
+  . 1c . 1c | 5,+2 ~ . . | . 1c . 1c | 5,+2 ~ . .
+}
+riff backlow on low { 1 . 1 . | 1 . 1 . | 1 . 1 . | 6, . 6, . | 5, . 4, . | 3, . 4, . | 5, . 5, . | 1 ~ . . }
+riff backsaz on saz {
+  . 1c . 1c | . 1c . 1c | . 1c . 1c | . 1+#4+6 . 1+#4+6
+  . 1c . 4+6+2' | . 1c . 4+6+2' | . 1c . 2+5+#7 | 1c ~ . .
+}
+riff marchgtr on gtr {
+  1p! [1m 1m] 1p 1p | 1p! [1m 1m] 1p 1p | 4p! 4p #4+1' #4+1' | 5p! [5m 5m] 5p 5p
+  1p! [1m 1m] 1p 1p | 1p! [1m 1m] 1p 1p | 4p! 4p 5p 5p | 1p! ~ . .
+}
+riff marchlow on low { 1 1 1 1 | 1 1 1 1 | 4, 4, #4, #4, | 5, 5, 5, 5, | 1 1 1 1 | 1 1 1 1 | 4, 4, 5, 5, | 1 ~ . . }
+riff runlow on low { 1 . 1 . | 2 . 2 . | 1 . 1 . | #7, . #7, . | 1 . 1 . | 2 . 2 . | 2 . 2 . | 5, ~ . . }
+riff runsky on sky { 1c | 5,+#7,+2 | 1c | 5,+#7,+2 | 1c | 7,+2+5 | 2+#4+#6 | 5,+7,+2 }
+riff sprintlow on low { 1 1 1 1 | 2 2 7, 7, | 1 1 1 1 | 5, 5, 5, 5, | 1 1 1 1 | 2 2 7, 7, | 1 6, 4, 5, | 1 ~ . . }
+riff sprintgtr on gtr {
+  1p! 1m 1p 1m | 5p! 5m 5p 5m | 1p! 1m 1p 1m | 5p! 5m 5p 5m
+  1p! 1m 1p 1m | 5p! 5m 5p 5m | 1p 6,p 4p 5p | 1p! ~ . .
+}
+riff run2low on low { 1 . 1 . | 2 . 2 . | 1 . 1 . | 5, . 5, . | 4, . 4, . | 4, . 4, . | 5, . 5, . | 1 ~ . . }
+riff run2sky on sky { 1c | 5,+#7,+2 | 1c | 5,+#7,+2 | 4,c | 4,+2 | 1+5 | 1c }
+riff codalow on low {
+  1*4 | 1*4 | 1*4 | 1 1 4, 4, | 4, 4, 1 1 | 1 1 5, 5, | 5, 5, 1 1
+  1*4 | 1*4 | 1 1 4, 4, | 4, 4, 1 1 | 1 1 5, 5,
+}
+riff codagtr on gtr {
+  1p! . 1m 1m | 1p . 1m 1m | 1p! . 1m 1m | 1p! 1p 4p! 4p | 4p 4p 1p! 1p | 1p 1p 5,p! 5,p | 5,p 5,p 1p! 1p
+  1p . 1m 1m | 1p! . 1m 1m | 1p! 1p 4p! 4p | 4p 4p 1p! 1p | 1p 1p 5,p! 5,p
+}
+riff coda2low on low {
+  5, 5, 1 1 | 1*4 | 1*4 | 1*4 | 1 1 4, 4, | 4, 4, 1 1 | 1 1 5, 5, | 5, 5, 1 1
+  1*4 | 1*4 | 1 1 4, 4, | 4, 4, 1 1 | 1 1 5, 5, | 5, 5, 1 1 | 1*4 | 1*4 | 1*4 | 1*4 | 1 . 1 .
+}
+riff coda2gtr on gtr {
+  5,p 5,p 1p! 1p | 1p! . 1m 1m | 1p . 1m 1m | 1p! . 1m 1m
+  1p! 1p 4p! 4p | 4p 4p 1p! 1p | 1p 1p 5,p! 5,p | 5,p 5,p 1p! 1p
+  1p . 1m 1m | 1p! . 1m 1m | 1p! 1p 4p! 4p | 4p 4p 1p! 1p | 1p 1p 5,p! 5,p | 5,p 5,p 1p! 1p
+  1p [1m 1m] 1p! 1p | 1p [1m 1m] 1p! 1p | 1p [1m 1m] 1p! 1p | 1p [1m 1m] 1p! 1p | 1p! . 1p! .
+}
+riff drum on kit { k . k k }
+riff tap on kit { k h k+s h }
+riff janissary on kit { k+x h s+h k | k+h k s+h h }
+riff roll on kit { k+h h s+h h | k+h s [s s] [s s] }
+riff gallop on kit { k+h [k k] s+h [k k] }
+riff last on kit { k+x k k+x . | k+x . k+x . }
+
+section "Drums at the Gate" {
+  play pickup
+  play drum x2, roll
+  chart oud
+}
+section "Rondo" {
+  play tune
+  play tunelow
+  play tunesaz
+  play tap
+  chart oud
+}
+section "And Again" {
+  play tune2
+  play tunelow
+  play tunesaz
+  play janissary x3, roll
+  chart oud
+  star 5..8
+}
+section "Over the Bridge" {
+  play bridge
+  play bridgelow
+  play bridgesaz
+  play tap x6, roll
+  chart oud
+}
+section "Rondo Returns" {
+  play back
+  play backlow
+  play backsaz
+  play janissary x3, roll
+  chart oud
+}
+key A major
+section "The Janissaries" {
+  play march
+  play marchgtr
+  play marchlow
+  play janissary x3, roll
+  chart lead
+  star 1..4
+}
+key F# minor
+section "The Oud Runs" {
+  play run
+  play runsky
+  play runlow
+  play tap x6, roll
+  chart oud
+}
+key A major
+section "Up and Down the Hill" {
+  play sprint
+  play sprintgtr vol 0.7
+  play sprintlow
+  play gallop x6, roll
+  chart oud
+  star 5..8
+}
+key F# minor
+section "Out of Breath" {
+  play run2
+  play run2sky
+  play run2low
+  play janissary x3, roll
+  chart oud
+}
+key A major
+section "The Janissaries Return" {
+  play march2
+  play marchgtr
+  play marchlow
+  play janissary x3, roll
+  chart gtr
+}
+key A minor
+section "One Last Rondo" {
+  play tune2, bridge, back
+  play tunelow, bridgelow, backlow
+  play tunesaz, bridgesaz, backsaz
+  play janissary x11, roll
+  chart oud
+  star 17..20
+}
+key A major
+section "Everyone Marches" {
+  play octaves
+  play marchgtr
+  play marchlow
+  play gallop x6, roll
+  chart lead
+}
+section "Fireworks" {
+  play coda, coda2
+  play codagtr, coda2gtr
+  play codalow, coda2low
+  play janissary x5, roll, janissary x7, gallop x3, last
+  chart lead
+  star 13..18
+}
