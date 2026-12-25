@@ -512,7 +512,7 @@ The importance is the sum of:
 The gap is the largest of:
 
 - **The level.** The gap in seconds, or 0.95 times the gap in beats if that is longer. It is divided by the `density` of the section, or by 0.15 if the density is lower. `chart gtr density 0.5` therefore doubles it.
-- **`ease in n` and `ease out n`.** They work on the first or last `n` bars of a section. The gap is 0.95 beats in the 34% of them next to the edge of the section, and 0.47 beats in the rest. Where both work, the one whose edge is nearer for its size counts.
+- **`ease in n` and `ease out n`.** They work on the first or last `n` bars of a section. The gap is 0.95 beats in the 34% of them next to the edge of the section, and 0.47 beats in the rest. Where both work, the wider gap counts.
 - **Hard, away from half beats.** 0.24 seconds for a moment that is not within 0.01 beats of a beat or half a beat.
 
 ### 3. Where sections meet
