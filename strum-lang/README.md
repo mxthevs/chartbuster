@@ -4,7 +4,7 @@ A small language that describes a song and its rhythm game charts. This package 
 
 It is plain JavaScript without dependencies, for browsers and for Node 26.15.0 or newer within version 26.
 
-New to the language? [The tutorial](docs/tutorial.md) builds a song from nothing. [The specification](docs/specification.md) describes the language exactly. [The guide](docs/guide.md) is a list of the commands on one page.
+New to the language? [The tutorial](docs/tutorial.md) builds a song from nothing. [The specification](docs/specification.md) describes the language exactly. [The guide](docs/guide.md) is a list of the commands on one page. [An extension](vscode/README.md) colours songs in VS Code.
 
 ## Use it
 
