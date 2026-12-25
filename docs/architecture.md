@@ -6,7 +6,7 @@ Chartbuster is plain HTML, CSS and JavaScript modules, with no build step and no
 
 ## From a song to a play
 
-1. A song is text in Strum. `strum/` compiles it to a list of timed events, and makes a chart from those events for each level.
+1. A song is text in Strum. `strum-lang/` compiles it to a list of timed events, and makes a chart from those events for each level.
 2. `audio/` plays the events. Its clock says where the song is.
 3. `game/` holds one play: given the time and the player's taps, it decides hits, misses, score and star power. It cannot draw, make sound or see the page.
 4. `render/` draws a play on a canvas, in the look the player chose.
@@ -16,14 +16,16 @@ The shape of the data they hand to each other is in `src/types.js`.
 
 ## Folders
 
-| Folder in `src/` | Its one job | May import |
+The language is a package of its own, in `strum-lang/`, with its code in `strum-lang/src/`. The other folders are in `src/`.
+
+| Folder | Its one job | May import |
 |---|---|---|
-| `strum/` | The language: compiler, chart maker, guide | Nothing |
-| `songs/` | Built-in songs, the random song writer, the list of all songs | `strum/` |
+| `strum-lang/` | The language: compiler, chart maker, guide | Nothing |
+| `songs/` | Built-in songs, the random song writer, the list of all songs | `strum-lang/` |
 | `config/` | Looks, config files, key bindings | Nothing |
 | `audio/` | All sound, and the clock | Nothing |
-| `game/` | The rules and state of one play | `strum/` |
-| `render/` | Drawing on the canvas | `config/`, `strum/` |
+| `game/` | The rules and state of one play | `strum-lang/` |
+| `render/` | Drawing on the canvas | `config/`, `strum-lang/` |
 | `storage/` | What the browser keeps between visits | `config/` |
 | `ui/` | Page parts that more than one screen uses | Nothing |
 | `screens/` | One folder for each screen | All of the above, but not another screen |
@@ -31,17 +33,17 @@ The shape of the data they hand to each other is in `src/types.js`.
 
 Three more rules:
 
-- **`strum/` has one way in.** Other folders import only `strum/strum.js`. The other files in there can then change freely, and the folder can become a package of its own.
+- **`strum-lang/` has one way in.** Other folders import only `strum-lang/src/strum.js`, by its path: browsers cannot find a package by its name. The other files in there can then change freely.
 - **Screens do not know each other.** A screen that leads to another one calls a function that `main.js` gave it.
 - **Parts are passed in.** `game/` gets the sound it triggers as an argument. The settings preview passes a silent one, and so can a test.
 
-The linter enforces the table and the first two rules, through `scripts/import-rules.js`. It also refuses names such as `document` in `strum/`, `songs/`, `config/` and `game/`, because these run without a browser too.
+The linter enforces the table and the first two rules, through `scripts/import-rules.js`. It also refuses names such as `document` in `strum-lang/`, `songs/`, `config/` and `game/`, because these run without a browser too.
 
 Every file may use the types in `types.js`. They are comments, so nothing is imported when the game runs.
 
 ## Files
 
-### `strum/`
+### `strum-lang/src/`
 
 | File | What it does |
 |---|---|
@@ -163,13 +165,13 @@ Each folder has a file with the screen's name, which is the only one that `main.
 | To change | Start in |
 |---|---|
 | How close a tap must be, or what a note scores | `game/rules.js` |
-| The sound of an instrument | `audio/instruments.js`. A new one also needs a name in `strum/music.js` |
-| How hard a level is | `strum/levels.js`, then `strum/chart.js`. This changes the charts of existing songs |
+| The sound of an instrument | `audio/instruments.js`. A new one also needs a name in `strum-lang/src/music.js` |
+| How hard a level is | `strum-lang/src/levels.js`, then `strum-lang/src/chart.js`. This changes the charts of existing songs |
 | A shape for notes | `config/fields.js`, then `render/shapes.js`, and its small picture in `screens/settings/pages/ready-made.js` |
 | A value that players can set for the look | `config/fields.js`. The settings page, the file check and the specification follow by themselves |
-| A statement of the language | `FIELDS` in `strum/parser.js`, `STATEMENTS` in `strum/interpreter.js`, `strum/words.js` and `strum/guide.js`, after reading the [rules for versions](strum-versions.md) |
+| A statement of the language | In `strum-lang/src/`: `FIELDS` in `parser.js`, `STATEMENTS` in `interpreter.js`, `words.js` and `guide.js`, after reading the [rules for versions](strum-versions.md) |
 | A built-in song | `songs/setlist.js` |
 
 ## Tests
 
-`tests/unit/` and `tests/browser/` follow the folders of `src/`. A test that covers more than one folder, such as `safety.test.js`, is directly in one of the two. Everything in `strum/`, `songs/`, `config/` and `game/` runs in Node, without a browser. [tests/README.md](../tests/README.md) has the details.
+`tests/unit/` and `tests/browser/` follow the folders of `src/`, and the tests of the language are in `tests/unit/strum/`. A test that covers more than one folder, such as `safety.test.js`, is directly in one of the two. Everything in `strum-lang/`, `songs/`, `config/` and `game/` runs in Node, without a browser. [tests/README.md](../tests/README.md) has the details.

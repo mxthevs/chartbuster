@@ -1,7 +1,7 @@
 // Shared by the snapshot test and its update script: a short fingerprint of how each built-in song plays and charts.
 import { createHash } from 'node:crypto';
 import { SETLIST } from '../src/songs/setlist.js';
-import { Strum } from '../src/strum/strum.js';
+import { Strum } from '../strum-lang/src/strum.js';
 
 // Round first, so a different processor's last decimal place is not reported as a change.
 const hash = (value) =>

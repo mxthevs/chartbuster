@@ -1,7 +1,7 @@
 // @ts-check
 import { artistOf, titleOf } from '../../songs/library.js';
 import { bestScore, setBestScore } from '../../storage/scores.js';
-import { Strum } from '../../strum/strum.js';
+import { Strum } from '../../../strum-lang/src/strum.js';
 import { $ } from '../../ui/element.js';
 import { safeText } from '../../ui/safe-text.js';
 

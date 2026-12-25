@@ -3,7 +3,7 @@
 import { colorOf, compile, titleOf } from '../../songs/library.js';
 import { BLANK } from '../../songs/blank.js';
 import { forgetScores } from '../../storage/scores.js';
-import { Strum } from '../../strum/strum.js';
+import { Strum } from '../../../strum-lang/src/strum.js';
 import { clickedButton, $ } from '../../ui/element.js';
 import { safeText } from '../../ui/safe-text.js';
 import { selectLine } from '../../ui/select-line.js';

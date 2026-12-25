@@ -1,6 +1,6 @@
 // @ts-check
 // The scene behind the neck. It is painted once for each song and size, then copied onto every frame.
-import { Strum } from '../strum/strum.js';
+import { Strum } from '../../strum-lang/src/strum.js';
 import { shade } from './color.js';
 import { FULL_TURN } from './shapes.js';
 

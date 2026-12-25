@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { SETLIST } from '../../../src/songs/setlist.js';
-import { Strum } from '../../../src/strum/strum.js';
+import { Strum } from '../../../strum-lang/src/strum.js';
 
 test('every built-in song is credited in SONGS.md', () => {
   const credits = fs.readFileSync(path.join(import.meta.dirname, '..', '..', '..', 'SONGS.md'), 'utf8');

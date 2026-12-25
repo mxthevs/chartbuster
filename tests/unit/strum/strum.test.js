@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { BLANK } from '../../../src/songs/blank.js';
 import { rollSong } from '../../../src/songs/random-song.js';
 import { SETLIST } from '../../../src/songs/setlist.js';
-import { Strum } from '../../../src/strum/strum.js';
+import { Strum } from '../../../strum-lang/src/strum.js';
 
 const HEAD = 'inst g = guitar\ninst k = drums\n';
 const song = (riff, head = HEAD, more = '') =>

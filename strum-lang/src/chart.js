@@ -10,7 +10,7 @@ import { LEVELS } from './levels.js';
  *   Section,
  *   Song,
  *   SongEvent
- * } from '../types.js'
+ * } from '../../src/types.js'
  */
 
 /**

@@ -25,20 +25,20 @@ export default [
     },
   },
   {
-    files: ['src/**/*.js'],
+    files: ['src/**/*.js', 'strum-lang/src/**/*.js'],
     plugins: { game: { rules: { imports: importRules } } },
-    languageOptions: { globals: globals.browser },
     rules: { 'game/imports': 'error' },
   },
-  // These also run without a browser, so names such as document do not exist in them
+  { files: ['src/**/*.js'], languageOptions: { globals: globals.browser } },
+  // These also run without a browser, so names such as document do not exist in them. Nor do they in strum-lang/
   {
-    files: ['strum', 'songs', 'config', 'game'].map((folder) => `src/${folder}/**`),
+    files: ['songs', 'config', 'game'].map((folder) => `src/${folder}/**`),
     languageOptions: { globals: Object.fromEntries(Object.keys(globals.browser).map((name) => [name, 'off'])) },
   },
   { files: ['eslint.config.js', 'scripts/**', 'tests/**'], languageOptions: { globals: globals.node } },
   // Neither the guide nor a song is broken up to fit
   {
-    files: ['src/strum/guide.js'],
+    files: ['strum-lang/src/guide.js'],
     rules: { '@stylistic/max-len': ['error', { code: 120, ignoreStrings: true }] },
   },
   {

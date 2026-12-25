@@ -3,7 +3,7 @@
 import { keyLabel } from '../../config/keys.js';
 import { artistOf, colorOf, compile, titleOf } from '../../songs/library.js';
 import { bestScore } from '../../storage/scores.js';
-import { Strum } from '../../strum/strum.js';
+import { Strum } from '../../../strum-lang/src/strum.js';
 import { clickedButton, $ } from '../../ui/element.js';
 import { safeText } from '../../ui/safe-text.js';
 import { tintPage } from '../../ui/tint.js';

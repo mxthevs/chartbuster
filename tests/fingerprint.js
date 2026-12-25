@@ -2,7 +2,7 @@
 // Unlike songs.js, these cover everything the compiler returns, and ignore the order of the properties.
 import { createHash } from 'node:crypto';
 import { rollSong } from '../src/songs/random-song.js';
-import { Strum } from '../src/strum/strum.js';
+import { Strum } from '../strum-lang/src/strum.js';
 import LANGUAGE_SONGS from './language-songs.js';
 
 const ROLLED = 1500;

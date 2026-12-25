@@ -19,7 +19,7 @@ after(async () => {
   await fs.rm(temporary, { recursive: true });
 });
 
-test('the website starts, with every file of src/ from the folder of its version', async () => {
+test('the website starts, with every script and style from the folder of its version', async () => {
   const page = await browser.newPage();
   const errors = [];
   const files = [];
@@ -36,7 +36,7 @@ test('the website starts, with every file of src/ from the folder of its version
   );
   const source = files.map(([name]) => name).filter((name) => /\.(js|css)$/.test(name) && !name.startsWith('/fonts/'));
   assert.ok(source.length > 50);
-  for (const name of source) assert.match(name, /^\/abc123\/src\//);
+  for (const name of source) assert.match(name, /^\/abc123\/(src|strum-lang\/src)\//);
 });
 
 test('the licenses are on the website, and an older version is never mixed in', async () => {

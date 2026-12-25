@@ -2,7 +2,7 @@
 // The screen where a song is played: the stage, what is written over it, and the pause.
 import { audioContext, startAudio } from '../../audio/context.js';
 import { colorOf } from '../../songs/library.js';
-import { Strum } from '../../strum/strum.js';
+import { Strum } from '../../../strum-lang/src/strum.js';
 import { $ } from '../../ui/element.js';
 import { tintPage } from '../../ui/tint.js';
 import { Hud } from './hud.js';

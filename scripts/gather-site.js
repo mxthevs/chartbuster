@@ -1,11 +1,12 @@
 // Gathers the files of the website in a new folder.
 //   node scripts/gather-site.js _site <version>
-// Browsers keep the files of src/ for hours. So each version has them in a folder of its own, and a page can never load
-// some files from one version and some from another. The rest keeps its address.
+// Browsers keep scripts and styles for hours. So each version has them in a folder of its own, and a page can never
+// load some from one version and some from another. The rest keeps its address.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
 const ROOT = path.join(import.meta.dirname, '..');
+const OF_ONE_VERSION = ['src', path.join('strum-lang', 'src')];
 const SAME_ADDRESS = ['fonts', 'licenses', 'LICENSE', 'SONGS.md'];
 
 /**
@@ -17,7 +18,7 @@ async function gatherSite(folder, version) {
   await fs.mkdir(folder); // stops if it exists, so that nothing old is left in it
   const copy = (name, to = name) => fs.cp(path.join(ROOT, name), path.join(folder, to), { recursive: true });
   for (const name of SAME_ADDRESS) await copy(name);
-  await copy('src', path.join(version, 'src'));
+  for (const name of OF_ONE_VERSION) await copy(name, path.join(version, name));
   const page = await fs.readFile(path.join(ROOT, 'index.html'), 'utf8');
   await fs.writeFile(path.join(folder, 'index.html'), page.replaceAll('="src/', `="${version}/src/`));
 }
