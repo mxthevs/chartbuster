@@ -190,13 +190,37 @@ function thinOut(candidates, section, level, gap) {
     // Hard stays on the eighth notes when it is fast
     return Math.max(gap, easedGap(section, b), level === 2 && offEighth ? 0.24 : 0);
   };
-  /** @type {Candidate[]} */
+  /**
+   * In order of time, so that only the two next to a candidate can be too
+   * close.
+   *
+   * @type {Candidate[]}
+   */
   const kept = [];
   for (const candidate of [...candidates].sort((a, b) => importance(b) - importance(a) || a.t - b.t)) {
     const room = gapAt(candidate) - SLACK;
-    if (!kept.some(({ t }) => Math.abs(t - candidate.t) < room)) kept.push(candidate);
+    const place = placeInTime(kept, candidate.t);
+    const tooClose = [kept[place - 1], kept[place]].some((near) => near && Math.abs(near.t - candidate.t) < room);
+    if (!tooClose) kept.splice(place, 0, candidate);
   }
-  return kept.sort((a, b) => a.t - b.t);
+  return kept;
+}
+
+/**
+ * How many of the notes come before a time.
+ *
+ * @param {Candidate[]} notes In order of time.
+ * @param {number} t
+ */
+function placeInTime(notes, t) {
+  let low = 0;
+  let high = notes.length;
+  while (low < high) {
+    const middle = (low + high) >> 1;
+    if (notes[middle].t < t) low = middle + 1;
+    else high = middle;
+  }
+  return low;
 }
 
 /**
