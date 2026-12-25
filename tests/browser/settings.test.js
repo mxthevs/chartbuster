@@ -41,6 +41,20 @@ test('a config changes the game, and a bad one does not', async () => {
   assert.deepEqual(await now(), ['#000001', 'qwe']);
 });
 
+test('undo goes back to before the first of several edits', async () => {
+  const page = await settings('file');
+  const color = () => page.evaluate(() => __t.DB.look.lanes.three[0]);
+  const before = await color();
+  for (const first of ['#000001', '#000004']) {
+    const three = [first, '#000002', '#000003'];
+    await page.fill('#ftext', JSON.stringify({ chartbuster: 1, look: { lanes: { three } } }));
+    assert.equal(await color(), first);
+  }
+  await page.click('#pstat button');
+  assert.equal(await color(), before);
+  assert.ok((await page.inputValue('#ftext')).includes(before));
+});
+
 test('keys can be changed, and everything is remembered', async () => {
   const page = await settings('keys');
   await page.click('#k-5-4');
