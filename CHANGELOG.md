@@ -28,4 +28,4 @@ The first open source version. The game itself already existed, so this lists wh
 
 ### Known limits
 
-- Tested only in Chromium. Firefox, Safari, real phones and Bluetooth headphones still need testing.
+- Tested only in Chromium and Firefox, on a computer. Safari, real phones and Bluetooth headphones still need testing.

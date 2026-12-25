@@ -2,6 +2,8 @@
 
 A free rhythm game for phones and computers. Its songs are written in Strum Lang, a small language that describes the music and the notes to play in one file.
 
+**[Play it in your browser](https://mxthevs.dev/chartbuster/)**
+
 ![Five coloured lanes run towards the player, with notes about to reach the pads](docs/screenshot.png)
 
 - Eight built-in songs, and a button that writes new ones.
@@ -11,7 +13,9 @@ A free rhythm game for phones and computers. Its songs are written in Strum Lang
 
 ## Play
 
-You need [Node](https://nodejs.org) 26.15.0 or newer within version 26, and [pnpm](https://pnpm.io). Download this repository, and in its folder run:
+The newest version is at [mxthevs.dev/chartbuster](https://mxthevs.dev/chartbuster/), with nothing to install.
+
+To run it on your own computer, you need [Node](https://nodejs.org) 26.15.0 or newer within version 26, and [pnpm](https://pnpm.io). Download this repository, and in its folder run:
 
 ```bash
 pnpm start
@@ -30,7 +34,7 @@ Opening `index.html` with a double click does not work, because browsers do not 
 
 On a touch screen, tap the pads. If your taps feel early or late, use **Settings > Timing** to calibrate, especially with Bluetooth headphones.
 
-So far the game has been tested only in Chromium. Firefox, Safari and real phones still need testing.
+The automatic tests run in Chromium, and the game has been played by hand in Firefox. Safari and real phones still need testing.
 
 ## Write a song
 
