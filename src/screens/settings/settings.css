@@ -315,21 +315,18 @@ input[type='checkbox'] {
   outline: 3px solid #fff;
   outline-offset: 2px;
 }
-#ftext {
-  display: block;
-  width: 100%;
+#pbody .numbered {
   height: min(420px, 52vh);
   margin-top: 6px;
-  padding: 12px;
   border: 1px solid #fff3;
   border-radius: 8px;
-  background: #0f0608;
-  color: #f6e9e6;
-  font: 400 16px/22px var(--mono);
-  font-variant-ligatures: none;
-  white-space: pre;
-  overflow: auto;
+  font-size: 16px;
+  line-height: 22px;
   resize: vertical;
+}
+#ftext {
+  padding: 12px;
+  color: inherit;
   tab-size: 2;
 }
 #fmsg {

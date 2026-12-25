@@ -6,6 +6,7 @@ import { readConfig } from '../../../config/read-config.js';
 import { writeConfig } from '../../../config/write-config.js';
 import { copyText } from '../../../ui/copy.js';
 import { $ } from '../../../ui/element.js';
+import { addLineNumbers } from '../../../ui/line-numbers.js';
 import { safeText } from '../../../ui/safe-text.js';
 import { selectLine } from '../../../ui/select-line.js';
 
@@ -30,8 +31,10 @@ export class ConfigFilePage {
   draft = null;
   /** Whether the keys and the play options are in the text too. */
   complete = false;
-  /** The line with a mistake, from 1. */
+  /** The line with a mistake, from 1, or 0. */
   badLine = 0;
+  /** @type {ReturnType<typeof addLineNumbers>} */
+  showNumbers = () => {};
 
   /** @param {PageHost} host */
   constructor(host) {
@@ -58,8 +61,8 @@ export class ConfigFilePage {
       To use someone else's, paste it over this or open their file.</p>
     <label class="tick"><input type="checkbox" id="fown" ${this.complete ? 'checked' : ''}>Include my keys and play
       options</label>
-    <textarea id="ftext" aria-label="Config file" spellcheck="false" autocapitalize="off" autocomplete="off"
-      autocorrect="off" wrap="off">${safeText(text)}</textarea>
+    <div class="numbered"><textarea id="ftext" aria-label="Config file" spellcheck="false" autocapitalize="off"
+      autocomplete="off" autocorrect="off" wrap="off">${safeText(text)}</textarea></div>
     <p id="fmsg" role="status"></p>
     <div class="acts">
       <button data-do="copyfile" class="main">Copy the config</button>
@@ -71,6 +74,7 @@ export class ConfigFilePage {
 
   /** Says whether the text is right, and changes nothing. */
   shown() {
+    this.showNumbers = addLineNumbers(this.box);
     const config = this.read();
     if (!config) return;
     const state = this.draft == null ? 'This matches the game now.' : describe(config);
@@ -108,7 +112,9 @@ export class ConfigFilePage {
   read() {
     const text = this.box.value;
     try {
-      return readConfig(text);
+      const config = readConfig(text);
+      this.badLine = 0;
+      return config;
     } catch (error) {
       if (!(error instanceof ConfigError)) throw error;
       const { line, message } = error;
@@ -119,6 +125,8 @@ export class ConfigFilePage {
         `<button data-do="line">Line ${line}</button> ${safeText(message)}. ` +
         'The game still uses the last version that worked.';
       return null;
+    } finally {
+      this.showNumbers(this.badLine);
     }
   }
 

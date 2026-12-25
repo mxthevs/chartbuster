@@ -1,0 +1,49 @@
+/* A text box with a number beside each line. Its font and line height are set on the element around it. */
+.numbered {
+  --digits: 2;
+  --numbers: calc(var(--digits) * 1ch + 20px);
+  position: relative;
+  overflow: hidden;
+  background: #0f0608;
+  color: #f6e9e6;
+  font-family: var(--mono);
+  font-variant-ligatures: none;
+}
+.numbered .numbers {
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto 0 0;
+  width: var(--numbers);
+  overflow: hidden;
+  border-right: 1px solid #fff2;
+  background: #0f0608;
+  pointer-events: none;
+}
+.numbered .numbers pre {
+  margin: 0;
+  padding: 12px 8px 40vh 0;
+  color: #a08a87;
+  font: inherit;
+  text-align: right;
+}
+.numbered .numbers b {
+  display: inline-block;
+  width: 100%;
+  background: #f03a3f;
+  color: #fff;
+  font-weight: inherit;
+}
+.numbered textarea {
+  position: absolute;
+  inset: 0 0 0 var(--numbers);
+  width: calc(100% - var(--numbers));
+  height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font: inherit;
+  white-space: pre;
+  resize: none;
+  overflow: auto;
+}
