@@ -22,6 +22,9 @@ The first open source version. The game itself already existed, so this lists wh
 - A loop over numbers that are too big to count with can no longer freeze the game.
 - A volume or another sound option that is not a usable number gives an error with its line, instead of a stage where nothing starts.
 - A drum riff no longer accepts words such as `constructor` as a drum hit.
+- Star power over the loudest part of a song can no longer make the sound crackle.
+- In the editor, tapping the strip of notes right after typing plays the song as it is now, not as it was before.
+- Calibrating by ear again, after a visual test, shows the right picture when it fails.
 
 ### Known limits
 
