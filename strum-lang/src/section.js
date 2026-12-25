@@ -6,7 +6,7 @@ import { flatten } from './flatten.js';
 import { inRange, LIMITS } from './limits.js';
 import { DRUMS, KINDS, SCALES } from './music.js';
 
-/** @import {SongEvent} from '../types.js' */
+/** @import {SongEvent} from './types.js' */
 /** @import {Scope} from './evaluate.js' */
 /** @import {FlatNote} from './flatten.js' */
 /**

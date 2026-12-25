@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { Strum } from '../../src/strum/strum.js';
+import { Strum } from '../../strum-lang/src/strum.js';
 
 test('the song in the README compiles and has notes on every level', () => {
   const readme = fs.readFileSync(path.join(import.meta.dirname, '..', '..', 'README.md'), 'utf8');

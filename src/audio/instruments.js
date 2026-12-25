@@ -7,7 +7,7 @@ import { frequencyOf, pluckedString } from './strings.js';
  * @import {
  *   Instrument,
  *   SongEvent
- * } from '../types.js'
+ * } from '../../strum-lang/src/types.js'
  */
 /** @import {Studio} from './context.js' */
 /** @import {PluckedString} from './strings.js' */

@@ -42,7 +42,8 @@ jobs:
         run: |
           previous=$(git rev-parse HEAD^)
           mkdir "_site/$previous"
-          git archive "$previous" src | tar -x -C "_site/$previous"
+          folders=$(git ls-tree -d --name-only "$previous" src strum-lang/src) # only those that it had
+          git archive "$previous" $folders | tar -x -C "_site/$previous"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
 

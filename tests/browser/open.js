@@ -12,16 +12,16 @@ async function open({ saved, savedAs = 'chartbuster', ...context } = {}) {
   await ctx.addInitScript(() => {
     addEventListener('DOMContentLoaded', async () => {
       const files = [
-        'strum/strum',
-        'songs/setlist',
-        'audio/band',
-        'audio/context',
-        'config/fields',
-        'game/scoring',
-        'render/perspective',
-        'screens/calibrator/measure',
+        'strum-lang/src/strum',
+        'src/songs/setlist',
+        'src/audio/band',
+        'src/audio/context',
+        'src/config/fields',
+        'src/game/scoring',
+        'src/render/perspective',
+        'src/screens/calibrator/measure',
       ];
-      for (const module of await Promise.all(files.map((file) => import(`/src/${file}.js`)))) {
+      for (const module of await Promise.all(files.map((file) => import(`/${file}.js`)))) {
         Object.assign(window, module);
       }
       window.__t = await import('/src/main.js');

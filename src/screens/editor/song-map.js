@@ -5,7 +5,7 @@
  * @import {
  *   Gem,
  *   Song
- * } from '../../types.js'
+ * } from '../../../strum-lang/src/types.js'
  */
 
 /**

@@ -4,12 +4,12 @@
 import { RULES } from './rules.js';
 import { fullScore, multiplier } from './scoring.js';
 
+/** @import {PlaySettings} from '../types.js' */
 /**
  * @import {
  *   Gem,
- *   PlaySettings,
  *   Song
- * } from '../types.js'
+ * } from '../../strum-lang/src/types.js'
  */
 
 /** @typedef {Gem & { result: 'hit' | 'missed' | null }} Note */

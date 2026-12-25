@@ -6,17 +6,21 @@ import { audioContext } from '../../audio/context.js';
 import { Run } from '../../game/run.js';
 import { summarize } from '../../game/scoring.js';
 import { Highway } from '../../render/highway.js';
-import { Strum } from '../../strum/strum.js';
+import { Strum } from '../../../strum-lang/src/strum.js';
 import { LaneInput } from '../../ui/lane-input.js';
 import { listenToKeys } from './keyboard.js';
 
 /**
  * @import {
- *   Level,
  *   LookData,
- *   PlaySettings,
- *   Song
+ *   PlaySettings
  * } from '../../types.js'
+ */
+/**
+ * @import {
+ *   Level,
+ *   Song
+ * } from '../../../strum-lang/src/types.js'
  */
 
 /**

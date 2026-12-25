@@ -1,7 +1,7 @@
 // @ts-check
 // Writes a song from a seed, in Strum. The same seed has to give the same song forever, so the order in which things
 // are drawn must never change: not one draw more, less or earlier.
-import { Strum } from '../strum/strum.js';
+import { Strum } from '../../strum-lang/src/strum.js';
 
 /**
  * @typedef {object} Style

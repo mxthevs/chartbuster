@@ -1,7 +1,7 @@
 // @ts-check
 import { RULES } from './rules.js';
 
-/** @import {Gem} from '../types.js' */
+/** @import {Gem} from '../../strum-lang/src/types.js' */
 /** @import {Run} from './run.js' */
 
 /** What part of the best possible score each star takes. */

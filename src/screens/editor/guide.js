@@ -1,6 +1,6 @@
 // @ts-check
 import { SETLIST } from '../../songs/setlist.js';
-import { Strum } from '../../strum/strum.js';
+import { Strum } from '../../../strum-lang/src/strum.js';
 import { copyText } from '../../ui/copy.js';
 import { $ } from '../../ui/element.js';
 import { safeText } from '../../ui/safe-text.js';

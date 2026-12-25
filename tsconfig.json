@@ -10,5 +10,5 @@
     "lib": ["esnext", "dom", "dom.iterable"],
     "types": []
   },
-  "include": ["src"]
+  "include": ["src", "strum-lang/src"]
 }
