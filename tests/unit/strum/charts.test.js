@@ -101,4 +101,5 @@ test('the classical tunes have the right notes', () => {
   assert.equal(opening('the-entertainer', 'gtr', 'The Entertainer', 15), 'E C E C E C C D D# E C D E B D');
   assert.equal(opening('canon-in-d', 'lead', 'One Violin', 16), 'F# E D C# B A B C# D C# B A G F# G E');
   assert.equal(opening('summer-presto', 'lead', 'Cloudburst', 24).slice(24), 'G G F D# D C A# A G F D# D');
+  assert.equal(opening('rondo-alla-turca', 'oud', 'Rondo', 19), 'C D C B C E F E D# E B A G# A B A G# A C');
 });
