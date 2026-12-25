@@ -1,10 +1,12 @@
 # Contributing to Chartbuster
 
-Thank you for helping. Bug reports, songs, fixes and tests on real devices are all welcome.
+Thank you for helping. Bug reports, songs, fixes and tests on real devices are all welcome. Everyone who takes part follows the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Report a problem
 
-Say what you did, what you expected and what happened, with your browser and device. If a song is involved, include its code. If something sounds wrong or feels off the beat, report it even if you think it may be your timing.
+[Open an issue](https://github.com/mxthevs/chartbuster/issues/new/choose). Say what you did, what you expected and what happened, with your browser and device. If a song is involved, include its code. If something sounds wrong or feels off the beat, report it even if you think it may be your timing.
+
+If a song or a config file can do harm, report it in private instead: [SECURITY.md](SECURITY.md) says how.
 
 Tests on Firefox, Safari, phones and Bluetooth headphones help most, because so far only Chromium has been tested.
 
@@ -33,6 +35,8 @@ The [README](README.md#test) says how to set up and run the tests. The game is p
 ## Add a song
 
 Songs must be your own work or in the public domain. Built-in songs are shared under CC BY 4.0, so add the song and the artist to credit to [SONGS.md](SONGS.md). Say in a comment where a public domain tune comes from.
+
+If you do not use Git, [offer the song in an issue](https://github.com/mxthevs/chartbuster/issues/new?template=song.yml). Otherwise:
 
 1. Write the song in the game's editor, and play it on all four levels. Each level needs more notes than the one below.
 2. Add it to the end of the list in `src/songs/setlist.js`, with an `id` of its own. `art` picks the poster: 0 to 2 for a guitar, 3 for an oud, 4 for a burning oud.
