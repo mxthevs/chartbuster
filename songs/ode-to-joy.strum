@@ -1,0 +1,168 @@
+// "Ode to Joy" by Ludwig van Beethoven, arranged for Chartbuster
+// Copyright (c) 2026 Matheus Henrique
+// License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+// SPDX-License-Identifier: CC-BY-4.0
+
+strum 1
+// Music: Ludwig van Beethoven, from the Ninth Symphony, 1824 (public domain).
+// This punk arrangement was written for Chartbuster.
+title  "Ode to Joy"
+artist "Ludwig van Beethoven"
+bpm    96
+key    D major
+color  "#1f6f4a"
+
+inst gtr   = guitar drive 0.7 tone 0.6 vol 0.75
+inst lead  = guitar drive 0.65 tone 0.75 vol 1 verb 0.35 pan -0.1
+inst twin  = guitar drive 0.65 tone 0.7 vol 0.65 verb 0.35 pan 0.4
+inst organ = organ vol 0.6 verb 0.6
+inst choir = pad vol 0.6 verb 0.8
+inst low   = bass vol 0.9
+inst kit   = drums vol 0.85
+
+// ---------- the tune, one step a beat ----------
+riff joy on lead {
+  3 3 4 5 | 5 4 3 2 | 1 1 2 3 | 3 [~ 2] 2 ~
+  3 3 4 5 | 5 4 3 2 | 1 1 2 3 | 2 [~ 1] 1 ~
+}
+riff spark on lead { // the 3 at the end comes in a beat early, as Beethoven wrote it
+  2 2 3 1 | 2 [3 4] 3 1 | 2 [3 4] 3 2 | 1 2 5, 3
+  ~ 3 4 5 | 5 4 3 2 | 1 1 2 3 | 2 [~ 1] 1 ~
+}
+riff joytwin on twin { // a third above
+  5 5 6 7 | 7 6 5 4 | 3 3 4 5 | 5 [~ 4] 4 ~
+  5 5 6 7 | 7 6 5 4 | 3 3 4 5 | 4 [~ 3] 3 ~
+}
+riff sparktwin on twin {
+  4 4 5 3 | 4 [5 6] 5 3 | 4 [5 6] 5 4 | 3 4 7, 5
+  ~ 5 6 7 | 7 6 5 4 | 3 3 4 5 | 4 [~ 3] 3 ~
+}
+riff hymn on organ {
+  3 3 4 5 | 5 4 3 2 | 1 1 2 3 | 3 [~ 2] 2 ~
+  3 3 4 5 | 5 4 3 2 | 1 1 2 3 | 2 [~ 1] 1 ~
+}
+riff hymnsky on choir { 1c ~ | 5,c ~ | 6,c ~ | 5,c ~ | 1c ~ | 5,c ~ | 6,c ~ | 5,c 1c }
+riff hymnlow on low   { 1 ~ | 5, ~ | 6, ~ | 5, ~ | 1 ~ | 5, ~ | 6, ~ | 5, 1 }
+
+// ---------- variations: the tune still lands on every beat ----------
+riff skip on lead {
+  3 1 3 1   4 2 5 3
+  5 3 4 2   3 1 2 7,
+  1 5, 1 5,  2 1 3 2
+  3 1 2 7,  2 5, 6, 7,
+  3 1 3 1   4 2 5 3
+  5 3 4 2   3 1 2 7,
+  1 5, 1 5,  2 1 3 2
+  2 1 7, 2  1 ~ ~ .
+}
+riff sprint on lead {
+  2 7, 2 5,  3 1 1 5,
+  2 7, 3 4   3 1 1 5,
+  2 7, 3 4   3 1 2 7,
+  1 5, 2 6,  5, 6, 7, 3
+  ~ [3 4] 3 1       4 [4 5] 5 [6 5]
+  5 [5 4] 4 [3 2]   3 [3 2] 2 [1 7,]
+  1 [1 2] 1 [7, 1]  2 [2 3] 3 [4 5]
+  2 [3 2] [1 7,] 2  1 ~ ~ .
+}
+
+// ---------- the band ----------
+riff punk on gtr {
+  1p! 1p 1p 1p  1p 1p 1p 1p | 5,p! 5,p 5,p 5,p  5,p 5,p 5,p 5,p
+  6,p! 6,p 6,p 6,p  6,p 6,p 6,p 6,p | 5,p! 5,p 5,p 5,p  5,p 5,p 5,p 5,p
+  1p! 1p 1p 1p  1p 1p 1p 1p | 5,p! 5,p 5,p 5,p  5,p 5,p 5,p 5,p
+  6,p! 6,p 6,p 6,p  6,p 6,p 6,p 6,p | 5,p! 5,p 5,p 5,p  1p! ~ 1p 1p
+}
+riff push on gtr {
+  5,p! ~ 5,p 5,p  1p! ~ 1p 1p | 5,p! ~ 5,p 5,p  1p! ~ 1p 1p
+  5,p! ~ 5,p 5,p  3p! ~ 3p 3p | 6,p! ~ 6,p 6,p  5,p! ~ 5,p 5,p
+  1p! 1p 1p 1p  1p 1p 1p 1p | 5,p! 5,p 5,p 5,p  5,p 5,p 5,p 5,p
+  6,p! 6,p 6,p 6,p  6,p 6,p 6,p 6,p | 5,p! 5,p 5,p 5,p  1p! ~ 1p 1p
+}
+riff punklow on low { 1*8 | 5,*8 | 6,*8 | 5,*8 | 1*8 | 5,*8 | 6,*8 | 5,*4 1*4 }
+riff pushlow on low { 5,*4 1*4 | 5,*4 1*4 | 5,*4 3*4 | 6,*4 5,*4 | 1*8 | 5,*8 | 6,*8 | 5,*4 1*4 }
+riff fast on kit { k+h s+h k+h s+h  k+h s+h k+h s+h }
+riff ring on kit { k+x o s+o o  k+o k+o s+o o }
+riff fill on kit { k+h s+h k+h s+h  [s s] [s s] [t t] [f f] }
+riff clicks on kit { h . h . | h h [s s] [s s] }
+riff end on gtr { 1p! . 1p! . | 1p! ~ ~ ~ }
+riff endlead on lead { 1' . 5 . | 1' ~ ~ ~ }
+riff endlow on low { 1 . 1 . | 1 ~ ~ ~ }
+riff endkit on kit { k+x . k+x . | k+x . . . }
+
+// ---------- the song ----------
+section "A Quiet Hymn" {
+  play hymn
+  play hymnsky
+  play hymnlow vol 0.6
+  chart organ
+}
+bpm 168
+section "Count It In" {
+  play clicks
+  chart none
+}
+section "Joy" {
+  play joy oct 1
+  play punk
+  play punklow
+  play fast x7, fill
+  chart lead
+}
+section "Spark" {
+  play spark oct 1
+  play push
+  play pushlow
+  play ring x7, fill
+  chart lead
+  star 5..8
+}
+section "Chartbusters" {
+  play punk, push
+  play joy oct 1 vol 0.6, spark oct 1 vol 0.6
+  play punklow, pushlow
+  play fast x15, fill
+  chart gtr
+  star 9..12
+}
+section "Skipping" {
+  play skip oct 1
+  play punk vol 0.7
+  play punklow
+  play fast x7, fill
+  chart lead
+  star 1..2
+}
+section "Sprint" {
+  play sprint oct 1
+  play push vol 0.7
+  play pushlow
+  play fast x7, fill
+  chart lead
+}
+key E major
+section "Everybody Sing" {
+  play joy oct 1, spark oct 1
+  play joytwin oct 1, sparktwin oct 1
+  play punk, push
+  play punklow, pushlow
+  play hymnsky vol 0.7
+  play ring x15, fill
+  chart lead
+  star 9..12
+}
+section "One More Time" {
+  play skip oct 1, sprint oct 1
+  play punk vol 0.7, push vol 0.7
+  play punklow, pushlow
+  play ring x15, fill
+  chart lead
+  star 5..8
+}
+section "Amen" {
+  play end
+  play endlead oct 1
+  play endlow
+  play endkit
+  chart gtr
+}

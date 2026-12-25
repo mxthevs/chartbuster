@@ -1,0 +1,221 @@
+// "In the Hall of the Mountain King" by Edvard Grieg, arranged for Chartbuster
+// Copyright (c) 2026 Matheus Henrique
+// License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+// SPDX-License-Identifier: CC-BY-4.0
+
+strum 1
+// Music: Edvard Grieg, from Peer Gynt, 1875 (public domain).
+// This metal arrangement was written for Chartbuster. The plan is Grieg's: one tune, three times over,
+// faster and louder until the mountain comes down. The crashes at the end are arranged freely.
+title  "In the Hall of the Mountain King"
+artist "Edvard Grieg"
+bpm    108
+key    B minor
+color  "#3d4a7a"
+
+inst pluck = clean tone 0.55 vol 1 verb 0.45
+inst gtr   = guitar drive 0.8 tone 0.5 vol 0.75
+inst lead  = guitar drive 0.75 tone 0.7 vol 1 verb 0.4 pan -0.15
+inst twin  = guitar drive 0.75 tone 0.65 vol 0.65 verb 0.4 pan 0.4
+inst horn  = saw tone 0.3 vol 0.55 verb 0.7
+inst choir = pad vol 0.65 verb 0.8
+inst star  = bell vol 0.5 verb 0.8
+inst low   = bass vol 0.9
+inst kit   = drums vol 0.85
+
+// ---------- the tune ----------
+riff creep on pluck {
+  1 2 3 4  5 3 5 ~
+  #4 2 #4 ~  4 b2 4 ~
+  1 2 3 4  5 3 5 1'
+  7 5 3 5  7 ~ ~ .
+}
+riff answer on pluck { // the same tune, five notes higher
+  5 #6 #7 1'  2' #7 2' ~
+  3' #7 3' ~  2' #7 2' ~
+  5 #6 #7 1'  2' #7 2' ~
+  3' #7 3' ~  2' ~ ~ .
+}
+riff march on gtr {
+  1 2 3 4  5 3 5 [5 5]
+  #4 2 #4 [#4 #4]  4 b2 4 [4 4]
+  1 2 3 4  5 3 5 1'
+  7 5 3 5  7 [7 7] 7 .
+}
+riff marchup on gtr {
+  5 #6 #7 1'  2' #7 2' [2' 2']
+  3' #7 3' [3' 3']  2' #7 2' [2' 2']
+  5 #6 #7 1'  2' #7 2' [2' 2']
+  3' #7 3' [3' 3']  2' [2' 2'] 2' .
+}
+riff hunt on lead {
+  1 2 3 4  5 3 5 [5 5]
+  #4 2 #4 [#4 #4]  4 b2 4 [4 4]
+  1 2 3 4  5 3 5 1'
+  7 5 3 5  7 [7 5] 7 .
+}
+riff huntup on lead {
+  5 #6 #7 1'  2' #7 2' [2' 1']
+  3' #7 3' [3' 2']  2' #7 2' [2' 1']
+  5 #6 #7 1'  2' #7 2' [2' 1']
+  3' #7 3' [3' 2']  2' [1' #7] 2' .
+}
+riff pack on twin { // the hunters, an octave below
+  1, 2, 3, 4,  5, 3, 5, 5,
+  #4, 2, #4, #4,  4, b2, 4, 4,
+  1, 2, 3, 4,  5, 3, 5, 1
+  7, 5, 3, 5,  7, 7, 7, .
+}
+riff packup on twin {
+  5, #6, #7, 1  2 #7, 2 2
+  3 #7, 3 3  2 #7, 2 2
+  5, #6, #7, 1  2 #7, 2 2
+  3 #7, 3 3  2 2 2 .
+}
+
+// ---------- the hall ----------
+riff steps on low { 1 . 5, .  1 . 5, . | 2 . 2 .  b2 . b2 . | 1 . 5, .  1 . 5, . | 3 . 3 .  7, . . . }
+riff stepsup on low { 5, . 2 .  5, . 2 . | 5, . 2 .  5, . 2 . | 5, . 2 .  5, . 2 . | 5, . 2 .  5, . . . }
+riff chug on gtr {
+  1p! 1m 1m 1p  1m 1m 1p 1m | 2p! 2m 2m 2p  b2p! b2m b2m b2p
+  1p! 1m 1m 1p  1m 1m 1p 1m | 3p! 3m 3m 3p  7,p! 7,m 7,p .
+}
+riff chugup on gtr {
+  5,p! 5,m 5,m 5,p  5,m 5,m 5,p 5,m | 5,p! 5,m 5,m 5,p  5,m 5,m 5,p 5,m
+  5,p! 5,m 5,m 5,p  5,m 5,m 5,p 5,m | 5,p! 5,m 5,m 5,p  5,p! 5,m 5,p .
+}
+riff run on low { 1*8 | 2*4 b2*4 | 1*8 | 3*4 7,*4 }
+riff runup on low { 5,*8 | 5,*8 | 5,*8 | 5,*8 }
+riff fog on choir { 1c ~ | 2+#4+#6 b2+4+b6 | 1c ~ | 3c 7,c }
+riff fogup on choir { 5,+#7,+2 ~ | 5,+#7,+3 5,+#7,+2 | 5,+#7,+2 ~ | 5,+#7,+3 5,+#7,+2 }
+riff eyes on star { . . 1' .  . . 5 . | . . #4 .  . . 4 . | . . 1' .  . . 5 . | . . 3' .  . . 7 . }
+riff eyesup on star { . . 2' .  . . #7 . | . . 3' .  . . 2' . | . . 2' .  . . #7 . | . . 3' .  . . 2' . }
+riff wail on horn { 1 ~ ~ ~  5 ~ ~ ~ | #4 ~ ~ ~  4 ~ ~ ~ | 1 ~ ~ ~  5 ~ ~ ~ | 7 ~ ~ ~  ~ ~ ~ . }
+riff wailup on horn { 5 ~ ~ ~  2' ~ ~ ~ | 3' ~ ~ ~  2' ~ ~ ~ | 5 ~ ~ ~  2' ~ ~ ~ | 3' ~ ~ ~  2' ~ ~ . }
+
+riff tiptoe on kit { h . h .  h . h . | h . h .  h . h h }
+riff stomp on kit { k . h .  s . h . | k . h k  s . h h }
+riff tramp on kit { k+h h s+h h  k+h k+h s+h h }
+riff charge on kit { k+o k s+o k  k+o k s+o k }
+riff blast on kit { k+x k s+o k  k+o k s+o k }
+riff fill on kit { k+h k s+h k  [s s] [s s] [t t] [f f] }
+
+// ---------- the mountain comes down ----------
+riff fall on lead {
+  1'! . . .  1 2 3 4 | 5 3 5 1'  1'! . . .
+  1'! . . .  1 2 3 4 | 5 3 5 1'  1'! . . .
+  5 3 5 1'  5 3 5 1' | #4 2 #4 7  4 b2 4 6
+  5 3 5 1'  5 3 5 1' | 7 5 3 5  1' ~ ~ .
+}
+riff fallgtr on gtr {
+  1p! . . .  . . . . | . . . .  1p! . . .
+  1p! . . .  . . . . | . . . .  1p! . . .
+  1p! 1m 1m 1p  1m 1m 1p 1m | 2p! 2m 2m 2p  b2p! b2m b2m b2p
+  1p! 1m 1m 1p  1m 1m 1p 1m | 5,p! 5,m 5,p 5,m  1p! ~ ~ .
+}
+riff falllow on low {
+  1 . . .  . . . . | . . . .  1 . . .
+  1 . . .  . . . . | . . . .  1 . . .
+  1*8 | 2*4 b2*4 | 1*8 | 5,*4 1 ~ ~ .
+}
+riff fallkit on kit {
+  k+x . . .  . . . . | . . . .  k+x . . .
+  k+x . . .  . . . . | . . . .  k+x . . .
+  k+x k s+o k  k+o k s+o k | k+x k s+o k  k+x k s+o k
+  k+x k s+o k  k+o k s+o k | [s s] [s s] [t t] [f f]  k+x . . .
+}
+riff last on gtr { 1p! . . .  . . . . | 1p! . . .  . . . . | 1p! ~ ~ ~  ~ ~ ~ ~ }
+riff lastlow on low { 1 . . .  . . . . | 1 . . .  . . . . | 1, ~ ~ ~  ~ ~ ~ ~ }
+riff lastkit on kit { k+x . . .  . . . . | k+x . . .  [s s] [s s] [t t] [f f] | k+x+f . . .  . . . . }
+riff lastsky on choir { . | . | 1c }
+
+// ==================== first time: do not wake them ====================
+section "The Gate" to 114 {
+  play creep x2
+  play steps vol 0.7
+  play tiptoe vol 0.6
+  chart pluck
+}
+section "Something Moves" to 121 {
+  play answer x2
+  play stepsup vol 0.8
+  play eyesup
+  play tiptoe vol 0.8
+  chart pluck
+}
+section "Eyes in the Dark" to 129 {
+  play creep x2
+  play steps
+  play eyes
+  play wail vol 0.7
+  play stomp
+  chart pluck
+  star 5..8
+}
+// ==================== second time: they are awake ====================
+section "The Trolls Wake" to 138 {
+  play march x2
+  play steps
+  play fog vol 0.7
+  play tramp x7, fill
+  chart gtr
+}
+section "Torches" to 147 {
+  play marchup x2
+  play stepsup
+  play fogup vol 0.7
+  play eyesup
+  play tramp x7, fill
+  chart gtr
+  star 1..4
+}
+section "The Hall Fills" to 156 {
+  play march x2
+  play run
+  play fog
+  play wail
+  play charge x7, fill
+  chart gtr
+}
+// ==================== third time: run ====================
+section "Run" to 164 {
+  play hunt x2 oct 1
+  play pack x2 oct 1
+  play chug
+  play run
+  play charge x7, fill
+  chart lead
+}
+section "Faster" to 172 {
+  play huntup x2
+  play packup x2
+  play chugup
+  play runup
+  play wailup
+  play blast x7, fill
+  chart lead
+  star 1..4
+}
+section "They Have You" to 178 {
+  play hunt x2 oct 1
+  play pack x2 oct 1
+  play chug
+  play run
+  play fog
+  play blast x7, fill
+  chart lead
+}
+section "The Mountain Falls" {
+  play fall oct 1
+  play fallgtr
+  play falllow
+  play fallkit
+  chart lead
+}
+section "Dawn" {
+  play last
+  play lastlow
+  play lastkit
+  play lastsky
+  chart gtr
+}

@@ -1,0 +1,182 @@
+// "Layali Al Qamar" by The Desert Roses
+// Copyright (c) 2026 Matheus Henrique
+// License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+// SPDX-License-Identifier: CC-BY-4.0
+
+strum 1
+title "Layali Al Qamar"
+artist "The Desert Roses"
+
+bpm 108
+beats 4
+swing 0.38
+key D harmonic
+color "#a83246"
+seed 27
+
+inst oud = clean tone 0.65 vol 0.85 verb 0.55
+inst lead = guitar drive 0.25 tone 0.8 vol 0.9 verb 0.65
+inst strings = pad vol 0.65 verb 0.85
+inst bass = bass vol 0.8 tone 0.65
+inst bells = bell vol 0.55 verb 0.8
+inst kit = drums vol 0.85
+
+riff oudmain on oud {
+  1 . 3 4  5 . 4 3 | 2 . 4 5  6 . 5 4 |
+  3 . 5 6  7 . 6 5 | 4 . 3 2  1 ~ ~ .
+}
+
+riff oudanswer on oud {
+  5 . 6 5  4 . 3 2 | 3 . 4 5  6 ~ 5 . |
+  7 . 6 5  4 . 3 2 | 2 . 3 4  1 ~ ~ .
+}
+
+riff bassline on bass {
+  1 . 1 .  5 . 5 . | 6 . 6 .  3 . 3 . |
+  4 . 4 .  1 . 1 . | 5 . 5 .  1 ~ ~ .
+}
+
+riff stringsbed on strings {
+  1c ~ ~ ~  6,c ~ ~ ~ |
+  4c ~ ~ ~  5c ~ ~ ~
+}
+
+riff melody on lead {
+  5 . 6 5  4 3 2 . | 3 . 4 5  6 ~ 5 . |
+  7 . 1' 7  6 5 4 . | 5 . 4 3  2 ~ 1 . |
+  5 . 6 1'  7 6 5 . | 4 . 5 6  5 ~ 4 . |
+  3 . 4 5  6 5 4 3 | 2 . 3 4  1 ~ ~ .
+}
+
+riff ornament on bells {
+  . 5' . 6'  . 5' 4' . |
+  . 3' . 4'  . 5' 6' .
+}
+
+riff darbuka on kit {
+  k+h h s+h h  k+h h s+h o |
+  k+h h s+h h  k+h [t t] s+h o
+}
+
+riff darbukafill on kit {
+  k+h h s+h h  [t t] [t t] [f f] [t f]
+}
+
+riff climax on lead {
+  5 . 6 1'  7 6 5 4 | 6 . 7 2'  1' 7 6 5 |
+  4 . 5 6  1' 7 6 5 | 7 . 1' 2'  3' 2' 1' 7 |
+  5 . 6 1'  7 6 5 4 | 6 . 7 2'  1' 7 6 5 |
+  4 . 3 2  1 ~ ~ ~ | 1' ~ 7 6  5 ~ ~ .
+}
+
+// 16 steps a bar. Expert plays all of it, easier levels keep the strong beats
+riff moonfire on lead {
+  1 2 3 4     5 4 3 2     5 6 7 1'    7 6 5 .
+  6 5 6 7     1' 7 6 5    3 4 5 6     5 4 3 .
+  4 5 6 1'    7 6 5 4     1' 7 1' 2'  1' 7 6 5
+  5 6 7 2'    1' 7 6 5    1'! ~ ~ ~   . 5 6 7
+  1' 5 1' 5   2' 5 2' 5   3' 5 3' 5   2' 1' 7 5
+  6 1' 3' 1'  6 1' 2' 1'  3 6 1' 6    5 4 3 2
+  4 6 1' 2'   4' 3' 2' 1' 3' 2' 1' 7  1' 7 6 5
+  5 6 7 1'    2' 3' 2' 7  1'! ~ ~ ~   ~ ~ ~ .
+}
+
+riff finalchord on oud {
+  1c ~ ~ ~ ~ ~ ~ ~
+}
+
+riff finalbass on bass {
+  1 ~ ~ ~ ~ ~ ~ ~
+}
+
+section "Desert at Dusk" bars 4 {
+  play stringsbed
+  play ornament vol 0.5
+  play bassline vol 0.5
+  chart none
+}
+
+section "Oud Introduction" x2 {
+  play oudmain
+  play stringsbed
+  play bassline vol 0.6
+  play darbuka vol 0.55
+  chart oud density 0.7
+}
+
+section "The First Dance" x2 {
+  play oudmain
+  play oudanswer
+  play bassline
+  play stringsbed
+  play darbuka x3, darbukafill x2
+  star 5..8
+}
+
+section "Layali" x2 {
+  play melody
+  play oudmain vol 0.55
+  play bassline
+  play stringsbed
+  play darbuka x3, darbukafill x2
+  play ornament
+  chart lead density 0.8
+  star 1..4
+}
+
+section "Moonlight Interlude" bars 4 {
+  play oudanswer
+  play stringsbed
+  play ornament
+  play bassline vol 0.45
+  chart none
+}
+
+section "The Grand Dance" x2 {
+  play climax
+  play oudmain vol 0.65
+  play bassline
+  play stringsbed vol 0.85
+  play darbuka x3, darbukafill x2
+  play ornament
+  chart lead density 0.9
+  star 5..8
+}
+
+swing 0  // straight time, so the fast notes run evenly
+section "Moonfire Solo" {
+  play moonfire
+  play oudmain vol 0.45
+  play bassline
+  play stringsbed vol 0.7
+  play darbuka x3, darbukafill x2
+  chart lead
+  star 5..6
+}
+swing 0.38
+
+section "Final Layali" x2 {
+  play climax
+  play melody oct 1 vol 0.65
+  play bassline
+  play stringsbed
+  play darbuka x3, darbukafill x2
+  play oudanswer
+  chart lead density 1
+  star 1..8
+}
+
+section "The Last Moon" bars 4 {
+  play oudanswer slow 2
+  play stringsbed
+  play ornament
+  play finalbass
+  chart none
+}
+
+section "Eternal Night" {
+  play finalchord
+  play finalbass
+  play stringsbed
+  chart none
+}

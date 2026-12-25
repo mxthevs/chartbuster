@@ -19,3 +19,15 @@ test('every built-in song is credited in SONGS.md', () => {
     }),
   );
 });
+
+test('every song file says who to credit, and its license', () => {
+  const root = path.join(import.meta.dirname, '..', '..', '..');
+  const credits = fs.readFileSync(path.join(root, 'SONGS.md'), 'utf8');
+  for (const { id } of SETLIST) {
+    const [head] = fs.readFileSync(path.join(root, 'songs', `${id}.strum`), 'utf8').split('\nstrum 1\n');
+    const [, title, artist] = /^\/\/ "(.+)" by (.+)$/m.exec(head) ?? [];
+    assert.ok(credits.includes(`| ${title} | ${artist} |`), id);
+    assert.match(head, /^\/\/ Copyright \(c\) \d{4} \S/m, id);
+    assert.match(head, /^\/\/ SPDX-License-Identifier: CC-BY-4\.0$/m, id);
+  }
+});
