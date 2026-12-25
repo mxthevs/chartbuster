@@ -6,7 +6,7 @@ import { importRules } from './scripts/import-rules.js';
 const readonly = (names) => Object.fromEntries(names.map((name) => [name, 'readonly']));
 
 export default [
-  { ignores: ['screenshots/'] },
+  { ignores: ['screenshots/', '_site/'] },
   js.configs.recommended,
   {
     plugins: { '@stylistic': stylistic },

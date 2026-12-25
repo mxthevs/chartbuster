@@ -16,21 +16,24 @@ const TYPES = {
   '.ttf': 'font/ttf',
 };
 
-/** The file a request asks for, or null if it is not one of the game's. */
-function fileFor(url) {
+/**
+ * The file in a folder that a request asks for, or null if it is not one of the
+ * game's.
+ */
+function fileFor(root, url) {
   let name;
   try {
     name = decodeURIComponent(new URL(url, 'http://localhost').pathname);
   } catch {
     return null;
   }
-  const file = path.join(ROOT, name === '/' ? 'index.html' : name);
-  const inside = file.startsWith(ROOT + path.sep) && !file.includes('\0');
+  const file = path.join(root, name === '/' ? 'index.html' : name);
+  const inside = file.startsWith(root + path.sep) && !file.includes('\0');
   return inside && Object.hasOwn(TYPES, path.extname(file)) ? file : null;
 }
 
-async function answer(request, response) {
-  const file = request.method === 'GET' && fileFor(request.url);
+async function answer(root, request, response) {
+  const file = request.method === 'GET' && fileFor(root, request.url);
   const content = file && (await fs.readFile(file).catch(() => null));
   if (!content) return response.writeHead(404).end('Not found');
   // no-cache: a reload always shows the files as they are now
@@ -38,9 +41,9 @@ async function answer(request, response) {
 }
 
 /** Starts the server, for this computer only. Port 0 takes any free one. */
-function serve(port = PORT) {
+function serve(port = PORT, root = ROOT) {
   return new Promise((resolve, reject) => {
-    const server = http.createServer(answer);
+    const server = http.createServer((request, response) => answer(root, request, response));
     server.once('error', reject);
     server.listen(port, '127.0.0.1', () => resolve({ server, url: `http://localhost:${server.address().port}/` }));
   });
