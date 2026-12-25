@@ -1,7 +1,7 @@
 // Matches songs with the grammar in strum-lang/docs/specification.md, without the parser of the language itself.
 
 /** The parts of a grammar: "text", /pattern/, names, and marks such as [ and |. */
-const PARTS = /"[^"]*"|\/(?:\\.|\[(?:\\.|[^\]\\])*\]|[^/\\])+\/|\w+|[[\]{}()|!]/g;
+const PARTS = /"[^"]*"|\/(?:\\.|\[(?:\\.|[^\]\\])*\]|[^/\\[])+\/|\w+|[[\]{}()|!]/g;
 /** What may stand before each part of a rule in small letters. */
 const SPACE = /(?:\s|\/\/[^\n]*)*/y;
 const CLOSING = { '[': ']', '{': '}', '(': ')' };
