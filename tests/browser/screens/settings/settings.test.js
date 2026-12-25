@@ -2,6 +2,7 @@
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { open, close } from '../../open.js';
+import { SETLIST } from '../../../../src/songs/setlist.js';
 after(close);
 const settings = async (tab, options) => {
   const page = await open(options);
@@ -127,7 +128,7 @@ test('settings fit a small phone', async () => {
 
 test('a song for a newer version of the game says so on its poster and in the editor', async () => {
   const page = await open({
-    saved: { songs: [{ id: 'new', src: 'strum 99\ntitle "Future"\nwhatever comes next' }], at: 8 },
+    saved: { songs: [{ id: 'new', src: 'strum 99\ntitle "Future"\nwhatever comes next' }], at: SETLIST.length },
   });
   const poster = await page.textContent('#deck article:last-child .col');
   assert.match(poster, /Future.*needs a newer version of the game/);

@@ -2,6 +2,7 @@
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { open, close } from './open.js';
+import { SETLIST } from '../../src/songs/setlist.js';
 after(close);
 
 // Closes an attribute and a text box, then adds an element. No spaces, so it is also one single "note".
@@ -39,7 +40,7 @@ const lastPoster = (page) => page.evaluate(() => document.querySelector('#deck a
 
 test('text in a song that works stays text on every screen', async () => {
   const src = `title "T${BAD}"\nartist "A${BAD}" // ${BAD}\ncolor "#123456"\ninst g = guitar\nriff a on g { 1 2 3 4 }\nsection "S${BAD}" { play a }`;
-  const page = await watched({ saved: { songs: [{ id: 'bad', src }], at: 8 } });
+  const page = await watched({ saved: { songs: [{ id: 'bad', src }], at: SETLIST.length } });
   const poster = await lastPoster(page);
   assert.ok(poster.includes('T' + BAD) && poster.includes('A' + BAD), poster);
   await assertClean(page, 'setlist');
@@ -78,7 +79,7 @@ test('text in a song with a mistake stays text, in the error and on the poster',
     unclosed: `title "${BAD}`,
     'section name': `section "S${BAD}" { }`,
   };
-  const page = await watched({ saved: { songs: [{ id: 'bad', src: head + end }], at: 8 } });
+  const page = await watched({ saved: { songs: [{ id: 'bad', src: head + end }], at: SETLIST.length } });
   for (const [name, line] of Object.entries(mistakes)) {
     await page.click('#toedit');
     await type(page, head + line + end);

@@ -1,10 +1,11 @@
 // The scenes that screenshots.js takes pictures of. They use the game only as a player would, through the page,
 // so they work on any version of it, however its code is arranged.
 // Each scene: name, saved (what the browser remembers from earlier visits) and run, which takes the pictures.
+import { SETLIST } from '../src/songs/setlist.js';
 
 const HEAD = 'title "Test"\nartist "Nobody"\ncolor "#0f5c8a"\ninst g = guitar\n';
 const SHORT = `${HEAD}bpm 150\nriff a on g { 1 2 3 4 | 5 ~ ~ . }\nsection "First" { play a }\nsection "Second <b>" { play a up 1 }`;
-const withSong = (src, more) => ({ songs: [{ id: 'test', src }], at: 8, ...more });
+const withSong = (src, more) => ({ songs: [{ id: 'test', src }], at: SETLIST.length, ...more });
 const playing = (at, level, set) => ({ at, level, set: { bot: true, ...set } });
 
 const start = async ({ click, advance }, ms) => {
@@ -20,7 +21,7 @@ const leaveSettings = async ({ page, click }) => {
 };
 
 const menu = [
-  ...Array.from({ length: 8 }, (_, at) => ({
+  ...Array.from({ length: SETLIST.length }, (_, at) => ({
     name: `menu, song ${at + 1}`,
     saved: { at, level: at % 4, best: at ? {} : { 'gravel-crown': { 0: { score: 12345, stars: 3 } } } },
     run: (g) => g.shot(),
