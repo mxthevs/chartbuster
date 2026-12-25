@@ -20,7 +20,7 @@ The [README](README.md#test) says how to set up and run the tests. The game is p
 - A body on a line of its own has braces, even if it is one statement. `if (done) return;` on one line needs none. `pnpm lint --fix` adds them.
 - Each name has a declaration of its own: `const a = 1;` and `const b = 2;`, not `const a = 1, b = 2;`. Only the start of a `for` loop may have several. `pnpm lint --fix` splits them.
 - A function has at most 60 lines and a complexity of 10. Split it if it needs more.
-- The data that files hand to each other is described in `src/types.js`. TypeScript checks every file in `src/` and `strum-lang/src/`, because each starts with `// @ts-check`. Start a new file with it too.
+- The data that files hand to each other is described in `src/types.js`, and songs and charts in `strum-lang/src/types.js`. TypeScript checks every file in `src/` and `strum-lang/src/`, because each starts with `// @ts-check`. Start a new file with it too.
 - Fix one thing at a time. Keep clean-ups apart from fixes.
 - Add a test for a bug you fix, and check that it fails without the fix. Tests are in the same folders as the code they test: `src/game/run.js` has `tests/unit/game/run.test.js`.
 - After a change to the screens or styles, run `pnpm screenshots`. It compares every screen with the last commit.

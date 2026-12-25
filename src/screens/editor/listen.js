@@ -3,7 +3,7 @@ import { Band } from '../../audio/band.js';
 import { audioTime, outputDelay } from '../../audio/clock.js';
 import { startAudio } from '../../audio/context.js';
 
-/** @import {Song} from '../../types.js' */
+/** @import {Song} from '../../../strum-lang/src/types.js' */
 
 /** Plays a song without the stage, from any place. */
 export class Listener {

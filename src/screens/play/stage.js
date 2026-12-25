@@ -12,11 +12,15 @@ import { listenToKeys } from './keyboard.js';
 
 /**
  * @import {
- *   Level,
  *   LookData,
- *   PlaySettings,
- *   Song
+ *   PlaySettings
  * } from '../../types.js'
+ */
+/**
+ * @import {
+ *   Level,
+ *   Song
+ * } from '../../../strum-lang/src/types.js'
  */
 
 /**

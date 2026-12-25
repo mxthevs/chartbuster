@@ -12,7 +12,7 @@ Chartbuster is plain HTML, CSS and JavaScript modules, with no build step and no
 4. `render/` draws a play on a canvas, in the look the player chose.
 5. `screens/play/` connects these four, once per frame.
 
-The shape of the data they hand to each other is in `src/types.js`.
+The shape of songs and charts is in `strum-lang/src/types.js`, and that of the other data they hand to each other is in `src/types.js`.
 
 ## Folders
 
@@ -39,7 +39,7 @@ Three more rules:
 
 The linter enforces the table and the first two rules, through `scripts/import-rules.js`. It also refuses names such as `document` in `strum-lang/`, `songs/`, `config/` and `game/`, because these run without a browser too.
 
-Every file may use the types in `types.js`. They are comments, so nothing is imported when the game runs.
+Every file may use the types in the two files named `types.js`. They are comments, so nothing is imported when the game runs.
 
 ## Files
 
@@ -65,6 +65,7 @@ Every file may use the types in `types.js`. They are comments, so nothing is imp
 | `levels.js` | The four levels |
 | `chart.js` | Turns a song into the notes for one level |
 | `guide.js` | The text of the in-game guide |
+| `types.js` | The shape of a song and of a chart. Only comments |
 
 `evaluate.js`, `flatten.js` and `melody.js` draw random numbers from one shared sequence. The order of those draws is part of how existing songs sound: one more or one less changes them.
 

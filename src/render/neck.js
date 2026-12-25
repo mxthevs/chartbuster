@@ -4,7 +4,7 @@ import { shade } from './color.js';
 import { fillBand, laneMiddle, laneX } from './perspective.js';
 import { FULL_TURN, outline, padRadius } from './shapes.js';
 
-/** @import {Song} from '../types.js' */
+/** @import {Song} from '../../strum-lang/src/types.js' */
 /** @import {Frame} from './highway.js' */
 
 /** A beat that was passed this long ago, in seconds, is off the canvas. */

@@ -8,7 +8,7 @@ import { parse } from './parser.js';
 import { rng } from './random.js';
 import { addSection } from './section.js';
 
-/** @import {Song} from '../../src/types.js' */
+/** @import {Song} from './types.js' */
 /**
  * @import {
  *   Calculator,

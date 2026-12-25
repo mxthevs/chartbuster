@@ -6,12 +6,12 @@ import { LaneInput } from '../../ui/lane-input.js';
 
 /**
  * @import {
- *   Gem,
  *   KeyBindings,
  *   LookData,
  *   PlaySettings
  * } from '../../types.js'
  */
+/** @import {Gem} from '../../../strum-lang/src/types.js' */
 
 /** Seconds per beat. */
 const BEAT = 0.5;

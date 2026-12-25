@@ -1,12 +1,8 @@
 // @ts-check
 // The best score for each song and level.
 
-/**
- * @import {
- *   Level,
- *   SavedData
- * } from '../types.js'
- */
+/** @import {SavedData} from '../types.js' */
+/** @import {Level} from '../../strum-lang/src/types.js' */
 
 /** @typedef {{ level: Level; lanes: number }} PlayedLevel */
 /** @typedef {{ score: number; stars: number }} Score */

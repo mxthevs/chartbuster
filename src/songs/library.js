@@ -4,12 +4,8 @@ import { Strum } from '../../strum-lang/src/strum.js';
 import { rollSong } from './random-song.js';
 import { SETLIST } from './setlist.js';
 
-/**
- * @import {
- *   SavedData,
- *   Song
- * } from '../types.js'
- */
+/** @import {SavedData} from '../types.js' */
+/** @import {Song} from '../../strum-lang/src/types.js' */
 
 /**
  * @typedef {object} LibrarySong

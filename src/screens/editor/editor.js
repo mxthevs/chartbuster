@@ -25,7 +25,7 @@ import { SongMenu } from './song-menu.js';
  * @import {
  *   Gem,
  *   Song
- * } from '../../types.js'
+ * } from '../../../strum-lang/src/types.js'
  */
 
 /**

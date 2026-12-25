@@ -8,7 +8,7 @@ import { createChannel } from './instruments.js';
  * @import {
  *   Song,
  *   SongEvent
- * } from '../types.js'
+ * } from '../../strum-lang/src/types.js'
  */
 /** @import {Studio} from './context.js' */
 
