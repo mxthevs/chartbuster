@@ -741,86 +741,370 @@ section "Together" {
   },
 
   {
-    id: 'iron-weather',
-    art: 0,
+    id: 'summer-presto',
+    art: 1,
     src: `strum 1
-// This one is mostly generated. Change the seed and
-// every riff, solo and fill comes out different.
-title  "Iron Weather"
-artist "Seed No. 11"
-seed   11
-bpm    148
-key    E phrygian
+// Music: Antonio Vivaldi, the storm from Summer (The Four Seasons), 1725 (public domain).
+// This thrash arrangement was written for Chartbuster. The lead guitar plays Vivaldi's solo violin. A few bars are left
+// out, and the band stops for the duel, as his orchestra does.
+title  "Summer (Presto)"
+artist "Antonio Vivaldi"
+bpm    132
+beats  3
+key    G minor
 color  "#1d5b4f"
 
-inst gtr  = guitar drive 0.95 tone 0.45
-inst lead = guitar drive 0.9 vol 0.75 verb 0.5
-inst low  = bass drive 0.4
-inst kit  = drums
+inst gtr  = guitar drive 0.85 tone 0.5 vol 0.7
+inst lead = guitar drive 0.75 tone 0.75 vol 1 verb 0.3 pan -0.1
+inst sky  = pad vol 0.5 verb 0.8
+inst low  = bass drive 0.3 vol 0.9
+inst kit  = drums vol 0.85
 
-gen storm on gtr bars 2 steps 16 density 0.6 low 1 high 5 hold 0.1
-gen solo  on lead bars 4 steps 16 density 0.8 low 5 high 14 leap 3
-gen cry   on lead bars 4 steps 8 density 0.55 low 5 high 12 hold 0.9
-
-riff chug on gtr { 1pm*2 1p! 1pm*3 2p! 1pm*2 4p! 1pm*2 3p! . 1pm*2 }
-riff pedal on low { 1*16 }
-riff slab on gtr { 1p! ~ ~ ~ 2p! ~ . 1pm | 4p! ~ ~ ~ 2p! ~ 1p . }
-riff slablow on low { 1*4 2*4 | 4*4 2*2 1*2 }
-riff kicks on kit { k+x k k+h k s+h k k+h k  k+h k k+h k s+h k k+h k/s/t }
-riff stomp on kit { k+o . h k  s+o . k h }
-
-riff after on gtr { 1p! ~ ~ ~ }
-riff afterlow on low { 1 ~ ~ ~ }
-riff afterkit on kit { k+x . . . }
-
-def verse(n) {
-  section "Verse" x2 {
-    play chug x2, chug up n, chug
-    play pedal x2, pedal up n, pedal
-    play kicks
-    chart gtr
-    star 3..4
-  }
+// ---------- the storm, each part with its guitar and bass ----------
+riff thunder on lead {
+  1'' 1'*11
+  7' 1'*11
+  6' 1'*11
+  5' 1'*8 ~ . .
+  . . . . . . . . . . . .
+  5'' 5'*11
+  4'' 5'*11
+  3'' 5'*11
+  2'' 5'*8 ~ . .
+  . 5'' 4'' 3'' 2'' 1'' #7' #6' 5' 4' 3' 2'
 }
-def slam(n) {
-  section "Slam" x2 {
-    play slab, slab up n
-    play slablow, slablow up n
-    play stomp
-    chart gtr
-  }
+riff thundergtr on gtr {
+  1'm 1m*5 | 7m 1m*5 | 6m 1m*5 | 5m 1m*4 .
+  . . . . . . | 5m*6 | 4m 5m*5 | 3m 5m*5
+  2m 5m*4 . | . . . . . .
+}
+riff thunderlow on low {
+  1'*6 | 7 1'*5 | 6 1'*5 | 5 1'*4 .
+  . . . . . . | 5*6 | 4 5*5 | 3' 5*5
+  2' 5*4 . | . . . . . .
+}
+riff burst on lead {
+  1'*12
+  1' 1''' 7'' 6'' 5'' 4'' 3'' 2'' 1'' 7' 6' 5'
+  4'*12
+  4' 3''' 2''' 1''' 7'' 6'' 5'' 4'' 3'' 2'' 1'' 7'
+  6'*12
+  6' 5''' 4''' 3''' 2''' 1''' #7'' #6'' 5'' 4'' 3'' 2''
+  1''*12
+  1'' 5''' 4''' 3''' 2''' 1''' #7'' #6'' 5'' 4'' 3'' 2''
+  1''*12
+}
+riff burstgtr on gtr {
+  1m*6 | 1m*6 | 4m*6 | 4m*6
+  6m*6 | 6m*6 | 1'm*6 | 1'm*6
+  1'm*6
+}
+riff burstlow on low {
+  1'*6 | 1'*6 | 4*6 | 4*6
+  6*6 | 6*6 | 1'*6 | 1'*6
+  1'*6
+}
+riff wind on lead {
+  5'' 1''*3 5'' 1''*3 5'' 1''*3
+  5' 2'' 3'' 4'' 5'' #6'' #7'' 1''' 2''' ~ . .
+  . 2'' 3'' 4'' 5'' #6'' #7'' 1''' 2''' ~ . .
+  . 3'' 4'' 5'' 6'' #7'' 1''' 2''' 3''' ~ . .
+  . 5'' #6'' #7'' 1''' 2''' 3''' 4''' 5''' ~ . .
+  . 5'' #6'' #7'' 1''' 2''' 3''' 4''' 5''' ~ . .
+  . 2'' 3'' 4'' 5'' #6'' #7'' 1''' 2''' ~ . .
+  . 3'' 4'' 5'' 6'' #7'' 1''' 2''' 3''' ~ . .
+  . 5'' #6'' #7'' 1''' 2''' 3''' 4''' 5''' ~ . .
+  3''' 1''' 5'' 3'' 3''' 1''' 5'' 3'' 3''' 1''' 5'' 3''
+  5'' 3'' 1'' 5' 5'' 3'' 1'' 5' 5'' 3'' 1'' 5'
+  1'' 5' 3' 1' 1'' 5' 3' 1' 1'' 5' 3' 1'
+}
+riff windgtr on gtr {
+  1'm 1'm 5m 1'm 5m 1'm | 5m*6 | 5m*6 | 5m*6
+  5m*6 | 5m*6 | 5m*6 | 5m*6
+  5m*6 | 1m*6 | 1m*6 | 1m*6
+}
+riff windlow on low {
+  1' 1' 5 1' 5 1' | 5*6 | 5*6 | 5*6
+  5*6 | 5*6 | 5*6 | 5*6
+  5*6 | 1'*6 | 1'*6 | 1'*6
+}
+riff hail on lead {
+  1'' #3'' 1'' #3'' 1'' #3'' 1'' #3'' 1'' #3'' 1'' #3''
+  1'' 4'' 1'' 4'' 1'' 4'' 1'' 4'' 1'' 4'' 1'' 4''
+  1'' #4'' 1'' #4'' 1'' #4'' 1'' #4'' 1'' #4'' 1'' #4''
+  2'' 5'' 2'' 5'' 2'' 5'' 2'' 5'' 2'' 5'' 2'' 5''
+  2'' 5'' 2'' 5'' 2'' 5'' 2'' 5'' 2'' 5'' 2'' 5''
+  2'' #4'' 2'' #4'' 2'' #4'' 2'' #4'' 2'' #4'' 2'' #4''
+  5'' 5' #6' 7' 1'' 2'' #3'' #4'' 5'' 2'' #3'' #4''
+  5'' #6'' 7'' 1''' 2''' 5'' #6'' 7'' 1''' 2''' #3''' #4'''
+  5''' ~ ~ ~ . 2''' 2''' #4''' #4''' #6''' #6''' 2''''
+}
+riff hailgtr on gtr {
+  1m*6 | 4m*6 | 2m*6 | 5m*6
+  2m*6 | 2m*6 | 5m 5m . . . . | . . . . . .
+  5m 5m . . . .
+}
+riff haillow on low {
+  1'*6 | 4*6 | 2'*6 | 5*6
+  2'*6 | 2'*6 | 5 5 . . . . | . . . . . .
+  5 5 . . . .
+}
+riff duel on lead {
+  2'''' 2''' 5' 2''' 1'''' 2''' 5' 2''' 7''' 2''' 5' 2'''
+  #6''' 2''' 5' 2''' 7''' 2''' 5' 2''' 1'''' 2''' 5' 2'''
+  2'''' 2''' 5' 2''' 1'''' 2''' 5' 2''' 7''' 2''' 5' 2'''
+  6''' ~ ~ ~ . 5'' 5'' 7'' 7'' 2''' 2''' 5'''
+  5''' 5'' 5' 5'' 4''' 5'' 5' 5'' 3''' 5'' 5' 5''
+  2''' 5'' 5' 5'' 3''' 5'' 5' 5'' #4''' 5'' 5' 5''
+  5''' 5'' 5' 5'' 4''' 5'' 5' 5'' 3''' 5'' 5' 5''
+  2''' ~ ~ ~ . 2'''' 2'''' 1'''' 1'''' 7''' 7''' 6'''
+  6''' 5''' 5''' 4''' 4''' 3''' 3''' 2''' 2''' 1''' 1''' 7''
+  7'' #6'' #6'' 5'' 5'' 4'' 4'' 3'' 3'' 2'' 2'' #1''
+}
+riff breath on lead {
+  5' ~ 5' ~ 5' ~ 5'' ~ 7'' ~ 2''' ~
+  3''' ~ 5' ~ 5' ~ 5'' ~ 1''' ~ 3''' ~
+  3''' ~ #6' ~ #6' ~ #6'' ~ 1''' ~ 3''' ~
+  2''' ~ 7' ~ 7' ~ 4'' ~ 7'' ~ 2''' ~
+  2''' ~ 5' ~ 5' ~ 5'' ~ 7'' ~ 2''' ~
+  1''' ~ 6' ~ 6' ~ 3'' ~ 6'' ~ 1''' ~
+  1''' ~ 4' ~ 4' ~ 4'' ~ 6'' ~ 1''' ~
+  1''' ~ 5' ~ 5' ~ #3'' ~ 5'' ~ 1''' ~
+  7'' ~ 5' ~ 5' ~ #3'' ~ 5'' ~ 7'' ~
+}
+riff breathgtr on gtr {
+  5m 4m 2m 7m 5m 7m | 1m 7m 5m 3m 1m 1'm | 4m 3m 1'm #6m 4m 4m | 7m #6m 4m 2m 7m 7m
+  3m 2m 7m 5m 3m 3m | 6m 5m 3m 1m 6m 6m | #1m 1'm 6m 4m #1m #1m | #3m 2m 7m 5m #3m #3m
+  1m 7m 5m #3m 1m 1'm
+}
+riff breathlow on low {
+  5 4 2' 7 5 7 | 1' 7 5 3' 1' 1' | 4 3' 1' #6 4 4 | 7 #6 4 2' 7 7
+  3' 2' 7 5 3' 3' | 6 5 3' 1' 6 6 | #1' 1' 6 4 #1' #1' | #3 2' 7 5 #3 #3
+  1' 7 5 #3 1' 1'
+}
+riff dark on lead {
+  6'' 6' 7' 1'' #1'' #3'' 4'' 5'' 6'' ~ . .
+  . 6' 7' 1'' #1'' #3'' 4'' 5'' 6'' ~ . .
+  . 6' 7' 1'' #1'' #3'' 4'' 5'' 6'' ~ . .
+  6' 4'' 3'' 4'' 6' 4'' 3'' 4'' 6' 4'' 3'' 4''
+  7' 4'' 3'' 4'' 7' 4'' 3'' 4'' 7' 4'' 3'' 4''
+  1'' 4'' #3'' 4'' 1'' 4'' #3'' 4'' 1'' #3'' 2'' #3''
+  4'' 4'*11
+  3'' 4'*11
+  #1'' 4'*11
+  1'' 4'*8 ~ . .
+}
+riff darkgtr on gtr {
+  4m 1'm 1'm 6m 4m 6m | 1'm*3 6m 4m 6m | 1'm*3 6m 4m 6m | 6m*6
+  7m*6 | 1'm*4 1m 1m | 4m*6 | 3m 4m*5
+  #1m 4m*5 | 1'm 4m*4 .
+}
+riff darklow on low {
+  4 1' 1' 6 4 6 | 1'*3 6 4 6 | 1'*3 6 4 6 | 6*6
+  7*6 | 1'*6 | 4*6 | 3' 4*5
+  #1' 4*5 | 1' 4*4 .
+}
+riff climb on lead {
+  1''' 4'' 6'' 4'' 6'' 4'' 6'' 4'' 6'' 4'' 6'' 4''
+  1''' #3'' 5'' #3'' 5'' #3'' 5'' #3'' 5'' #3'' 5'' #3''
+  1''' 4'' 6'' 4'' 6'' 4'' 6'' 4'' 6'' 4'' 6'' 4''
+  7'' 3'' 5'' 3'' 5'' 3'' 5'' 3'' 5'' 3'' 5'' 3''
+  1''' 3'' 6'' 3'' 6'' 3'' 6'' 3'' 6'' 3'' 6'' 3''
+  6'' 1''' 1''' #1''' #1''' 3''' 3''' 4''' 4''' 5''' 5''' 6'''
+  6''' 3''' 1''' 6'' 6''' 3''' 1''' 6'' 6''' 3''' 1''' 6''
+  7'' #1''' #1''' 3''' 3''' 4''' 4''' 5''' 5''' 6''' 6''' 7'''
+  7''' 4''' 2''' 7'' 7''' 4''' 2''' 7'' 7''' 4''' 2''' 7''
+  1''' 3''' 3''' 4''' 4''' 5''' 5''' 6''' 6''' 7''' 7''' 1''''
+  1'''' 5''' #3''' 1''' 1'''' 5''' #3''' 1''' 1'''' 5''' #3''' 1'''
+  6''' 4'*11
+  #1'' 4'*3 #1'' 4'*3 #1'' 4'*3
+  #3'*12
+}
+riff climbgtr on gtr {
+  4m*6 | 1m 1m . . . . | 4m*6 | 3m 3m . . . .
+  6m*6 | 1m 1m . . . . | 1m 1'm 1'm 1m 1m 1'm | #1m #1m . . . .
+  2m*6 | 3m 3m . . . . | #3m*6 | 4m*6
+  #1m 4m #1m 4m #1m 4m | #3m*6
+}
+riff climblow on low {
+  4*6 | 1' 1' . . . . | 4*6 | 3' 3' . . . .
+  6*6 | 1' 1' . . . . | 1'*6 | #1' #1' . . . .
+  2'*6 | 3' 3' . . . . | #3*6 | 4*6
+  #1' 4 #1' 4 #1' 4 | #3*6
+}
+riff rise on lead {
+  5'*4 #7' 5'*3 2'' 5'*3
+  3'' 5'*3 4'' 5'*3 5'' 5'*3
+  6'' 5'*3 #7'' 5'*3 1''' 5'*3
+  2''' 5'*3 3''' 5'*3 4''' 5'*3
+  5''' 5'' 4'' 3'' 2'' 1'' #7' #6' 5' 4' 3' 2'
+}
+riff risegtr on gtr {
+  5m*6 | 5m*6 | 5m*6 | 5m*6
+  5m 5m . . . .
+}
+riff riselow on low {
+  5*6 | 5*6 | 5*6 | 5*6
+  5 5 . . . .
+}
+riff burst2 on lead {
+  1'*12
+  1' 1''' 7'' 6'' 5'' 4'' 3'' 2'' 1'' 7' 6' 5'
+  4'*12
+  4' 3''' 2''' 1''' 7'' 6'' 5'' 4'' 3'' 2'' 1'' 7'
+  6'*12
+  6' 5''' 4''' 3''' 2''' 1''' #7'' #6'' 5'' 4'' 3'' 2''
+  1''*12
+  5'' 1'' 1' 1'' 6'' 1'' 1' 1'' #7'' 1'' 1' 1''
+  1''' 1'' 1' 1'' 7'' 1'' 1' 1'' 6'' 1'' 1' 1''
+  5'' 1'' 1' 1'' 6'' 1'' 1' 1'' #7'' 1'' 1' 1''
+  1''' 1'' 1' 1'' 7'' 1'' 1' 1'' 6'' 1'' 1' 6''
+  5'' 1'' 2'' 3'' 4'' 5'' #6'' #7'' 1''' 2''' 3''' 2'''
+  1''' 7'' 6'' 5'' 4'' 3'' 2'' 1'' #7' #6' 5' 4'
+}
+riff burst2gtr on gtr {
+  1m*6 | 1m*6 | 4m*6 | 4m*6
+  6m*6 | 6m*6 | 1'm*6 | 1'm 1'm 1m*4
+  1m*6 | 1m*6 | 1m*6 | 1m 1m . . . .
+  . . . . . .
+}
+riff burst2low on low {
+  1'*6 | 1'*6 | 4*6 | 4*6
+  6*6 | 6*6 | 1'*6 | 1'*6
+  1'*6 | 1'*6 | 1'*6 | 1' 1' . . . .
+  . . . . . .
+}
+riff flood on lead {
+  3' 1' 3' 1' 3' 1' 3' 1' 3' 1' 3' 1'
+  6' 5' #7' #6' 1'' #7' 2'' 1'' 3'' 2'' 4'' 3''
+  5'' 4'' 6'' 5'' 7'' #6'' 1''' #7'' 2''' 1''' 3''' 2'''
+  6' 5' #7' #6' 1'' #7' 2'' 1'' 3'' 2'' 4'' 3''
+  5'' 4'' 6'' 5'' 7'' #6'' 1''' #7'' 2''' 1''' 3''' 2'''
+  5'*12
+  1'' 5' 3' 1' 1'' 5' 3' 1' 1'' 5' 3' 1'
+  1''*12
+  #7'*12
+  1'' 5' 3' 1' 1'' 5' 3' 1' 1'' 5' 3' 1'
+  1''*12
+  #7'*12
+  1''*4 3''*4 5''*4
+  1'''*4 3'''*4 1'''*4
+  5''*4 3''*4 1''*4
+}
+riff floodgtr on gtr {
+  3m*6 | 5m 5m . . . . | . . . . . . | . . . . . .
+  . . . . . . | 5m 4m 2m 2m #7m 5m | 3m*6 | 4m*6
+  5m*6 | 1m 1m 3m*4 | 4m*6 | 5m*6
+  1m*6 | 1m*6 | 1m*6
+}
+riff floodlow on low {
+  3'*6 | 5 5 . . . . | . . . . . . | . . . . . .
+  . . . . . . | 5 4 2' 2' #7 5 | 3'*6 | 4*6
+  5*6 | 1' 1' 3'*4 | 4*6 | 5*6
+  1'*6 | 1'*6 | 1'*6
 }
 
-section "Clouds" x2 { play storm }
-section "Storm" x2 {
-  play storm
-  play pedal
-  play kicks
-  star 1..2
+riff last on lead { 1'' ~ ~ ~ ~ . }
+riff lastgtr on gtr { 1p! ~ ~ ~ ~ . }
+riff lastlow on low { 1 ~ ~ ~ ~ . }
+riff lastkit on kit { k+x . . . . . }
+// ---------- before and around it ----------
+riff clouds on sky { 1c | 6,c | 4,c | 5,+#7,+2 }
+riff heavy on gtr { 1p! ~ ~ ~ 1m 1m | 6,p! ~ ~ ~ 6,m 6,m | 4p! ~ ~ ~ 4m 4m | 5p! ~ 5p 5m 5p 5p }
+riff heavylow on low { 1 ~ ~ ~ 1 1 | 6, ~ ~ ~ 6, 6, | 4, ~ ~ ~ 4, 4, | 5, ~ 5, 5, 5, 5, }
+riff rumble on kit { k . . . t t | k . . . f f }
+riff rain on kit { h . h . h . }
+riff rock on kit { k+h h s+h h s+h h }
+riff gust on kit { k+h k s+h k k+h k }
+riff blast on kit { k+o [k k] s+o [k k] s+o [k k] }
+riff stop on kit { k+x . . . . . }
+riff fill on kit { k+h h [s s] [s s] [t t] [f f] }
+
+section "The Air Is Heavy" {
+  play heavy
+  play heavylow
+  play clouds
+  play rumble
+  chart gtr
 }
-verse(1)
-slam(rand(1, 2))
-section "Solo" x2 {
-  play solo
-  play chug vol 0.5
-  play pedal
-  play kicks
-  chart lead density 0.9
-  star 1..2
+section "First Drops" {
+  play thunder
+  play thundergtr
+  play thunderlow
+  play rock x4, stop, rock x4, fill
+  chart lead density 0.8
 }
-section "Eye" {
-  play cry
-  play slab vol 0.5
-  play slablow
-  play stomp
+section "Cloudburst" {
+  play burst
+  play burstgtr
+  play burstlow
+  play gust x8, fill
+  chart lead
+  star 1..4
+}
+section "Wind" {
+  play wind
+  play windgtr
+  play windlow
+  play rock x8, blast x3, fill
   chart lead
 }
-verse(pick(1, 3))
-slam(2)
-section "After" {
-  play after
-  play afterlow
-  play afterkit
+section "Hail" {
+  play hail
+  play hailgtr
+  play haillow
+  play gust x8, fill
+  chart lead
+  star 5..8
+}
+section "One Against the Storm" {
+  play duel
+  play rain
+  chart lead density 0.7
+}
+section "A Breath" {
+  play breath
+  play breathgtr
+  play breathlow
+  play rock x8, fill
+  chart lead density 0.7
+}
+section "The Sky Goes Dark" {
+  play dark
+  play darkgtr
+  play darklow
+  play gust x9, fill
+  chart lead
+}
+section "Lightning" {
+  play climb
+  play climbgtr
+  play climblow
+  play rock x6, gust x7, fill
+  chart lead
+  star 7..12
+}
+section "It Rises" {
+  play rise
+  play risegtr
+  play riselow
+  play blast x4, fill
+  chart lead density 0.8
+}
+section "Cloudburst Again" {
+  play burst2
+  play burst2gtr
+  play burst2low
+  play gust x12, fill
+  chart lead
+  star 8..11
+}
+section "The Flood" {
+  play flood, last
+  play floodgtr, lastgtr
+  play floodlow, lastlow
+  play blast x14, fill, lastkit
+  chart lead
 }
 `,
   },
