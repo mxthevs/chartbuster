@@ -1,6 +1,6 @@
 # Song credits and license
 
-The eight built-in songs, in [`src/songs/setlist.js`](src/songs/setlist.js), are copyright (c) 2026 Matheus Henrique. They are licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0). The full text is in [licenses/CC-BY-4.0.txt](licenses/CC-BY-4.0.txt).
+The eight built-in songs, in [`songs/`](songs), are copyright (c) 2026 Matheus Henrique. They are licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0). The full text is in [licenses/CC-BY-4.0.txt](licenses/CC-BY-4.0.txt). The game loads them from [`src/songs/setlist.js`](src/songs/setlist.js), which is made from those files and has the same license.
 
 You may share and change them, also commercially, if you give credit, link to the license and say what you changed.
 

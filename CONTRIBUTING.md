@@ -38,10 +38,13 @@ Songs must be your own work or in the public domain. Built-in songs are shared u
 
 If you do not use Git, [offer the song in an issue](https://github.com/mxthevs/chartbuster/issues/new?template=song.yml). Otherwise:
 
-1. Write the song in the game's editor, and play it on all four levels. Each level needs more notes than the one below: `node strum-lang/bin/strum.js check my-song.strum` counts them for a song in a file.
-2. Add it to the end of the list in `src/songs/setlist.js`, with an `id` of its own. `art` picks the poster: 0 to 2 for a guitar, 3 for an oud, 4 for a burning oud.
-3. Add its title and artist to the end of the table in [SONGS.md](SONGS.md).
-4. Run `pnpm snapshot`, and check that the only change in `tests/unit/strum/songs.snapshot.json` is your new song.
+1. Write the song in the game's editor, and play it on all four levels.
+2. Save it in `songs/`, in a file such as `my-song.strum`. Above the song, copy the comment with the license from another file there, and put in your title, artist, year and name.
+3. Run `node strum-lang/bin/strum.js check songs/my-song.strum`. Each level needs more notes than the one below.
+4. Add it to the end of `songs/setlist.json`. Its `id` is the name of the file without `.strum`. `art` picks the poster: 0 to 2 for a guitar, 3 for an oud, 4 for a burning oud.
+5. Add its title and artist to the end of the table in [SONGS.md](SONGS.md).
+6. Run `pnpm generate`, which writes `src/songs/setlist.js`. The game loads the songs from there.
+7. Run `pnpm snapshot`, and check that the only change in `tests/unit/strum/songs.snapshot.json` is your new song.
 
 ## Licenses
 

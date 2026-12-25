@@ -73,7 +73,7 @@ Every file may use the types in the two files named `types.js`. They are comment
 
 | File | What it does |
 |---|---|
-| `setlist.js` | The built-in songs. The only file under CC BY 4.0 |
+| `setlist.js` | The built-in songs, under CC BY 4.0. `scripts/write-setlist.js` makes it from the files in `songs/`, because browsers cannot import those |
 | `blank.js` | The song that a new one starts from |
 | `random-song.js` | Writes a song from a seed. Its draws have a fixed order too |
 | `library.js` | The built-in songs and the player's own as one list, each compiled when needed |
@@ -171,7 +171,7 @@ Each folder has a file with the screen's name, which is the only one that `main.
 | A shape for notes | `config/fields.js`, then `render/shapes.js`, and its small picture in `screens/settings/pages/ready-made.js` |
 | A value that players can set for the look | `config/fields.js`. The settings page, the file check and the specification follow by themselves |
 | A statement of the language | In `strum-lang/src/`: `FIELDS` in `parser.js`, `STATEMENTS` in `interpreter.js`, `words.js` and `guide.js`, after reading the [rules for versions](strum-versions.md) |
-| A built-in song | `songs/setlist.js` |
+| A built-in song | Its file in `songs/`, then run `pnpm generate`. `songs/setlist.json` has the order, the posters and which song is the final boss |
 
 ## Tests
 
