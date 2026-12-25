@@ -1,0 +1,41 @@
+{
+  "name": "strum-lang-vscode",
+  "displayName": "Strum Lang",
+  "description": "Colours for songs written in Strum Lang, the language of the rhythm game Chartbuster",
+  "version": "0.1.0",
+  "private": true,
+  "publisher": "mxthevs",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mxthevs/chartbuster.git",
+    "directory": "strum-lang/vscode"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "strum",
+        "aliases": [
+          "Strum Lang"
+        ],
+        "extensions": [
+          ".strum"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "strum",
+        "scopeName": "source.strum",
+        "path": "./strum.tmLanguage.json"
+      }
+    ]
+  }
+}
