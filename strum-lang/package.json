@@ -5,6 +5,16 @@
   "type": "module",
   "license": "MIT",
   "description": "A small language that describes a song and its rhythm game charts",
+  "keywords": [
+    "music",
+    "rhythm-game",
+    "language",
+    "compiler",
+    "chart",
+    "songwriting"
+  ],
+  "homepage": "https://mxthevs.dev/chartbuster/strum/",
+  "bugs": "https://github.com/mxthevs/chartbuster/issues",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mxthevs/chartbuster.git",
@@ -13,8 +23,19 @@
   "engines": {
     "node": ">=26.15.0 <27"
   },
-  "exports": "./src/strum.js",
+  "files": [
+    "bin",
+    "src",
+    "types"
+  ],
+  "exports": {
+    "types": "./types/strum.d.ts",
+    "default": "./src/strum.js"
+  },
   "bin": {
     "strum": "bin/strum.js"
+  },
+  "scripts": {
+    "prepack": "tsc"
   }
 }
