@@ -1,7 +1,0 @@
-{
-  "tests/browser/screens/play/play.test.js": {
-    "max-lines-per-function": {
-      "count": 1
-    }
-  }
-}

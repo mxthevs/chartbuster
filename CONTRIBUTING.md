@@ -17,7 +17,7 @@ The [README](README.md#test) says how to set up and run the tests. The game is p
 - `pnpm format` lays out the code for you, 120 columns wide, with docblocks of 80.
 - A body on a line of its own has braces, even if it is one statement. `if (done) return;` on one line needs none. `pnpm lint --fix` adds them.
 - Each name has a declaration of its own: `const a = 1;` and `const b = 2;`, not `const a = 1, b = 2;`. Only the start of a `for` loop may have several. `pnpm lint --fix` splits them.
-- A function has at most 60 lines and a complexity of 10. Older code that breaks these rules is listed in `eslint-suppressions.json`. Never add to that list. If your change makes an entry unnecessary, `pnpm lint --prune-suppressions` removes it.
+- A function has at most 60 lines and a complexity of 10. Split it if it needs more.
 - The data that files hand to each other is described in `src/types.js`. TypeScript checks every file that starts with `// @ts-check`. New files should.
 - Fix one thing at a time. Keep clean-ups apart from fixes.
 - Add a test for a bug you fix, and check that it fails without the fix.

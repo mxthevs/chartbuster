@@ -50,37 +50,46 @@ test('taps on a phone-sized screen hit every note', async () => {
   assert.deepEqual(page.errors, []);
 });
 
-test('the rules for early, late, stray and double taps', async () => {
-  const page = await open();
-  const r = await page.evaluate(() => {
+/**
+ * Starts a song and stops its clock. From then on, `__stage.tap(time, lane)`
+ * moves the time and taps, on the notes given to `__stage.play(notes)`.
+ */
+const takeOver = (page) =>
+  page.evaluate(() => {
     const s = __t.stage;
-    const out = {};
+    let now = 0;
     document.getElementById('go').click();
     cancelAnimationFrame(s.frame);
-    const { run, highway } = s;
-    let now = 0;
-    let scratches = 0;
     s.time = () => now;
-    s.band.clank = () => scratches++;
-    const tap = (t, lane) => {
-      now = t;
-      run.advance(t, 0);
-      s.tap(lane, 0);
+    window.__stage = {
+      play: (notes) =>
+        s.run.rewind(notes.map((note) => ({ b: 0, lane: 0, len: 0, beats: 0, sec: 0, star: -1, ...note }))),
+      moveTo: (time) => (now = time),
+      tap(time, lane) {
+        now = time;
+        s.run.advance(time, 0);
+        s.tap(lane, 0);
+      },
     };
+  });
+
+test('the rules for early, late, stray and double taps', async () => {
+  const page = await open();
+  await takeOver(page);
+  const r = await page.evaluate(() => {
+    const s = __t.stage;
+    const { play, tap, moveTo } = __stage;
+    const { run, highway } = s;
+    const out = {};
+    let scratches = 0;
+    s.band.clank = () => scratches++;
     const state = () => ({
       hits: run.hits,
       extra: { ...run.strays },
       scratches,
       says: highway.effects.words.at(-1)?.text,
     });
-    const notes = [
-      [2, 0, 0],
-      [4, 1, 0],
-      [6, 2, 1.5],
-      [9, 0, 0],
-      [9.176, 0, 0],
-    ].map(([t, lane, len]) => ({ t, b: 0, lane, len, beats: 0, sec: 0, star: -1 }));
-    run.rewind(notes);
+    play([{ t: 2 }, { t: 4, lane: 1 }, { t: 6, lane: 2, len: 1.5 }, { t: 9 }, { t: 9.176 }]);
     tap(1.85, 0);
     out.early = state();
     tap(2, 0);
@@ -93,7 +102,7 @@ test('the rules for early, late, stray and double taps', async () => {
     for (let i = 1; i < 6; i++) tap(5 + i * 0.1, 2);
     out.flurry = state();
     tap(6, 2);
-    now = 6.02;
+    moveTo(6.02);
     s.release(2);
     tap(6.035, 2);
     out.holdKept = !run.holds[2].dropped;
@@ -154,26 +163,18 @@ test('leaving from pause is silent at once', async () => {
 
 test('thunder: a crack for a finished star phrase, a long roll for star power', async () => {
   const page = await open();
+  await takeOver(page);
   const r = await page.evaluate(() => {
     const s = __t.stage;
+    const { play, tap } = __stage;
     const heard = [];
-    document.getElementById('go').click();
-    cancelAnimationFrame(s.frame);
-    let now = 0;
-    s.time = () => now;
-    const thunder = s.band.thunder;
+    const { thunder } = s.band;
     s.band.thunder = function (big) {
       heard.push(big);
       return thunder.call(this, big);
     };
-    const { run } = s;
-    const notes = [2, 3, 4, 5].map((t, i) => ({ t, b: 0, lane: 0, len: 0, beats: 0, sec: 0, star: i >> 1 }));
-    run.rewind(notes);
-    for (const t of [2, 3, 4, 5]) {
-      now = t;
-      run.advance(t, 0);
-      s.tap(0, 0);
-    }
+    play([2, 3, 4, 5].map((t, i) => ({ t, star: i >> 1 })));
+    for (const t of [2, 3, 4, 5]) tap(t, 0);
     const phrases = heard.splice(0);
     s.startPower();
     s.startPower();

@@ -5,8 +5,6 @@ import { importRules } from './scripts/import-rules.js';
 
 const readonly = (names) => Object.fromEntries(names.map((name) => [name, 'readonly']));
 
-// Existing code that breaks a rule is listed in eslint-suppressions.json. New code must follow them all.
-// When a fix makes an entry unnecessary, the linter asks to remove it: pnpm lint --prune-suppressions
 export default [
   { ignores: ['screenshots/'] },
   js.configs.recommended,
@@ -54,7 +52,7 @@ export default [
       globals: {
         ...globals.browser,
         ...readonly(['Strum', 'SETLIST', 'Band', 'createStudio', 'laneX', 'summarize', 'LOOK_FIELDS', 'measureDelay']),
-        ...readonly(['__t', '__ear', '__loud', '__render', '__toks']),
+        ...readonly(['__t', '__ear', '__loud', '__render', '__stage', '__toks']),
       },
     },
   },
