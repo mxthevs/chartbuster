@@ -7,14 +7,14 @@ import { safeText } from '../../../../src/ui/safe-text.js';
 test('each kind of code has its class', () => {
   assert.equal(
     highlight('riff a { 1 ~ } // <b>', 0),
-    '<span class="kw">riff</span> a { <span class="nu">1</span> <span class="dim">~</span> } ' +
+    '<span class="kw">riff</span> <span class="fn">a</span> { <span class="nu">1</span> <span class="dim">~</span> } ' +
       '<span class="cm">// &#60;b&#62;</span>\n',
   );
   assert.equal(highlight('"a<b"', 0), '<span class="st">&#34;a&#60;b&#34;</span>\n');
 });
 
 test('the line with a mistake is marked, also when it is empty', () => {
-  assert.equal(highlight('x\n\ny', 2), 'x\n<span class="bad"> </span>\ny\n');
+  assert.equal(highlight('a\n\ny', 2), 'a\n<span class="bad"> </span>\ny\n');
 });
 
 test('nothing in the code becomes HTML', () => {

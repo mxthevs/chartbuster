@@ -53,7 +53,7 @@ const play = [
   },
   {
     name: 'play, star power',
-    saved: playing(0, 3),
+    saved: playing(3, 3), // the song that gets it first
     async run(g) {
       const on = async () => (await g.page.textContent('#streak')) === 'Star power on';
       await start(g, 5000);

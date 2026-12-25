@@ -4,6 +4,7 @@ import { Strum } from '../../../strum-lang/src/strum.js';
 import { copyText } from '../../ui/copy.js';
 import { $ } from '../../ui/element.js';
 import { safeText } from '../../ui/safe-text.js';
+import { highlightPiece } from './highlight.js';
 
 /** Fills the guide to the language, and connects its buttons. */
 export function setUpGuide() {
@@ -20,5 +21,5 @@ export function setUpGuide() {
 
 /** @param {string[]} row */
 function guideRow([code, meaning]) {
-  return `<div class="ref"><code>${safeText(code)}</code><span>${safeText(meaning)}</span></div>`;
+  return `<div class="ref"><code class="strum">${highlightPiece(code)}</code><span>${safeText(meaning)}</span></div>`;
 }

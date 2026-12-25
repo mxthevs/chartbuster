@@ -5,6 +5,7 @@ import { BLANK } from '../../songs/blank.js';
 import { forgetScores } from '../../storage/scores.js';
 import { Strum } from '../../../strum-lang/src/strum.js';
 import { clickedButton, $ } from '../../ui/element.js';
+import { addLineNumbers } from '../../ui/line-numbers.js';
 import { safeText } from '../../ui/safe-text.js';
 import { selectLine } from '../../ui/select-line.js';
 import { tintPage } from '../../ui/tint.js';
@@ -40,7 +41,8 @@ const LINE_HEIGHT = 24;
 export class Editor {
   root = $('edit');
   code = $('src', HTMLTextAreaElement);
-  painted = /** @type {HTMLElement} */ ($('code').querySelector('pre'));
+  painted = $('painted');
+  showNumbers = addLineNumbers(this.code);
   message = $('msg');
   map = $('map', HTMLCanvasElement);
   listenButton = $('listen', HTMLButtonElement);
@@ -223,6 +225,7 @@ export class Editor {
 
   paint() {
     this.painted.innerHTML = highlight(this.code.value, this.badLine);
+    this.showNumbers(this.badLine);
     this.followScroll();
   }
 

@@ -2,13 +2,15 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { Marked } from 'marked';
+import { highlight, highlightPiece } from '../src/screens/editor/highlight.js';
 
 const ROOT = path.join(import.meta.dirname, '..');
 const REPOSITORY = 'https://github.com/mxthevs/chartbuster/blob/main/';
 
 /** Each document, with its address on the website and its name in the menu. */
+const GUIDE = 'strum-lang/docs/guide.md'; // all of its code is Strum
 const PAGES = [
-  { file: 'strum-lang/docs/guide.md', address: 'strum/', name: 'Guide' },
+  { file: GUIDE, address: 'strum/', name: 'Guide' },
   { file: 'strum-lang/docs/tutorial.md', address: 'strum/tutorial/', name: 'Tutorial' },
   { file: 'strum-lang/docs/specification.md', address: 'strum/specification/', name: 'Specification' },
   { file: 'strum-lang/README.md', address: 'strum/api/', name: 'API' },
@@ -54,6 +56,9 @@ function toHtml(markdown, file, home) {
       if (token.type === 'link') token.href = linkOnSite(token.href, file, home);
     },
     renderer: {
+      // false leaves it to marked
+      code: ({ text, lang }) => lang === 'strum' && `<pre><code class="strum">${highlight(text)}</code></pre>\n`,
+      codespan: ({ text }) => file === GUIDE && `<code class="strum">${highlightPiece(text)}</code>`,
       heading({ tokens, depth }) {
         const id = nameFor(this.parser.parseInline(tokens, this.parser.textRenderer));
         return `<h${depth} id="${id}">${this.parser.parseInline(tokens)}</h${depth}>\n`;
@@ -97,7 +102,8 @@ ${toHtml(markdown, file, home)}</main>
  * @param {string} folder Where the website is.
  */
 async function writePages(folder) {
-  const style = await fs.readFile(path.join(import.meta.dirname, 'site-pages.css'), 'utf8');
+  const styles = [path.join(import.meta.dirname, 'site-pages.css'), path.join(ROOT, 'src', 'ui', 'code.css')];
+  const style = (await Promise.all(styles.map((file) => fs.readFile(file, 'utf8')))).join('');
   for (const page of PAGES) {
     await fs.mkdir(path.join(folder, page.address), { recursive: true });
     await fs.writeFile(path.join(folder, page.address, 'index.html'), await writePage(page, style));

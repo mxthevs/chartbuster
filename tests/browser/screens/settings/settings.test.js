@@ -39,6 +39,7 @@ test('a config changes the game, and a bad one does not', async () => {
   assert.deepEqual(await now(), ['#000001', 'qwe']);
   await page.fill('#ftext', '{"chartbuster":1,"look":{"lanes":{"three":["nope"]}}}');
   assert.match(await page.textContent('#fmsg'), /list of 3 colours/);
+  assert.equal(await page.textContent('.numbers b'), '1');
   assert.deepEqual(await now(), ['#000001', 'qwe']);
 });
 

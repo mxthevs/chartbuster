@@ -22,4 +22,4 @@ It colours words by how they look, and does not run the song. A riff called `lea
 
 ## Change it
 
-`strum.tmLanguage.json` is a [TextMate grammar](https://code.visualstudio.com/api/language-extensions/syntax-highlight-guide). A test checks that it knows every word of the language.
+The colours follow the same rules as those in the game and on the website, in [`src/colors.js`](../src/colors.js). `pnpm generate` turns the rules into `strum.tmLanguage.json`, so do not change that file.

@@ -79,6 +79,7 @@ The package exports one object, `Strum`. Apart from that and the `strum` command
 |---|---|
 | `compile(source, options)` | Turns the text of a song into a [song](#song), or throws a `StrumError`. `options` may be left out. Its `rate` says how fast to play: 0.5 is half speed, at the same pitch |
 | `chart(song, level)` | Makes the [notes to play](#chart) for a level, from 0 to 3 |
+| `highlight(source, options)` | Splits code into pieces to colour: a list for each line, of [pieces](#piece). It works for code with mistakes too. `options` may be left out. With `notes: true` the source is from inside the brackets of a riff |
 | `LEVELS` | The four levels in order. Each has a `name` and its number of `lanes`: three for Easy and Medium, five for Hard and Expert |
 | `StrumError` | The type of every mistake in a song |
 | `rng(seed)` | Makes a function that returns random numbers from 0 up to 1. The same seed always gives the same numbers |
@@ -179,6 +180,20 @@ One step of a chart written by hand. It has `t`, `dur`, `b`, `d`, `bpb` and `sec
 | `beats` | The same in beats |
 | `sec` | The index of its section |
 | `star` | The index of its star phrase, or -1 |
+
+### Piece
+
+A piece of code, from `highlight`. The pieces of a line together are exactly that line.
+
+| Name | What it is |
+|---|---|
+| `text` | The code |
+| `kind` | What it is, or `null` if it needs no colour. See below |
+
+- `comment`, `text`, `number` and `operator`, which includes rests and holds
+- `command`, such as `riff`, `control`, such as `repeat`, and `option`, such as `drive`
+- `constant` for instruments, scales and drums, `function` for `rand` and the like, and `mark` for `p` and the like
+- `name` for a riff or a definition, and `variable` for an instrument or a variable, where they get their name
 
 ## Versions
 

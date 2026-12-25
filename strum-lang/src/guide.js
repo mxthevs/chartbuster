@@ -114,6 +114,6 @@ export const GUIDE = [
 export const guideText = (example) =>
   '# Strum Lang, a song language\n\nA Strum Lang file (.strum) describes a song and its rhythm game chart. Easy and Medium use three lanes, Hard and Expert use five. For a busy Expert part, use 16th notes such as [5 6] and a wide range of pitches.\n' +
   GUIDE.map(([h, rows]) => `\n## ${h}\n` + rows.map(([c, d]) => `- \`${c}\`: ${d}`).join('\n')).join('\n') +
-  '\n\n## Example\n\n```\n' +
+  '\n\n## Example\n\n```strum\n' +
   example.trim() +
   '\n```\n';

@@ -64,6 +64,8 @@ Every file may use the types in the two files named `types.js`. They are comment
 | `section.js` | Works out one section: its timing, its events, its lead and its star phrases |
 | `levels.js` | The four levels |
 | `chart.js` | Turns a song into the notes for one level |
+| `colors.js` | What each part of a song is, for colouring its code: the only list of these rules |
+| `highlight.js` | Splits code into pieces to colour, following `colors.js` |
 | `guide.js` | The text of the guide, for the game, `docs/guide.md` and the website |
 | `types.js` | The shape of a song and of a chart. Only comments |
 
@@ -142,9 +144,11 @@ Every file may use the types in the two files named `types.js`. They are comment
 | `lane-input.js` | Which lanes are held down, by touch, mouse or key. The stage and the settings preview use it |
 | `element.js` | `$()` finds an element of `index.html` and checks its type |
 | `tint.js` | Gives the page the colour of a song |
+| `line-numbers.js`, `line-numbers.css` | The numbers beside the lines of a text box |
 | `select-line.js` | Selects the line with a mistake in a text box |
 | `copy.js` | Copies text, and says on the button whether that worked |
 | `base.css` | Colours, fonts, buttons and layout that all screens share |
+| `code.css` | The colours of Strum code, for the game and the website |
 
 ### `screens/`
 
@@ -159,7 +163,7 @@ Each folder has a file with the screen's name, which is the only one that `main.
 | `settings/` | `pages/` has a file for each kind of page: `options.js` (playing and timing), `keyboard.js`, `ready-made.js`, `look-fields.js` (the five pages made from `config/fields.js`), `config-file.js` and `file-format.js`. `preview.js` is the moving example, `color-picker.js` the colour picker, and `color-values.js` its arithmetic. The picker has styles of its own, in `color-picker.css` |
 | `calibrator/` | `measure.js` works out the delay from the taps, `pictures.js` draws the amplifier and the lane, `views.js` has the HTML and the words |
 
-`index.html` loads the styles, `ui/base.css` first. The fixed HTML of a screen is there too. The settings and the calibrator make their own.
+`index.html` loads the styles, those in `ui/` first. The fixed HTML of a screen is there too. The settings and the calibrator make their own.
 
 ## Scripts and the website
 
@@ -169,7 +173,8 @@ Each folder has a file with the screen's name, which is the only one that `main.
 |---|---|
 | `serve.js` | `pnpm start`: serves the game on this computer |
 | `write-setlist.js` | Part of `pnpm generate`: writes `src/songs/setlist.js` from the files in `songs/` |
-| `write-docs.js` | The other part: writes `strum-lang/docs/guide.md`, `docs/config-format.md` and `docs/config.schema.json` from the code |
+| `write-docs.js` | The other part: writes `strum-lang/docs/guide.md`, `docs/config-format.md`, `docs/config.schema.json` and the colours for VS Code from the code |
+| `vscode-grammar.js` | Turns `strum-lang/src/colors.js` into a grammar for VS Code |
 | `gather-site.js` | Puts the website together: the game, the pages and the JSON Schema |
 | `site-pages.js` | Turns documents into pages, with the styles in `site-pages.css`. `PAGES` lists them, with their addresses |
 | `import-rules.js` | The linter rule for the table of folders |
@@ -190,7 +195,7 @@ node scripts/serve.js _site
 | How hard a level is | `strum-lang/src/levels.js`, then `strum-lang/src/chart.js`. This changes the charts of existing songs |
 | A shape for notes | `config/fields.js`, then `render/shapes.js`, and its small picture in `screens/settings/pages/ready-made.js` |
 | A value that players can set for the look | `config/fields.js`. The settings page and the file check follow by themselves. Run `pnpm generate` for [the config format](config-format.md) and its JSON Schema |
-| A statement of the language | In `strum-lang/src/`: `FIELDS` in `parser.js`, `STATEMENTS` in `interpreter.js`, `words.js` and `guide.js`, after reading the [rules for versions](strum-versions.md). Then the [specification](../strum-lang/docs/specification.md), `pnpm generate` for [the guide](../strum-lang/docs/guide.md), and a new word also in `strum-lang/vscode/strum.tmLanguage.json` |
+| A statement of the language | In `strum-lang/src/`: `FIELDS` in `parser.js`, `STATEMENTS` in `interpreter.js`, `words.js` and `guide.js`, after reading the [rules for versions](strum-versions.md). Then the [specification](../strum-lang/docs/specification.md), `pnpm generate` for [the guide](../strum-lang/docs/guide.md), the colours in VS Code and more. A command or a function also needs a colour in `colors.js` |
 | A built-in song | Its file in `songs/`, then run `pnpm generate`. `songs/setlist.json` has the order, the posters and which song is the final boss |
 
 ## Tests

@@ -1,10 +1,12 @@
-// Writes the documents that are made from the code: the guide to the language, and the config format.
+// Writes the files that are made from the code: the guide to the language, the config format, and the
+// colours for VS Code.
 //   pnpm generate
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { writeSchema, writeSpec } from '../src/config/spec.js';
 import { SETLIST } from '../src/songs/setlist.js';
 import { Strum } from '../strum-lang/src/strum.js';
+import { writeGrammar } from './vscode-grammar.js';
 
 const ROOT = path.join(import.meta.dirname, '..');
 
@@ -33,6 +35,7 @@ const DOCUMENTS = {
   'strum-lang/docs/guide.md': madeFrom('strum-lang/src/guide.js') + Strum.guideText(SETLIST[0].src),
   'docs/config-format.md': madeFrom('src/config/spec.js') + writeSpec() + EDITORS,
   'docs/config.schema.json': writeSchema(),
+  'strum-lang/vscode/strum.tmLanguage.json': writeGrammar(),
 };
 
 export { DOCUMENTS };
