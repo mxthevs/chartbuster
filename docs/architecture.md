@@ -16,7 +16,7 @@ The shape of songs and charts is in `strum-lang/src/types.js`, and that of the o
 
 ## Folders
 
-The language is a package of its own, in `strum-lang/`, with its code in `strum-lang/src/`. [Its README](../strum-lang/README.md) documents what it offers and what it returns. `strum-lang/bin/strum.js` is the command that checks song files. It runs only in Node, and is not part of the website. The other folders are in `src/`.
+The language is a package of its own, in `strum-lang/`, with its code in `strum-lang/src/`. [Its README](../strum-lang/README.md) documents what it offers and what it returns, and [the specification](../strum-lang/docs/specification.md) the language itself. `strum-lang/bin/strum.js` is the command that checks song files. It runs only in Node, and is not part of the website. The other folders are in `src/`.
 
 | Folder | Its one job | May import |
 |---|---|---|
@@ -170,7 +170,7 @@ Each folder has a file with the screen's name, which is the only one that `main.
 | How hard a level is | `strum-lang/src/levels.js`, then `strum-lang/src/chart.js`. This changes the charts of existing songs |
 | A shape for notes | `config/fields.js`, then `render/shapes.js`, and its small picture in `screens/settings/pages/ready-made.js` |
 | A value that players can set for the look | `config/fields.js`. The settings page, the file check and the specification follow by themselves |
-| A statement of the language | In `strum-lang/src/`: `FIELDS` in `parser.js`, `STATEMENTS` in `interpreter.js`, `words.js` and `guide.js`, after reading the [rules for versions](strum-versions.md) |
+| A statement of the language | In `strum-lang/src/`: `FIELDS` in `parser.js`, `STATEMENTS` in `interpreter.js`, `words.js` and `guide.js`, after reading the [rules for versions](strum-versions.md). Then the [specification](../strum-lang/docs/specification.md) |
 | A built-in song | Its file in `songs/`, then run `pnpm generate`. `songs/setlist.json` has the order, the posters and which song is the final boss |
 
 ## Tests

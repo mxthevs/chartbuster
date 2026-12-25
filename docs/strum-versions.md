@@ -11,7 +11,7 @@ title "My Song"
 - A song without the line is version 1, now and in the future.
 - A game that is too old for a song refuses it and says so. It does not try to play part of it.
 
-The current version is 1.
+The current version is 1. [Its specification](../strum-lang/docs/specification.md) says exactly what a song means.
 
 ## The promise
 

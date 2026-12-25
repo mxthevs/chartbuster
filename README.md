@@ -60,7 +60,7 @@ section "Verse" x2 { play main  play root  play beat }
 section "Lift" x2  { play main up 2  play root up 2  play beat  star 1..2 }
 ```
 
-**Listen** plays it, and **Play it** starts the game. **Guide** explains the whole language. Songs start with their language version, and [the rules for versions](docs/strum-versions.md) say what will never change.
+**Listen** plays it, and **Play it** starts the game. **Guide** explains the language in short, and [the specification](strum-lang/docs/specification.md) has every detail. Songs start with their language version, and [the rules for versions](docs/strum-versions.md) say what will never change.
 
 You can also write a song in a text editor, in a file such as `my-song.strum`. This checks it without the game, and shows the line of a mistake:
 

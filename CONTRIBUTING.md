@@ -29,6 +29,7 @@ The [README](README.md#test) says how to set up and run the tests. The game is p
 ## Do not break
 
 - **Existing songs.** They keep the same notes, timing and charts. See the [rules for language versions](docs/strum-versions.md). Run `pnpm snapshot` only when you meant to change a built-in song.
+- **The specification.** [It](strum-lang/docs/specification.md) says what the language does, and tests compare the two. Change them together.
 - **Saved data.** Songs, scores and settings already in a player's browser must still load, and so must older config files.
 - **Safety.** Songs and configs come from strangers. Their text must never become part of the page, and no song may freeze the game.
 
