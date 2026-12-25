@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "chartbuster",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["start"],
+      "port": 7625,
+      "autoPort": false
+    }
+  ]
+}
