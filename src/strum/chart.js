@@ -55,9 +55,13 @@ export function chart(song, level) {
   const gems = [];
   /** @type {{ previous: Previous | null }} */
   const memory = { previous: null };
+  const events = bySection(song.events, song.sections.length);
+  const hand = bySection(song.hand, song.sections.length);
   song.sections.forEach((section, index) => {
     if (section.lead === 'none' && !section.hand) return;
-    const candidates = section.hand ? handCandidates(song, index, level) : leadCandidates(song, index, level);
+    const candidates = section.hand
+      ? handCandidates(hand[index], level)
+      : leadCandidates(events[index], section.lead, level);
     const gap = shortestGap(section, level);
     const kept = thinOut(candidates, section, level, gap);
     makeRoom(gems, kept, gap);
@@ -78,16 +82,28 @@ export function chart(song, level) {
 }
 
 /**
+ * A list for each section, with its notes in the order they had.
+ *
+ * @template {{ sec: number }} Note
+ * @param {Note[]} notes
+ * @param {number} count How many sections there are.
+ */
+function bySection(notes, count) {
+  /** @type {Note[][]} */
+  const lists = Array.from({ length: count }, () => []);
+  for (const note of notes) lists[note.sec].push(note);
+  return lists;
+}
+
+/**
  * A chart written by hand. One for five lanes folds into three on the easier
  * levels.
  *
- * @param {Song} song
- * @param {number} section
+ * @param {HandNote[]} notes Of one section.
  * @param {Level} level
  * @returns {Candidate[]}
  */
-function handCandidates(song, section, level) {
-  const notes = song.hand.filter((note) => note.sec === section);
+function handCandidates(notes, level) {
   const folds = LEVELS[level].lanes === 3 && notes.some(({ lanes }) => lanes.some((lane) => lane > 2));
   /** @type {(note: HandNote) => number[]} */
   const fold = ({ lanes }) => [...new Set(lanes.map((lane) => [0, 0, 1, 2, 2][lane]))];
@@ -97,14 +113,13 @@ function handCandidates(song, section, level) {
 /**
  * What the lead instrument of a section plays.
  *
- * @param {Song} song
- * @param {number} section
+ * @param {SongEvent[]} all What the section plays.
+ * @param {string | null} lead
  * @param {Level} level
  * @returns {Candidate[]}
  */
-function leadCandidates(song, section, level) {
-  const { lead } = song.sections[section];
-  const events = mergeLayers(song.events.filter((event) => event.sec === section && event.inst === lead));
+function leadCandidates(all, lead, level) {
+  const events = mergeLayers(all.filter((event) => event.inst === lead));
   if (!events[0]?.drums) return events;
   // hats and rides only keep time, so they are left to Expert
   const played = level < 3 ? events.filter(({ drums = [] }) => drums.some((drum) => !'hor'.includes(drum))) : events;
@@ -190,13 +205,37 @@ function thinOut(candidates, section, level, gap) {
     // Hard stays on the eighth notes when it is fast
     return Math.max(gap, easedGap(section, b), level === 2 && offEighth ? 0.24 : 0);
   };
-  /** @type {Candidate[]} */
+  /**
+   * In order of time, so that only the two next to a candidate can be too
+   * close.
+   *
+   * @type {Candidate[]}
+   */
   const kept = [];
   for (const candidate of [...candidates].sort((a, b) => importance(b) - importance(a) || a.t - b.t)) {
     const room = gapAt(candidate) - SLACK;
-    if (!kept.some(({ t }) => Math.abs(t - candidate.t) < room)) kept.push(candidate);
+    const place = placeInTime(kept, candidate.t);
+    const tooClose = [kept[place - 1], kept[place]].some((near) => near && Math.abs(near.t - candidate.t) < room);
+    if (!tooClose) kept.splice(place, 0, candidate);
   }
-  return kept.sort((a, b) => a.t - b.t);
+  return kept;
+}
+
+/**
+ * How many of the notes come before a time.
+ *
+ * @param {Candidate[]} notes In order of time.
+ * @param {number} t
+ */
+function placeInTime(notes, t) {
+  let low = 0;
+  let high = notes.length;
+  while (low < high) {
+    const middle = (low + high) >> 1;
+    if (notes[middle].t < t) low = middle + 1;
+    else high = middle;
+  }
+  return low;
 }
 
 /**

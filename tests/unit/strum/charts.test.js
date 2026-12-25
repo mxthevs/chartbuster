@@ -57,6 +57,27 @@ test('hand-written charts fold five lanes into three', () => {
   assert.ok(Math.max(...lanes(0)) <= 2);
 });
 
+/** Checks that the chart of a hostile song is made in time, at every level. */
+const chartsQuickly = (source) => {
+  const song = Strum.compile(source);
+  Strum.LEVELS.forEach((level, i) => {
+    const started = performance.now();
+    assert.ok(Strum.chart(song, i).length > 0);
+    const time = Math.round(performance.now() - started);
+    assert.ok(time < 1000, `${level.name} took ${time} ms`);
+  });
+};
+
+test('a very full hand-written chart does not freeze the game', () => {
+  const chart = 'chart { [[1]*64]*6 }';
+  chartsQuickly(`bpm 60\ninst g = guitar\nriff a on g { 1 }\nsection "s" bars 225 { play a ${chart} }`);
+});
+
+test('very many full sections do not freeze the game', () => {
+  const section = 'section "s" { play a chart { [1]*64 } }';
+  chartsQuickly(`bpm 300\nbeats 2\ninst g = guitar\nriff a on g { 1 }\nrepeat 5 { repeat 400 { ${section} } }`);
+});
+
 test('the classical tunes have the right notes', () => {
   const NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
   const opening = (id, inst, section, count) => {
