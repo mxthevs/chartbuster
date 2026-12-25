@@ -266,86 +266,195 @@ section "Fate Answers" {
   },
 
   {
-    id: 'last-tram-shuffle',
-    art: 1,
+    id: 'the-entertainer',
+    art: 0,
     src: `strum 1
-title  "Last Tram Shuffle"
-artist "Marguerite & the Fares"
-bpm    116
-key    A mixolydian
-swing  0.5
+// Music: Scott Joplin, The Entertainer, 1902 (public domain).
+// This swing arrangement was written for Chartbuster. All four of Joplin's tunes are here, in his order,
+// without the repeats. The quick double notes are new.
+title  "The Entertainer"
+artist "Scott Joplin"
+bpm    152
+key    C major
+swing  0.12
 color  "#0f5c8a"
 
-inst gtr  = clean drive 0.35 tone 0.7
-inst low  = bass
-inst keys = organ vol 0.45 pan -0.3
-inst kit  = drums
+inst gtr  = clean drive 0.35 tone 0.75 vol 1 verb 0.2
+inst keys = organ vol 0.4 pan -0.3
+inst horn = saw tone 0.35 vol 0.4 verb 0.4 pan 0.3
+inst low  = bass vol 0.9
+inst kit  = drums vol 0.8
 
-riff boogie on gtr {
-  1+5 1+5 1+6 1+5  [1+b7 1+6] 1+5 1+6 1+3
+// ---------- Joplin's right hand ----------
+riff curtain on gtr {
+  2'' 3'' 1'' 6' ~ 7' 5' ~ | 2' 3' 1' 6 ~ 7 5 ~
+  2 3 1 . . . . . | . . . . 5' ~ 2 #2
 }
-riff walk on low { 1 1 3 3  5 5 6 5 }
-riff stab on keys { . 1c . .  . 1c 1c . }
+riff first on gtr {
+  3 1' ~ 3 1' ~ 3 1' | ~ ~ ~ ~ ~ 1'' 2'' #2''
+  3'' 1'' 2'' 3'' ~ 7' 2'' ~ | 1'' ~ ~ ~ ~ ~ 2 #2
+  3 1' ~ 3 1' ~ 3 1' | ~ ~ ~ ~ ~ ~ 6' 5'
+  #4' 6' 1'' 3'' ~ 2'' 1'' 6' | 2'' ~ ~ ~ ~ ~ 2 #2
+  3 1' ~ 3 1' ~ 3 1' | ~ ~ ~ ~ ~ 1'' 2'' #2''
+  3'' 1'' 2'' 3'' ~ 7' 2'' ~ | 1'' ~ ~ ~ ~ ~ 1'' 2''
+  3'' 1'' 2'' 3'' ~ 1'' 2'' 1'' | 3'' 1'' 2'' 3'' ~ 1'' 2'' 1''
+  3'' 1'' 2'' 3'' ~ 7' 2'' ~ | 1'' ~ ~ ~ ~ 3' 4' #4'
+}
+riff second on gtr {
+  5' ~ 6' 5' ~ 3' 4' #4' | 5' ~ 6' 5' ~ 3' 1' 5
+  6 7 1' 2' 3' 2' 1' 2' | 5 3' 4' 5' 6' 5' 3' 4'
+  5' ~ 6' 5' ~ 3' 4' #4' | 5' ~ 6' 5' ~ 5' 6' #6'
+  7' 7' ~ 7' ~ 6' #4' 2' | 5' ~ ~ ~ ~ 3' 4' #4'
+  5' ~ 6' 5' ~ 3' 4' #4' | 5' ~ 6' 5' ~ 3' 1' 5
+  6 7 1' 2' 3' 2' 1' 2' | 1' ~ ~ ~ ~ 5 #4 5
+  1' ~ 6 1' ~ 6 1' 6 | 5 1' 3' 5' ~ 3' 1' 5
+  6 ~ 1' ~ 3' 2' ~ 1' | ~ ~ ~ ~ ~ ~ 2 #2
+}
+riff again on gtr {
+  3 1' ~ 3 1' ~ 3 [1' 1'] | ~ ~ ~ ~ ~ 1'' 2'' [#2'' #2'']
+  3'' 1'' 2'' 3'' ~ 7' 2'' ~ | 1'' ~ ~ ~ ~ ~ 2 [#2 #2]
+  3 1' ~ 3 1' ~ 3 [1' 1'] | ~ ~ ~ ~ ~ ~ 6' [5' 5']
+  #4' 6' 1'' 3'' ~ 2'' 1'' [6' 6'] | 2'' ~ ~ ~ ~ ~ 2 [#2 #2]
+  3 1' ~ 3 1' ~ 3 [1' 1'] | ~ ~ ~ ~ ~ 1'' 2'' [#2'' #2'']
+  3'' 1'' 2'' 3'' ~ 7' 2'' ~ | 1'' ~ ~ ~ ~ ~ 1'' [2'' 2'']
+  3'' 1'' 2'' 3'' ~ 1'' 2'' [1'' 1''] | 3'' 1'' 2'' 3'' ~ 1'' 2'' [1'' 1'']
+  3'' 1'' 2'' 3'' ~ 7' 2'' ~ | 1'' ~ ~ ~ 1'' ~ . .
+}
+riff horns on horn {
+  3, 1 ~ 3, 1 ~ 3, 1 | ~ ~ ~ ~ ~ 1' 2' #2'
+  3' 1' 2' 3' ~ 7 2' ~ | 1' ~ ~ ~ ~ ~ 2, #2,
+  3, 1 ~ 3, 1 ~ 3, 1 | ~ ~ ~ ~ ~ ~ 6 5
+  #4 6 1' 3' ~ 2' 1' 6 | 2' ~ ~ ~ ~ ~ 2, #2,
+  3, 1 ~ 3, 1 ~ 3, 1 | ~ ~ ~ ~ ~ 1' 2' #2'
+  3' 1' 2' 3' ~ 7 2' ~ | 1' ~ ~ ~ ~ ~ 1' 2'
+  3' 1' 2' 3' ~ 1' 2' 1' | 3' 1' 2' 3' ~ 1' 2' 1'
+  3' 1' 2' 3' ~ 7 2' ~ | 1' ~ ~ ~ 1' ~ . .
+}
+riff third on gtr {
+  3'' #2'' 3'' ~ ~ ~ 5'' ~ | 6'' ~ 4' 3' 4' 5' 6' ~
+  1'' 7' 1'' ~ ~ ~ 3'' ~ | 4'' ~ 2' #1' 2' 3' 4' 2''
+  6' ~ 2'' 6' ~ 2'' 6' ~ | 5' ~ ~ ~ 1'' ~ ~ ~
+  7' #2'' #4'' 7'' ~ 6'' #4'' 5'' | 3'' ~ ~ ~ 4'' ~ ~ ~
+  3'' #2'' 3'' ~ ~ ~ 5'' ~ | 6'' ~ 4' 3' 4' 5' 6' ~
+  1'' 7' 1'' ~ ~ ~ 3'' ~ | 4'' ~ 2' #1' 2' 3' 4' 2''
+  6' ~ 2'' 6' ~ 2'' 6' ~ | 5' ~ ~ ~ 1'' ~ ~ 1''
+  3'' 5'' ~ 2'' ~ 5' 6' 7' | 1'' ~ . . 1''' ~ . .
+}
+riff fourth on gtr {
+  4 ~ 3 4 ~ 3 4 ~ | . 6 2' 6 1' 2' 1' [6 6]
+  5 ~ #4 5 ~ #4 5 ~ | . 1' 3' 1' 2' 3' 2' [1' 1']
+  2' ~ #1' 2' ~ #1' 2' ~ | . 4' 6' 4' 5' 6' 5' [4' 4']
+  1''*3 ~ ~ ~ 6' ~ | 5' ~ 5*3 ~ 5 ~
+  4 ~ 3 4 ~ 3 4 ~ | . 6 2' 6 1' 2' 1' [6 6]
+  5 ~ #4 5 ~ #4 5 ~ | . 1' 3' 1' 2' 3' 2' [1' 1']
+  6 #5 6 5' ~ 4' ~ [1' 1'] | 3' #2' 3' 6' ~ 1'' 5' [3' 3']
+  1' ~ 1' ~ 3' 2' ~ [1' 1'] | ~ ~ ~ ~ 1'' ~ . .
+}
+
+// ---------- his left hand: a bass note, a chord, a bass note, a chord ----------
+riff firstlow on low {
+  1 . 5, . | 4, . 3, . | 5, . 5, . | 1 . 1 .
+  1 . 5, . | 4, . 3, #2, | 2, . 2, . | 5, . 6, 7,
+  1 . 5, . | 4, . 3, . | 5, . 5, . | 1 . 1 .
+  1 . b7, . | 6, . b6, . | 5, . 5, . | 1 5, 1 .
+}
+riff firstkeys on keys {
+  . 1+3+5 . 1+3+b7 | . 1+4+6 . 1+3+5 | . 1+3+5 . 7,+2+4 | . 1+3+5 1+3+5 .
+  . 1+3+5 . 1+3+b7 | . 1+4+6 . . | . 1+2+#4 . 1+2+#4 | . 7,+2+5 . .
+  . 1+3+5 . 1+3+b7 | . 1+4+6 . 1+3+5 | . 1+3+5 . 7,+2+4 | . 1+3+5 1+3+5 .
+  . 1+3+5 . 1+3+5 | . 1+4+6 . 1+4+b6 | . 1+3+5 . 7,+2+4 | . 1+3+5 1+3+5 .
+}
+riff secondlow on low {
+  1 . 5, . | 1 . 5, . | 4, . 4, . | 3, . 5, .
+  1 . 5, . | 1 . 3, #2, | 2, . 2, . | 5, 4, 3, 2,
+  1 . 5, . | 1 . 5, . | 4, . 4, . | 3, . 1 .
+  4, . #4, . | 5, . 5, . | 2, . 5, . | 1 5, 1 .
+}
+riff secondkeys on keys {
+  . 1+3+5 . 1+3+5 | . 1+3+5 . 1+3+5 | . 1+4+6 . 1+4+b6 | . 1+3+5 . 1+3+5
+  . 1+3+5 . 1+3+5 | . 1+3+5 . . | . 7,+2+5 . 1+2+6 | 7,+2+5 . . .
+  . 1+3+5 . 1+3+5 | . 1+3+5 . 1+3+5 | . 1+4+6 . 1+4+b6 | . 1+3+5 . 1+3+b7
+  1+4+6 1+4+6 1+#2+#4 1+#2+#4 | 1+3+5*4 | . 1+2+6 . 7,+2+5 | . 1+3+5 1+3+5 .
+}
+riff thirdlow on low { // F major
+  1 . 5, . | 4, . 1 . | 6, . 3, . | 2, . 6, .
+  4, . 2, #2, | 3, . 6, . | 7, . #2, . | 3, . 5, .
+  1 . 5, . | 4, . 1 . | 6, . 3, . | 2, . 6, .
+  4, . 2, #2, | [3, 1,] [7,, 6,,] #5,, ~ | 5,, . 5, 5,, | 1, . 1 .
+}
+riff thirdkeys on keys {
+  . 3+5+1' . 3+5+1' | . 4+6+1' . 4+6+1' | . 3+6+1' . 3+6+1' | . 4+6 . 4+6
+  . 4+6 . . | . 3+5+1' . 3+6+1' | . #4+6+7 . #4+6+7 | 3+5+7 . 2+5+7 .
+  . 3+5+1' . 3+5+1' | . 4+6+1' . 4+6+1' | . 3+6+1' . 3+6+1' | . 4+6 . 4+6
+  . 4+6 . . | . . . . | . 3+5+1' . 2+5+7 | 3+5+1' . . .
+}
+riff fourthlow on low {
+  4, . 6, . | 4, . 6, . | 1 . 5, . | 1 . 5, .
+  5, . 7, . | 5, . 2, . | #2, #2, . #2, | 3, . . .
+  4, . 6, . | 4, . 6, . | 1 . 5, . | 1 . 5, .
+  4, 2, 3, 4, | 5, . #4, . | 6, 2, 5, 7, | 1 5, 1 .
+}
+riff fourthkeys on keys {
+  . 1+4+6 . 1+4+6 | . 1+4+6 . 1+4+6 | . 1+3+5 . 1+3+5 | . 1+3+5 . 1+3+5
+  . 7,+2+4 . 7,+2+4 | . 7,+2+4 . 7,+2+4 | 1+#2+#4 1+#2+#4 . 1+#2+#4 | 1+3+5 . . .
+  . 1+4+6 . 1+4+6 | . 1+4+6 . 1+4+6 | . 1+3+5 . 1+3+5 | . 1+3+5 . 1+3+5
+  . . . . | . 1+3+5 1+#2+#4 1+3+5 | . . . . | 1+3+5 . 1+3+5 .
+}
+riff brush on kit { r . r+s r  r . r+s r }
 riff shuf on kit { k+r . s+r r  k+r k s+r r }
+riff swing on kit { k+h h s+h h  k+h k+h s+h o }
+riff party on kit { k+o h s+h h  k+h k+h s+h o }
+riff fill on kit { k+h h s+h h  [s s] s [t t] f }
+riff bow on kit { k+h h s+h h  k+x . k+x . }
+riff hands on kit { . . s .  . . s . }
 
-riff call on gtr {
-  8 . [8 7] 5  [6 5] 3 5 .
-  [5 3] 1 . .  [3 4] 5 [6 7] 5
-  8 . [8 7] 5  [6 5] 3 [5 6] 7
-  8 ~ ~ ~  5+8 ~ [6 5] 3
-}
-riff turn on gtr { [8 7] 6 [7 6] 5  [6 5] 4 [3 2] 1 | 5+9 ~ ~ .  5+9 . 5+9 . }
-
-// With swing on, [8 7] 5 comes out as an even triplet
-riff break on gtr {
-  [1 3] 5 [6 5] 3   [5 6] 8 [6 5] 3
-  [8 7] 6 [7 6] 5   [6 5] 3 1 .
-  [5 6] 8 [2' 8] 6  [8 6] 5 [6 5] 3
-  [5 3] 1 [3 5] 6   8 ~ ~ .
-}
-
-riff home on gtr { 1+5+8 ~ ~ ~ }
-riff homelow on low { 1 ~ ~ ~ }
-riff homekit on kit { k+x . . . }
-
-section "Twelve bars" {
-  play boogie x4, boogie up 3 x2, boogie x2, boogie up 4, boogie up 3, turn
-  play walk x4,   walk up 3 x2,   walk x2,   walk up 4,   walk up 3,   walk, walk up 4
-  play shuf
-  star 5..6
-}
-section "Call" x2 {
-  play call
-  play walk
-  play stab
-  play shuf
+section "Curtain Up" {
+  play curtain
+  play hands
   chart gtr
-  star 3..4
 }
-section "Break" x2 {
-  play break
-  play walk
-  play stab
-  play shuf
+section "The Entertainer" {
+  play first
+  play firstlow
+  play firstkeys
+  play brush x15, fill
   chart gtr
-  star 1..2
+  star 5..8
 }
-section "Twelve more" {
-  play boogie x4, boogie up 3 x2, boogie x2, boogie up 4, boogie up 3, turn
-  play walk x4,   walk up 3 x2,   walk x2,   walk up 4,   walk up 3,   walk, walk up 4
-  play stab x4,   stab up 3 x2,   stab x2,   stab up 4,   stab up 3,   stab, stab up 4
-  play shuf
-  star 9..10
+section "A Little Closer" {
+  play second
+  play secondlow
+  play secondkeys
+  play shuf x15, fill
+  chart gtr
+  star 9..12
 }
-section "Doors closing" {
-  play call, turn
-  play walk x4, walk, walk up 4
-  play shuf
+section "Everybody Knows It" {
+  play again
+  play horns
+  play firstlow
+  play firstkeys
+  play swing x15, fill
+  chart gtr
+  star 1..4
 }
-section "Home" {
-  play home
-  play homelow
-  play homekit
+key F major
+section "Soft Shoe" {
+  play third
+  play thirdlow oct 1
+  play thirdkeys
+  play brush x15, fill
+  chart gtr
+  star 9..12
+}
+key C major
+section "Take a Bow" {
+  play fourth
+  play fourthlow
+  play fourthkeys
+  play party x15, bow
+  chart gtr
+  star 9..12
 }
 `,
   },
