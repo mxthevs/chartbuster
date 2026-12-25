@@ -1,0 +1,45 @@
+name: Offer a song
+description: You wrote a song in Strum and would like it to come with the game.
+title: 'Song: '
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Built-in songs are shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): anyone may use and
+        change them, also commercially, if they give credit. If you know Git, you can send a pull request instead.
+        [CONTRIBUTING.md](https://github.com/mxthevs/chartbuster/blob/main/CONTRIBUTING.md#add-a-song) has the steps.
+  - type: input
+    id: credit
+    attributes:
+      label: Artist to credit
+      description: The name that is shown with the song, in the game and in the credits. It does not have to be your own.
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: The song's code
+      description: In the game's editor, copy all of it.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: origin
+    attributes:
+      label: Where does the music come from?
+      description: >-
+        Your own, or in the public domain? For a public domain tune, name the composer, the piece and the year. If AI
+        helped to write the song, say so.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send it
+      options:
+        - label: The song is my own work, or an arrangement of mine of music in the public domain.
+          required: true
+        - label: I agree to share it under CC BY 4.0.
+          required: true
+        - label: I played it on all four levels.
+          required: true

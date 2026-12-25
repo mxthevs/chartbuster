@@ -1,0 +1,50 @@
+name: Report a problem
+description: Something does not work, looks wrong, sounds wrong or feels off the beat.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Thank you for helping. Issues are public, so leave out anything personal. If a song or a config file can do
+        harm, [report it privately](https://github.com/mxthevs/chartbuster/security/advisories/new) instead.
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: >-
+        And what did you expect? If it felt off the beat, report it even if you think it may be your timing.
+        You can drag a picture or a video in here.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can someone else see it?
+      placeholder: |
+        1. Choose Iron Weather on Expert
+        2. Start star power in the solo
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Firefox on Windows, or Safari on an iPhone 15
+    validations:
+      required: true
+  - type: dropdown
+    id: sound
+    attributes:
+      label: How do you hear the game?
+      description: Bluetooth adds a delay, so this matters for anything about sound or timing.
+      options:
+        - Built-in speakers
+        - Headphones or speakers with a cable
+        - Bluetooth
+        - Something else, or no sound
+  - type: textarea
+    id: song
+    attributes:
+      label: The song's code, if it is not a built-in song
+      description: In the game, choose Open the code and copy all of it.
+      render: text
