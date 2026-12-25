@@ -4,11 +4,12 @@ import assert from 'node:assert/strict';
 import { rollSong } from '../../../src/songs/random-song.js';
 import { SETLIST } from '../../../src/songs/setlist.js';
 import { Strum } from '../../../strum-lang/src/strum.js';
+import { OLD_SONGS } from '../../old-songs.js';
 import { fingerprints } from '../../songs.js';
 import saved from './songs.snapshot.json' with { type: 'json' };
 
 const sources = [
-  ...SETLIST.map((s) => [s.id, s.src]),
+  ...[...SETLIST, ...OLD_SONGS].map((s) => [s.id, s.src]),
   ...Array.from({ length: 100 }, (_, i) => [`roll ${i + 1}`, rollSong(i + 1)]),
 ];
 
@@ -31,7 +32,7 @@ test('Easy and Medium use three lanes, Hard and Expert five', () => {
 });
 
 test('each level of a built-in song has more notes than the one below', () => {
-  for (const s of SETLIST) {
+  for (const s of [...SETLIST, ...OLD_SONGS]) {
     const counts = Strum.LEVELS.map((_, i) => Strum.chart(Strum.compile(s.src), i).length);
     for (let i = 1; i < counts.length; i++) assert.ok(counts[i] > counts[i - 1], `${s.id}: ${counts}`);
   }

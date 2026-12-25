@@ -1,0 +1,104 @@
+// "Paper Comet" by Second Hand Summer
+// Copyright (c) 2026 Matheus Henrique
+// License: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+// SPDX-License-Identifier: CC-BY-4.0
+
+strum 1
+title  "Paper Comet"
+artist "Second Hand Summer"
+bpm    164
+key    D major
+color  "#b8430b"
+
+inst gtr  = guitar drive 0.55
+inst lead = square vol 0.5 verb 0.4
+inst low  = bass
+inst air  = pad vol 0.4 verb 0.7
+inst kit  = drums
+
+// Four chords: 1 5 6 4
+riff chug on gtr {
+  1p! 1pm 3 1pm    5 1pm 3 2
+  5,p! 5,m 7, 5,m  2 5,m 7, 2
+  6,p! 6,m 1 6,m   3 6,m 1 3
+  4,p! 4,m 6, 4,m  1 6, 5,p 7,
+}
+riff wide on gtr {
+  1p! ~ ~ ~   3 5 [6 5] 3
+  5,p! ~ ~ ~  2 3 [5 3] 2
+  6,p! ~ ~ ~  1 3 [5 3] 1
+  4,p! ~ ~ .  4,p 6, 5,p 7,
+}
+riff roots on low { 1*8 | 5,*8 | 6,*8 | 4,*8 }
+riff sky on air { 1c ~ | 5,c ~ | 6,c ~ | 4,c ~ }
+riff tune on lead {
+  5 . [5 6] 8  [6 5] 3 2 3
+  2 . 2 3  [5 3] 2 ~ .
+  1 . [1 2] 3  5 6 [8 6] 5
+  6 ~ [6 5] 4  3 2 1 2
+}
+riff tail on lead {
+  1 3 5 8     [7 8] 7 5 3
+  2 5 7 2'    [1' 2'] 8 7 5
+  1 3 6 8     [3' 2'] 8 6 5
+  4 6 [8 6] 5  [5 6] [5 4] 3 2
+}
+riff fast on kit { k+h s+h k+h s+h k+h [k s+h] k+h s+h }
+riff half on kit { k+x o . o  s+o o k o }
+riff roll on kit { s*8 | [s s]*4 [t t]*2 [f f]*2 }
+
+riff end on gtr { 1p! ~ ~ ~ }
+riff endlow on low { 1 ~ ~ ~ }
+riff endkit on kit { k+x . . . }
+
+section "Intro" {
+  play tune oct 1
+  play sky
+}
+section "Verse" x2 {
+  play chug
+  play roots
+  play fast
+  chart gtr
+  star 3..4
+}
+section "Lift" bars 4 {
+  play sky
+  play tune oct 1
+  play roots slow 1
+  play half x2, roll
+  chart lead
+}
+for lap in 1..2 {
+  section "Chorus" x2 {
+    play wide
+    play roots
+    play sky
+    play tune oct 1 vol 0.7
+    if lap == 1 { play half } else { play fast }
+    chart gtr
+    star 1..2
+  }
+  if lap == 1 {
+    section "Tune" {
+      play tune oct 1
+      play chug vol 0.6
+      play roots
+      play fast
+      chart lead
+    }
+  }
+}
+section "Comet tail" x2 {
+  play tail oct 1
+  play chug vol 0.5
+  play roots
+  play fast
+  chart lead
+  star 3..4
+}
+section "Landing" {
+  play end
+  play endlow
+  play endkit
+}

@@ -7,6 +7,7 @@ import path from 'node:path';
 import { chromium } from 'playwright';
 import { gatherSite } from '../../scripts/gather-site.js';
 import { serve } from '../../scripts/serve.js';
+import { SETLIST } from '../../src/songs/setlist.js';
 
 const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'chartbuster-'));
 const folder = path.join(temporary, 'site');
@@ -26,7 +27,8 @@ test('the website starts, with every script and style from the folder of its ver
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('response', (r) => files.push([new URL(r.url()).pathname, r.status()]));
   await page.goto(url, { waitUntil: 'networkidle' });
-  assert.match(await page.innerText('#menu'), /Gravel Crown/i);
+  const [, title] = /^title +"(.+)"/m.exec(SETLIST[0].src);
+  assert.ok((await page.innerText('#menu')).toLowerCase().includes(title.toLowerCase()));
   await page.click('#go');
   await page.waitForSelector('#play', { state: 'visible' });
   assert.deepEqual(errors, []);

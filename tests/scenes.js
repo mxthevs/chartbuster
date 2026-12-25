@@ -23,7 +23,7 @@ const leaveSettings = async ({ page, click }) => {
 const menu = [
   ...Array.from({ length: SETLIST.length }, (_, at) => ({
     name: `menu, song ${at + 1}`,
-    saved: { at, level: at % 4, best: at ? {} : { 'gravel-crown': { 0: { score: 12345, stars: 3 } } } },
+    saved: { at, level: at % 4, best: at ? {} : { [SETLIST[0].id]: { 0: { score: 12345, stars: 3 } } } },
     run: (g) => g.shot(),
   })),
   { name: 'menu, song with a mistake', saved: withSong(HEAD + 'riff a on g { 1 q }'), run: (g) => g.shot() },

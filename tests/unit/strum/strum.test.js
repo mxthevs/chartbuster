@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { BLANK } from '../../../src/songs/blank.js';
 import { rollSong } from '../../../src/songs/random-song.js';
 import { SETLIST } from '../../../src/songs/setlist.js';
+import { OLD_SONGS } from '../../old-songs.js';
 import { Strum } from '../../../strum-lang/src/strum.js';
 
 const HEAD = 'inst g = guitar\ninst k = drums\n';
@@ -28,11 +29,13 @@ const pitches = (s) =>
   );
 
 test('built-in songs and the blank song compile', () => {
-  for (const s of [...SETLIST, { src: BLANK }]) assert.ok(Strum.compile(s.src).events.length > 0);
+  for (const s of [...SETLIST, ...OLD_SONGS, { src: BLANK }]) assert.ok(Strum.compile(s.src).events.length > 0);
 });
 
 test('the same source always gives the same song', () => {
-  for (const s of SETLIST) assert.deepEqual(Strum.compile(s.src).events, Strum.compile(s.src).events);
+  for (const s of [...SETLIST, ...OLD_SONGS]) {
+    assert.deepEqual(Strum.compile(s.src).events, Strum.compile(s.src).events);
+  }
   assert.equal(rollSong(5), rollSong(5));
 });
 

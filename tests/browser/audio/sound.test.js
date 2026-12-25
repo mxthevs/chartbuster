@@ -1,16 +1,18 @@
 // Sound, rendered without speakers. This checks pitch and level; it cannot tell whether a song sounds good.
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
+import { OLD_SONGS } from '../../old-songs.js';
 import { open, close } from '../open.js';
 after(close);
 
 // Adds window.__render(songId, sectionName, seconds, instrument?) to the page.
 async function studio() {
   const page = await open();
-  await page.evaluate(() => {
+  await page.evaluate((oldSongs) => {
+    window.__songs = [...SETLIST, ...oldSongs];
     window.__render = async (id, name, seconds, only) => {
       const RATE = 44100;
-      const song = Strum.compile(SETLIST.find((s) => s.id === id).src);
+      const song = Strum.compile(window.__songs.find((s) => s.id === id).src);
       const start = song.sections.find((s) => s.name === name).t;
       const events = song.events
         .filter((e) => e.t >= start && e.t < start + seconds && (!only || e.inst === only))
@@ -21,7 +23,7 @@ async function studio() {
       for (const e of events) band.play(e, e.t + 0.02);
       return { events, data: (await offline.startRendering()).getChannelData(0), RATE };
     };
-  });
+  }, OLD_SONGS);
   return page;
 }
 
@@ -96,7 +98,7 @@ test('thunder is heard over the loudest music, without clipping', async () => {
   const page = await studio();
   const r = await page.evaluate(async () => {
     const RATE = 44100;
-    const song = Strum.compile(SETLIST.find((s) => s.id === 'mountain-king').src);
+    const song = Strum.compile(window.__songs.find((s) => s.id === 'mountain-king').src);
     const start = song.sections.find((s) => s.name === 'They Have You').t;
     const events = song.events.filter((e) => e.t >= start && e.t < start + 3).map((e) => ({ ...e, t: e.t - start }));
     const render = async (music, big) => {
@@ -133,7 +135,7 @@ test('star power over a loud solo never clips', async () => {
   const page = await studio();
   const peaks = await page.evaluate(async () => {
     const RATE = 44100;
-    const song = Strum.compile(SETLIST.find((s) => s.id === 'iron-weather').src);
+    const song = Strum.compile(window.__songs.find((s) => s.id === 'iron-weather').src);
     const start = song.sections.find((s) => s.name === 'Solo').t;
     const events = song.events.filter((e) => e.t >= start && e.t < start + 1).map((e) => ({ ...e, t: e.t - start }));
     const peaks = [];
