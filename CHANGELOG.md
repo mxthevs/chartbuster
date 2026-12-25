@@ -14,6 +14,7 @@ The first open source version. The game itself already existed, so this lists wh
 - [A tutorial](strum-lang/docs/tutorial.md) builds one song from nothing.
 - The guide, the tutorial, the specification and the API of the language are [on the website](https://mxthevs.dev/chartbuster/strum/).
 - [The config format](docs/config-format.md) is a document too, with a JSON Schema for code editors.
+- [An extension for VS Code](strum-lang/vscode/README.md) colours song files.
 - Licenses: MIT for the code, CC BY 4.0 for the songs.
 
 ### Changed

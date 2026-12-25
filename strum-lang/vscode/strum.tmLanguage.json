@@ -1,0 +1,245 @@
+{
+  "name": "Strum Lang",
+  "scopeName": "source.strum",
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#text"
+    },
+    {
+      "include": "#riff"
+    },
+    {
+      "include": "#chart"
+    },
+    {
+      "include": "#names"
+    },
+    {
+      "include": "#key"
+    },
+    {
+      "include": "#words"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#operators"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "name": "comment.line.double-slash.strum",
+      "match": "//.*"
+    },
+    "text": {
+      "name": "string.quoted.double.strum",
+      "match": "\"[^\"]*\"?"
+    },
+    "riff": {
+      "begin": "\\b(riff)\\b(?:\\s+([A-Za-z_]\\w*))?",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.command.strum"
+        },
+        "2": {
+          "name": "entity.name.function.strum"
+        }
+      },
+      "end": "(?<=\\})",
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#notes"
+        },
+        {
+          "match": "\\b(on)\\b(?:\\s+([A-Za-z_]\\w*))?",
+          "captures": {
+            "1": {
+              "name": "keyword.other.command.strum"
+            },
+            "2": {
+              "name": "variable.other.strum"
+            }
+          }
+        }
+      ]
+    },
+    "chart": {
+      "begin": "\\bchart\\b",
+      "beginCaptures": {
+        "0": {
+          "name": "keyword.other.command.strum"
+        }
+      },
+      "end": "(?<=\\})|(?=[^\\s{/])",
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#notes"
+        }
+      ]
+    },
+    "notes": {
+      "begin": "\\{",
+      "end": "\\}",
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "match": "(\\*)(\\d+)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.strum"
+            },
+            "2": {
+              "name": "constant.numeric.strum"
+            }
+          }
+        },
+        {
+          "name": "constant.numeric.note.strum",
+          "match": "[A-G][#b]?[0-8]|[#b]?[1-9][',]*"
+        },
+        {
+          "name": "support.constant.drum.strum",
+          "match": "[kshoxrtf]"
+        },
+        {
+          "name": "storage.modifier.mark.strum",
+          "match": "[pcm!?]"
+        },
+        {
+          "name": "keyword.operator.strum",
+          "match": "[+/|.~]"
+        }
+      ]
+    },
+    "names": {
+      "patterns": [
+        {
+          "match": "\\b(inst)\\s+([A-Za-z_]\\w*)",
+          "captures": {
+            "1": {
+              "name": "keyword.other.command.strum"
+            },
+            "2": {
+              "name": "variable.other.strum"
+            }
+          }
+        },
+        {
+          "match": "\\b(gen)\\s+([A-Za-z_]\\w*)\\s+(on)\\s+([A-Za-z_]\\w*)",
+          "captures": {
+            "1": {
+              "name": "keyword.other.command.strum"
+            },
+            "2": {
+              "name": "entity.name.function.strum"
+            },
+            "3": {
+              "name": "keyword.other.command.strum"
+            },
+            "4": {
+              "name": "variable.other.strum"
+            }
+          }
+        },
+        {
+          "match": "\\b(def)\\s+([A-Za-z_]\\w*)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.strum"
+            },
+            "2": {
+              "name": "entity.name.function.strum"
+            }
+          }
+        },
+        {
+          "match": "\\b(let|for)\\s+([A-Za-z_]\\w*)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.strum"
+            },
+            "2": {
+              "name": "variable.other.strum"
+            }
+          }
+        }
+      ]
+    },
+    "key": {
+      "match": "\\b(key)\\s+([A-G][#b]?)\\s*((?:natural|harmonic|melodic)\\s+minor|(?:minor|major)\\s+pentatonic|major|minor|ionian|aeolian|dorian|phrygian|lydian|mixolydian|locrian|harmonic|melodic|pentatonic|blues)\\b",
+      "captures": {
+        "1": {
+          "name": "keyword.other.command.strum"
+        },
+        "2": {
+          "name": "constant.numeric.strum"
+        },
+        "3": {
+          "name": "support.constant.strum"
+        }
+      }
+    },
+    "words": {
+      "patterns": [
+        {
+          "name": "keyword.control.strum",
+          "match": "\\b(?:let|repeat|for|in|if|else|def)\\b"
+        },
+        {
+          "name": "keyword.other.command.strum",
+          "match": "\\b(?:strum|title|artist|color|bpm|seed|beats|swing|key|inst|riff|gen|on|section|play|chart|star|ease)\\b"
+        },
+        {
+          "name": "support.type.property-name.strum",
+          "match": "\\b(?:vol|pan|drive|tone|verb|bars|steps|density|low|high|leap|hold|up|oct|fast|slow|rev|to|out|x)\\b"
+        },
+        {
+          "match": "\\b(x)(\\d+)\\b",
+          "captures": {
+            "1": {
+              "name": "support.type.property-name.strum"
+            },
+            "2": {
+              "name": "constant.numeric.strum"
+            }
+          }
+        },
+        {
+          "name": "support.constant.strum",
+          "match": "\\b(?:guitar|clean|bass|saw|square|pad|organ|bell|drums|none)\\b"
+        },
+        {
+          "name": "support.function.strum",
+          "match": "\\b(?:rand|pick|min|max|abs|floor)(?=\\s*\\()"
+        },
+        {
+          "name": "entity.name.function.strum",
+          "match": "\\b[A-Za-z_]\\w*(?=\\s*\\()"
+        },
+        {
+          "match": "\\b[A-Za-z_]\\w*"
+        }
+      ]
+    },
+    "numbers": {
+      "name": "constant.numeric.strum",
+      "match": "\\d+(?:\\.\\d+)?|\\.\\d+"
+    },
+    "operators": {
+      "name": "keyword.operator.strum",
+      "match": "\\.\\.|\\|\\||&&|[=!<>]=|[-+*/%<>!=]"
+    }
+  }
+}

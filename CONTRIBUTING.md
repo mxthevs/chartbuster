@@ -39,7 +39,7 @@ Songs must be your own work or in the public domain. Built-in songs are shared u
 
 If you do not use Git, [offer the song in an issue](https://github.com/mxthevs/chartbuster/issues/new?template=song.yml). Otherwise:
 
-1. Write the song in the game's editor, and play it on all four levels. New to the language? Start with [the tutorial](strum-lang/docs/tutorial.md).
+1. Write the song in the game's editor, and play it on all four levels. New to the language? Start with [the tutorial](strum-lang/docs/tutorial.md). In VS Code, [an extension](strum-lang/vscode/README.md) colours `.strum` files.
 2. Save it in `songs/`, in a file such as `my-song.strum`. Above the song, copy the comment with the license from another file there, and put in your title, artist, year and name.
 3. Run `node strum-lang/bin/strum.js check songs/my-song.strum`. Each level needs more notes than the one below.
 4. Add it to the end of `songs/setlist.json`. Its `id` is the name of the file without `.strum`. `art` picks the poster: 0 to 2 for a guitar, 3 for an oud, 4 for a burning oud.
