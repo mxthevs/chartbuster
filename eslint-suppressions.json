@@ -1,12 +1,4 @@
 {
-  "src/screens/settings/color-picker.js": {
-    "@stylistic/max-len": {
-      "count": 3
-    },
-    "max-lines-per-function": {
-      "count": 1
-    }
-  },
   "src/screens/settings/settings.js": {
     "@stylistic/max-len": {
       "count": 20

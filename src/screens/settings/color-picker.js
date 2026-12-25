@@ -1,149 +1,211 @@
+// @ts-check
 // Colour picker, the same on every system. It opens inside the page, so the preview stays in sight.
-// new Picker(host, { value, name, swatches, change(hex), close(focus) })
-export class Picker {
-  constructor(host, o) {
-    Object.assign(this, { host, o, was: o.value, h: 0, s: 0, v: 0 });
-    const $ = (this.$ = (c) => host.querySelector(c));
+import { hexToHsv, hsvToHex, parseHex } from './color-values.js';
+
+/**
+ * @typedef {object} PickerOptions
+ * @property {string} value The colour to start from, such as #23b551.
+ * @property {string[]} swatches Colours to choose from.
+ * @property {(color: string) => void} change Called for every change.
+ * @property {() => void} close Called when the player is done. It has to remove
+ *   the picker.
+ */
+
+/** @type {Record<string, [strength: number, brightness: number]>} */
+const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] };
+
+/** @param {number} value */
+const fraction = (value) => Math.max(0, Math.min(1, value));
+
+/** @param {number} value From 0 to 1. */
+const percent = (value) => Math.round(value * 100);
+
+export class ColorPicker {
+  color = { hue: 0, strength: 0, brightness: 0 };
+  /**
+   * The pointer that is dragging.
+   *
+   * @type {number | null}
+   */
+  pointer = null;
+
+  /**
+   * @param {HTMLElement} host An empty element to fill.
+   * @param {PickerOptions} options
+   */
+  constructor(host, { value, swatches, change, close }) {
     host.className = 'picker';
-    host.innerHTML = `<div class="sv" tabindex="0" role="slider" aria-label="Strength and brightness. Arrow keys move, Shift moves further." aria-valuemin="0" aria-valuemax="100"><i></i></div>
-      <input type="range" class="hue" id="pk-hue" min="0" max="359" step="1" aria-label="Hue">
-      <div class="hexrow"><i class="now"></i><label for="pk-hex">Hex</label><input type="text" id="pk-hex" class="hex" maxlength="24" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-describedby="pk-msg"><button class="back">Put back</button><button class="done">Done</button></div>
-      <p class="pmsg" id="pk-msg" role="status"></p><div class="sws"><span>In this look</span>${o.swatches.map((c) => `<button data-c="${c}" style="background:${c}" aria-label="Use ${c}"></button>`).join('')}</div>`;
-    const sv = $('.sv');
-    const at = (e) => {
-      const r = sv.getBoundingClientRect();
-      const k = (x) => Math.max(0, Math.min(1, x));
-      this.s = k((e.clientX - r.left) / r.width);
-      this.v = 1 - k((e.clientY - r.top) / r.height);
-      this.emit();
-    };
-    sv.addEventListener('pointerdown', (e) => {
-      if (e.button) return;
-      e.preventDefault();
-      sv.focus();
-      try {
-        sv.setPointerCapture(e.pointerId);
-      } catch {}
-      this.drag = e.pointerId;
-      at(e);
-    });
-    sv.addEventListener('pointermove', (e) => {
-      if (this.drag === e.pointerId) at(e);
-    });
-    for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-      sv.addEventListener(n, () => (this.drag = null));
+    host.innerHTML = pickerHtml(swatches);
+    /** @type {(selector: string) => any} */
+    const find = (selector) => host.querySelector(selector);
+    this.host = host;
+    this.before = value;
+    this.value = value;
+    this.change = change;
+    this.close = close;
+    /** @type {HTMLElement} */
+    this.area = find('.sv');
+    this.handle = /** @type {HTMLElement} */ (this.area.firstElementChild);
+    /** @type {HTMLInputElement} */
+    this.hue = find('.hue');
+    /** @type {HTMLInputElement} */
+    this.hex = find('.hex');
+    /** @type {HTMLElement} */
+    this.comparison = find('.now');
+    /** @type {HTMLElement} */
+    this.message = find('.pmsg');
+    this.color = hexToHsv(value, this.color);
+    this.listenToArea();
+    this.listenToHex();
+    this.listenToHost();
+    this.hue.oninput = () => this.pick({ hue: Number(this.hue.value) });
+    this.paint();
+    // ready to type or paste. On a phone this would open the keyboard
+    if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+      this.hex.focus({ preventScroll: true });
+      this.hex.select();
     }
-    sv.addEventListener('keydown', (e) => {
-      const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
-      if (!d) return;
-      e.preventDefault();
-      const st = e.shiftKey ? 0.1 : 0.01;
-      this.s = Math.max(0, Math.min(1, this.s + d[0] * st));
-      this.v = Math.max(0, Math.min(1, this.v + d[1] * st));
-      this.emit();
+    host.scrollIntoView({ block: 'nearest' });
+  }
+
+  /** The square with every strength and brightness of one hue. */
+  listenToArea() {
+    const { area } = this;
+    area.addEventListener('pointerdown', (event) => {
+      if (event.button) return;
+      event.preventDefault();
+      area.focus();
+      try {
+        area.setPointerCapture(event.pointerId);
+      } catch {} // the pointer is gone already
+      this.pointer = event.pointerId;
+      this.pickAt(event);
     });
-    $('.hue').oninput = (e) => {
-      this.h = +e.target.value;
-      this.emit();
-    };
-    const hex = $('.hex');
+    area.addEventListener('pointermove', (event) => {
+      if (this.pointer === event.pointerId) this.pickAt(event);
+    });
+    for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      area.addEventListener(name, () => (this.pointer = null));
+    }
+    area.addEventListener('keydown', (event) => {
+      const arrow = ARROWS[event.key];
+      if (!arrow) return;
+      event.preventDefault();
+      const step = event.shiftKey ? 0.1 : 0.01;
+      const { strength, brightness } = this.color;
+      this.pick({ strength: fraction(strength + arrow[0] * step), brightness: fraction(brightness + arrow[1] * step) });
+    });
+  }
+
+  listenToHex() {
+    const { hex } = this;
     hex.oninput = () => {
-      const c = Picker.hex(hex.value);
-      this.say(
-        c || /^#?[0-9a-f]{0,5}$/i.test(hex.value.trim())
-          ? ''
-          : 'Use 3 or 6 of the digits 0 to 9 and A to F, like #23b551.',
-      );
-      if (c) this.take(c, true);
+      const color = parseHex(hex.value);
+      const unfinished = /^#?[0-9a-f]{0,5}$/i.test(hex.value.trim());
+      this.say(color || unfinished ? '' : 'Use 3 or 6 of the digits 0 to 9 and A to F, like #23b551.');
+      if (color) this.take(color, true);
     };
     hex.onblur = () => {
       hex.value = this.value;
       this.say('');
     };
-    host.addEventListener('click', (e) => {
-      const b = e.target.closest('button');
-      if (!b) return;
-      e.preventDefault();
-      if (b.dataset.c) this.take(b.dataset.c);
-      else if (b.className === 'back') this.take(this.was);
-      else this.o.close(true);
+  }
+
+  /** The buttons, and the keys that work anywhere in the picker. */
+  listenToHost() {
+    this.host.addEventListener('click', (event) => {
+      const button = event.target instanceof Element ? event.target.closest('button') : null;
+      if (!button) return;
+      event.preventDefault();
+      if (button.dataset.c) this.take(button.dataset.c);
+      else if (button.className === 'back') this.take(this.before);
+      else this.close();
     });
-    host.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        e.stopPropagation();
-        this.take(this.was);
-        this.o.close(true);
-      } else if (e.key === 'Enter' && e.target === hex) {
-        e.preventDefault();
-        if (Picker.hex(hex.value)) this.o.close(true);
+    this.host.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+        this.take(this.before);
+        this.close();
+      } else if (event.key === 'Enter' && event.target === this.hex) {
+        event.preventDefault();
+        if (parseHex(this.hex.value)) this.close();
         else this.say('That is not a hex colour yet. It should look like #23b551.');
       }
     });
-    this.read(o.value);
-    this.value = o.value;
-    this.paint();
-    if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
-      hex.focus({ preventScroll: true });
-      hex.select();
-    } // ready to type or paste; on a phone this would open the keyboard
-    host.scrollIntoView({ block: 'nearest' });
   }
-  static hex(s) {
-    const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(s.trim());
-    return m ? '#' + (m[1].length === 3 ? m[1].replace(/./g, '$&$&') : m[1]).toLowerCase() : null;
+
+  /** @param {PointerEvent} event */
+  pickAt({ clientX, clientY }) {
+    const { left, top, width, height } = this.area.getBoundingClientRect();
+    this.pick({ strength: fraction((clientX - left) / width), brightness: 1 - fraction((clientY - top) / height) });
   }
-  static toHex(h, s, v) {
-    return (
-      '#' +
-      [5, 3, 1]
-        .map((n) => {
-          const k = (n + h / 60) % 6;
-          return Math.round(255 * (v - v * s * Math.max(0, Math.min(k, 4 - k, 1))))
-            .toString(16)
-            .padStart(2, '0');
-        })
-        .join('')
-    );
-  }
-  read(c) {
-    // greys keep the last hue, and black the last strength, so the handles do not jump
-    const n = parseInt(c.slice(1), 16);
-    const r = (n >> 16) / 255;
-    const g = ((n >> 8) & 255) / 255;
-    const b = (n & 255) / 255;
-    const v = Math.max(r, g, b);
-    const d = v - Math.min(r, g, b);
-    this.v = v;
-    if (v) this.s = d / v;
-    if (d) this.h = 60 * (v === r ? ((g - b) / d + 6) % 6 : v === g ? (b - r) / d + 2 : (r - g) / d + 4);
-  }
-  take(c, typing) {
-    this.read(c);
-    this.value = c;
-    this.paint(typing);
-    this.o.change(c);
-  }
-  emit() {
-    this.value = Picker.toHex(this.h, this.s, this.v);
+
+  /**
+   * Changes a part of the colour.
+   *
+   * @param {Partial<import('./color-values.js').Hsv>} part
+   */
+  pick(part) {
+    Object.assign(this.color, part);
+    this.value = hsvToHex(this.color);
     this.say('');
     this.paint();
-    this.o.change(this.value);
+    this.change(this.value);
   }
-  say(t) {
-    this.$('.pmsg').textContent = t;
+
+  /**
+   * Changes the whole colour.
+   *
+   * @param {string} hex
+   * @param {boolean} [typing] Leaves the text box alone.
+   */
+  take(hex, typing) {
+    this.color = hexToHsv(hex, this.color);
+    this.value = hex;
+    this.paint(typing);
+    this.change(hex);
   }
+
+  /** @param {string} text */
+  say(text) {
+    this.message.textContent = text;
+  }
+
+  /** @param {boolean} [typing] */
   paint(typing) {
-    const sv = this.$('.sv');
-    const i = sv.firstElementChild;
-    sv.style.setProperty('--hue', `hsl(${this.h} 100% 50%)`);
-    i.style.left = this.s * 100 + '%';
-    i.style.top = (1 - this.v) * 100 + '%';
-    i.style.background = this.value;
-    sv.setAttribute('aria-valuenow', Math.round(this.v * 100));
-    sv.setAttribute('aria-valuetext', `Strength ${Math.round(this.s * 100)}%, brightness ${Math.round(this.v * 100)}%`);
-    this.$('.hue').value = Math.min(359, Math.round(this.h));
-    this.$('.now').style.background = `linear-gradient(90deg, ${this.was} 50%, ${this.value} 50%)`;
-    if (!typing) this.$('.hex').value = this.value;
+    const { area, handle, value } = this;
+    const { hue, strength, brightness } = this.color;
+    area.style.setProperty('--hue', `hsl(${hue} 100% 50%)`);
+    handle.style.left = strength * 100 + '%';
+    handle.style.top = (1 - brightness) * 100 + '%';
+    handle.style.background = value;
+    area.setAttribute('aria-valuenow', String(percent(brightness)));
+    area.setAttribute('aria-valuetext', `Strength ${percent(strength)}%, brightness ${percent(brightness)}%`);
+    this.hue.value = String(Math.min(359, Math.round(hue)));
+    this.comparison.style.background = `linear-gradient(90deg, ${this.before} 50%, ${value} 50%)`;
+    if (!typing) this.hex.value = value;
   }
+}
+
+/** @param {string[]} swatches */
+function pickerHtml(swatches) {
+  const buttons = swatches.map(
+    (color) => `<button data-c="${color}" style="background:${color}" aria-label="Use ${color}"></button>`,
+  );
+  return `
+    <div class="sv" tabindex="0" role="slider"
+      aria-label="Strength and brightness. Arrow keys move, Shift moves further."
+      aria-valuemin="0" aria-valuemax="100"><i></i></div>
+    <input type="range" class="hue" id="pk-hue" min="0" max="359" step="1" aria-label="Hue">
+    <div class="hexrow">
+      <i class="now"></i>
+      <label for="pk-hex">Hex</label>
+      <input type="text" id="pk-hex" class="hex" maxlength="24" spellcheck="false" autocomplete="off"
+        autocapitalize="off" autocorrect="off" aria-describedby="pk-msg">
+      <button class="back">Put back</button>
+      <button class="done">Done</button>
+    </div>
+    <p class="pmsg" id="pk-msg" role="status"></p>
+    <div class="sws"><span>In this look</span>${buttons.join('')}</div>`;
 }

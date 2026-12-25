@@ -7,7 +7,7 @@ import { readConfig } from '../../config/read-config.js';
 import { READY_MADE } from '../../config/ready-made.js';
 import { ROWS, RULES, writeSchema, writeSpec } from '../../config/spec.js';
 import { writeConfig } from '../../config/write-config.js';
-import { Picker } from './color-picker.js';
+import { ColorPicker } from './color-picker.js';
 import { Preview } from './preview.js';
 
 export class Settings {
@@ -391,12 +391,12 @@ export class Settings {
         ),
       ),
     ].slice(0, 18);
-    new Picker(host, {
+    new ColorPicker(host, {
       value: i === '' ? now : now[i],
       swatches,
-      close: (focus) => {
+      close: () => {
         this.ink(b);
-        if (focus) b.focus();
+        b.focus();
       },
       change: (c) => {
         this.draft = null;
