@@ -141,6 +141,7 @@ Every file may use the types in `types.js`. They are comments, so nothing is imp
 | `lane-input.js` | Which lanes are held down, by touch, mouse or key. The stage and the settings preview use it |
 | `element.js` | `$()` finds an element of `index.html` and checks its type |
 | `tint.js` | Gives the page the colour of a song |
+| `select-line.js` | Selects the line with a mistake in a text box |
 | `copy.js` | Copies text, and says on the button whether that worked |
 | `base.css` | Colours, fonts, buttons and layout that all screens share |
 
@@ -154,7 +155,7 @@ Each folder has a file with the screen's name, which is the only one that `main.
 | `play/` | `stage.js` connects the rules, the drawing, the sound and the input, once per frame, `keyboard.js` turns keys into lanes, `hud.js` shows score and star power, `pause.js` pauses and counts back in |
 | `results/` | None |
 | `editor/` | `highlight.js` colours the code, `song-map.js` draws the strip with the whole chart, `listen.js` plays from a place in the song, `guide.js` fills the guide, `song-menu.js` is the Song dialog |
-| `settings/` | `pages/` has a file for each kind of page: `options.js` (playing and timing), `keyboard.js`, `ready-made.js`, `look-fields.js` (the five pages made from `config/fields.js`), `config-file.js` and `file-format.js`. `preview.js` is the moving example, `color-picker.js` the colour picker |
+| `settings/` | `pages/` has a file for each kind of page: `options.js` (playing and timing), `keyboard.js`, `ready-made.js`, `look-fields.js` (the five pages made from `config/fields.js`), `config-file.js` and `file-format.js`. `preview.js` is the moving example, `color-picker.js` the colour picker, and `color-values.js` its arithmetic |
 | `calibrator/` | `measure.js` works out the delay from the taps, `pictures.js` draws the amplifier and the lane, `views.js` has the HTML and the words |
 
 The fixed HTML of a screen is in `index.html`. The settings and the calibrator make their own.
@@ -182,5 +183,4 @@ Each of these still holds the work of several files. They are split one componen
 | File today | Holds |
 |---|---|
 | `songs/setlist.js` | `blank.js` and `random-song.js` too |
-| `screens/settings/settings.js` | All settings pages |
 | `ui/base.css` | The styles of every screen |
